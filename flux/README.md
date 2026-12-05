@@ -66,12 +66,13 @@ cd packages/flux_core && dart test         # engine unit tests (needs Dart SDK)
   provider's patch would flow through the same validate/preview/apply
   path.
 
-Verified here: flux_core `dart analyze` clean, 14/14 tests pass, all
-app files pass `dart format` parsing. **Not** verified: a full Flutter
-compile of the app (no Flutter/Android SDK on this machine), and the
-browser's own toolbar does not consume the Flux UI config yet —
-WebLibre's toolbar has its own layout-editor system, so mapping Flux
-positions onto it is a separate design pass, not a fake bridge.
+Verified here: flux_core `dart analyze` clean, tests pass (21/21
+after the profile pass), all app files pass `dart format` parsing.
+The first full Flutter compile of the app runs in GitHub Actions
+(workflow `flux-apk.yml` on the fork, branch `flux`); the local
+machine built everything up to the gomobile runtime AAR but its
+Gradle daemon would not stay connected, so CI is the verified path.
+Toolbar consumption of the Flux UI config is the third pass below.
 
 ## Toolbar mapping (done, third pass)
 
@@ -148,8 +149,14 @@ PRD §15, in the Flux Agent screen:
   tested: roundtrip, ai.xml exclusion, traversal rejection, unknown
   entries, broken configs reported).
 
+## App identity (sixth pass)
+
+The fork ships as **Flux**: launcher name from the per-track `appName`
+manifest placeholder (stable/alpha "Flux", Impeller comparison builds
+"Flux (Impeller)") and `applicationId` exactly `id.satirr.flux` (the
+alpha track's `.alpha` suffix was dropped on purpose). The Kotlin
+namespace stays `eu.weblibre.gecko` — internal only.
+
 ## Not done yet
 
 1. A visual UI editor for configs (Phase 4's editor half).
-2. Build & sign APK — needs Flutter + Android SDK on the build machine.
-   (App code remains format-verified, not yet Flutter-compiled.)
