@@ -24,6 +24,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:weblibre/features/flux/data/flux_repository.dart';
 import 'package:weblibre/features/flux/domain/flux_controller.dart';
 import 'package:weblibre/features/settings/presentation/controllers/save_settings.dart';
+import 'package:weblibre/features/user/data/models/engine_settings.dart';
 
 /// The Flux side of the Shield: the parsed `privacy.xml`. The browser
 /// side (Gecko's Enhanced Tracking Protection policy and the
