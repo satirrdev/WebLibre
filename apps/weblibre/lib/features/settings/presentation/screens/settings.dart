@@ -256,6 +256,13 @@ _CategoryGroups _buildCategories(
       onTap: (context) => FluxShieldSettingsRoute().push(context),
     ),
     _SettingsCategoryDefinition(
+      title: 'Flux Editor',
+      subtitle: 'Edit the XML configs with forms, not raw text',
+      icon: Icons.tune,
+      keywords: settingsKeywords('flux,editor,xml,config,form,edit'),
+      onTap: (context) => FluxEditorSettingsRoute().push(context),
+    ),
+    _SettingsCategoryDefinition(
       title: l10n.settings_categoryWebContentTitle,
       subtitle: l10n.settings_categoryWebContentSubtitle,
       icon: MdiIcons.fileDocumentOutline,

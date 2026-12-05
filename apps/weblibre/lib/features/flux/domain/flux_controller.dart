@@ -225,6 +225,34 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     }
   }
 
+  /// Applies a patch built outside the intent flow (the visual
+  /// editor). The caller has already shown the diff and, for sensitive
+  /// configs, the confirmation dialog — so [ConfigPatch.isSensitive]
+  /// patches are confirmed by the time they arrive here. Returns a
+  /// user-facing result message; throws on failure (the engine has
+  /// already rolled back in that case).
+  Future<String> applyExternalPatch(ConfigPatch patch) async {
+    final repo = await _repo;
+    final result = repo.agent.runPatch(
+      patch,
+      confirmedSensitive: patch.isSensitive,
+    );
+    final plan = patch.configName == 'ui' ? await _syncToolbar(repo) : null;
+    final message = [
+      result.hotReload
+          ? 'Diterapkan dan dimuat ulang tanpa restart.'
+          : 'Diterapkan. ${result.reloadReason ?? ''}',
+      if (plan != null)
+        'Toolbar: ${plan.applied.length} diterapkan, '
+            '${plan.unsupported.length} belum didukung.',
+    ].join(' ');
+    final current = state.value;
+    if (current != null) {
+      state = AsyncData(_readState(repo, plan: plan, message: message));
+    }
+    return message;
+  }
+
   Future<void> rollback(int historyId) async {
     final repo = await _repo;
     try {

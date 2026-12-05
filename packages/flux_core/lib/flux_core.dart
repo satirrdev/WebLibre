@@ -7,6 +7,7 @@ export 'src/agent.dart';
 export 'src/ai_provider.dart';
 export 'src/component_registry.dart';
 export 'src/config_engine.dart';
+export 'src/config_form.dart';
 export 'src/history.dart';
 export 'src/intent.dart';
 export 'src/profile.dart';

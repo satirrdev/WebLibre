@@ -64,6 +64,7 @@ import 'package:weblibre/features/geckoview/features/tabs/presentation/screens/c
 import 'package:weblibre/features/geckoview/features/tabs/presentation/screens/container_list.dart';
 import 'package:weblibre/features/geckoview/features/tabs/presentation/screens/container_selection.dart';
 import 'package:weblibre/features/flux/presentation/flux_agent_screen.dart';
+import 'package:weblibre/features/flux/presentation/flux_editor_screen.dart';
 import 'package:weblibre/features/flux/presentation/flux_shield_screen.dart';
 import 'package:weblibre/features/gestures/presentation/screens/gesture_settings_screen.dart';
 import 'package:weblibre/features/keyboard_shortcuts/presentation/dialogs/keyboard_shortcuts_overview_dialog.dart';

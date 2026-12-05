@@ -35,12 +35,20 @@ class XmlNode {
       children.where((c) => c.name == childName).toList();
 
   /// Finds a node by a slash path such as `layout/tabs` from this node.
+  /// A segment may carry a 0-based occurrence index, `gesture[2]`,
+  /// selecting the third child with that name — needed to address
+  /// repeated siblings (gestures, filter lists, tools). Plain segments
+  /// keep the original first-match behaviour.
   XmlNode? findPath(String path) {
     var current = this;
     for (final part in path.split('/').where((p) => p.isNotEmpty)) {
-      final next = current.find(part);
-      if (next == null) return null;
-      current = next;
+      final match = RegExp(r'^([^\[\]]+)(?:\[(\d+)\])?$').firstMatch(part);
+      if (match == null) return null;
+      final name = match.group(1)!;
+      final index = int.tryParse(match.group(2) ?? '') ?? 0;
+      final candidates = current.findAll(name);
+      if (index >= candidates.length) return null;
+      current = candidates[index];
     }
     return current;
   }
