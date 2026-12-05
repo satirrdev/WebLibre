@@ -1,113 +1,164 @@
-# Flux Browser
+<p align="center">
+  <img width="160" src="apps/weblibre/assets/icon/icon.png" alt="Flux Browser logo">
+</p>
 
-**Browser Android yang bisa diprogram oleh manusia maupun AI.**
+<h1 align="center">Flux Browser</h1>
 
-Flux adalah fork dari [WebLibre](https://github.com/FaFre/WebLibre)
-(browser Android berbasis GeckoView dari Mozilla) yang menambahkan dua
-hal besar: **konfigurasi deklaratif berbasis XML** yang bisa diubah
-tanpa rebuild, dan **AI Agent** yang menerjemahkan perintah bahasa
-sehari-hari menjadi perubahan konfigurasi yang tervalidasi, bisa
-di-preview, dan bisa di-rollback.
+<p align="center">
+  <strong>Browser Android yang bisa diprogram oleh manusia maupun AI.</strong>
+</p>
 
-- **Package:** `id.satirr.flux`
-- **Platform:** Android (arm64)
-- **Lisensi:** AGPL-3.0 (mengikuti upstream WebLibre)
-- **Status:** alpha, dalam pengembangan aktif
+<p align="center">
+  <a href="COPYING">
+    <img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue">
+  </a>
+  <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-green">
+  <img alt="Package: id.satirr.flux" src="https://img.shields.io/badge/package-id.satirr.flux-orange">
+  <img alt="Status: Alpha" src="https://img.shields.io/badge/status-alpha-red">
+</p>
 
-## Kenapa Flux?
+<p align="center">
+  <a href="#tentang">Tentang</a> •
+  <a href="#fitur">Fitur</a> •
+  <a href="#instalasi">Instalasi</a> •
+  <a href="#build-dari-source">Build dari Source</a> •
+  <a href="#struktur-proyek">Struktur Proyek</a> •
+  <a href="#lisensi">Lisensi</a>
+</p>
 
-Browser biasa dikunci oleh menu Settings yang dibuat developer. Di
-Flux, tampilan dan perilaku browser hidup di file XML yang:
+---
 
-- bisa dibaca dan diubah pengguna langsung,
-- bisa diubah oleh AI agent lewat perintah seperti *"buat minimalis:
-  address bar di bawah, sembunyikan tombol navigasi, tema gelap"*,
-- selalu melewati validasi skema (XSD) dan aturan keamanan sebelum
-  diterapkan,
-- selalu bisa dilihat dulu (preview + diff), dan selalu bisa
-  dibatalkan (rollback ke versi sebelumnya).
+## Tentang
 
-## Fitur yang sudah jadi
+**Flux Browser** adalah browser Android berbasis **GeckoView** (mesin
+render Mozilla, sama seperti Firefox Android) yang merupakan fork dari
+[WebLibre](https://github.com/FaFre/WebLibre).
 
-- **Mesin konfigurasi XML** (`packages/flux_core`, Dart murni):
-  parser XML aman (menolak DTD/ENTITY dan elemen berbahaya seperti
-  `execute`/`script`/`shell`), validasi skema, patch, diff, preview,
-  hot reload, dan riwayat dengan rollback atomik.
-- **Flux Agent** (Settings → Flux Agent): panel perintah dengan
-  parser intent Bahasa Indonesia/Inggris yang bekerja offline.
-  Setiap usul perubahan tampil sebagai kartu berisi preview, diff,
-  dan tingkat risiko sebelum diterapkan.
-- **Mapping toolbar asli**: konfigurasi `ui.xml` benar-benar mengubah
-  chrome WebLibre (posisi tab/address bar, tema gelap/terang, mode
-  daftar tab list/grid, visibilitas tombol back/forward/reload)
-  melalui jalur settings resmi WebLibre sendiri.
-- **Flux Shield** (Settings → Flux Shield): statistik pemblokiran
-  asli dari Gecko (total + 7 hari terakhir, per kategori) dan kontrol
-  level proteksi pelacakan (Off/Standard/Strict) yang menulis ke
-  mesin Gecko sekaligus ke `privacy.xml`. Angka yang tidak punya
-  sumber asli (iklan/malicious) tidak ditampilkan, bukan dikarang.
-- **Profil import/export (zip)**: bagikan konfigurasi antar pengguna
-  tanpa kredensial — `ai.xml` tidak pernah ikut. Impor bersifat
-  defensif: batas jumlah/ukuran file, penolakan path traversal, dan
-  semua config wajib lolos validator sebelum bisa diterapkan.
-- **AI provider-agnostic**: adapter OpenAI-compatible dan
-  Anthropic-compatible, endpoint lokal/custom, routing multi-model.
-  API key tidak pernah disimpan sebagai teks biasa — hanya referensi
-  ke Android Keystore. Browser tetap berfungsi penuh tanpa AI.
-- **Keamanan agent**: 15 tools dengan level izin Read/Modify/
-  Sensitive (perubahan privasi selalu Sensitive dan butuh konfirmasi),
-  dan hierarki instruksi anti prompt-injection — konten web tidak
-  akan pernah bisa menyuruh agent.
+Yang membuat Flux berbeda dari browser biasa:
 
-Yang **belum** didukung dan dilaporkan apa adanya di panel (tidak
-dipalsukan): tab carousel, address bar floating, tema glass sebagai
-tema browser, posisi tab terpisah dari address bar.
+- **Konfigurasi deklaratif berbasis XML.** Tampilan dan perilaku
+  browser (posisi address bar, tema, proteksi privasi, gesture, dan
+  lainnya) hidup di file XML yang bisa dibaca dan diubah langsung —
+  tanpa perlu rebuild aplikasi.
+- **AI Agent bawaan.** Cukup ketik perintah bahasa sehari-hari seperti
+  *"buat minimalis: address bar di bawah, sembunyikan tombol navigasi,
+  tema gelap"*, dan agent akan menerjemahkannya menjadi perubahan
+  konfigurasi yang **tervalidasi skema**, bisa **di-preview dan dilihat
+  diff-nya** dulu, dan selalu bisa **di-rollback**.
 
-## Build
+## Fitur
 
-Cara resmi dan yang dipakai saat ini adalah GitHub Actions:
+- 🌐 Browser lengkap dari WebLibre: tab, bookmark, riwayat, unduhan,
+  ekstensi, PWA, dan mode privat
+- 🧩 Mesin konfigurasi XML dengan validasi skema (XSD), patch, diff,
+  preview, hot reload, dan riwayat rollback atomik
+- 🤖 **Flux Agent** (Settings → Flux Agent): panel perintah dengan
+  parser intent Bahasa Indonesia & Inggris yang bekerja offline
+- 🎛️ **Mapping toolbar asli**: `ui.xml` benar-benar mengubah chrome
+  browser — posisi tab/address bar, tema gelap/terang, mode tab
+  list/grid, visibilitas tombol back/forward/reload
+- 🛡️ **Flux Shield** (Settings → Flux Shield): statistik pemblokiran
+  tracker asli dari Gecko dan kontrol level proteksi pelacakan
+  (Off / Standard / Strict)
+- 📦 **Profil import/export (zip)**: bagikan konfigurasi antar
+  pengguna tanpa kredensial; impor divalidasi ketat sebelum diterapkan
+- 🔌 **AI provider-agnostic**: OpenAI-compatible, Anthropic-compatible,
+  endpoint lokal/custom; API key hanya disimpan sebagai referensi
+  Android Keystore, tidak pernah teks biasa
+- 🔒 **Keamanan agent**: level izin Read/Modify/Sensitive dan hierarki
+  instruksi anti prompt-injection — konten web tidak bisa menyuruh
+  agent
 
-1. Push ke branch `flux` (atau jalankan manual dari tab Actions).
-2. Workflow **Flux APK (arm64)** (`.github/workflows/flux-apk.yml`)
-   menjalankan urutan yang sama dengan pipeline rilis upstream:
-   bootstrap melos → aset eksternal → komponen → runtime Go
-   (sing-box + IPtProxy, versi terpaku di
-   `native/go_mobile_runtime/pins.env`) → `flutter build apk`
-   flavor `githubAlpha` untuk arm64.
-3. APK ditandatangani kunci sekali pakai (throwaway key) dan tersedia
-   sebagai artifact workflow, siap diunduh dan dipasang.
+> **Catatan kejujuran:** tab carousel, address bar floating, dan tema
+> glass sebagai tema browser belum didukung oleh chrome WebLibre.
+> Panel Flux melaporkan hal ini apa adanya, tidak dipalsukan.
 
-Build lokal juga bisa (JDK 17, Go, Flutter 3.47.8, Android SDK +
-NDK sesuai pin di `.github/workflows/build.yml`), tapi CI adalah
-jalur yang terverifikasi untuk repo ini.
+## Instalasi
 
-## Struktur repo
+Belum ada rilis publik. Build alpha terbaru tersedia sebagai artifact
+di GitHub Actions:
 
-| Path | Isi |
+1. Buka tab **Actions** di repo ini, pilih workflow
+   **Flux APK (arm64)**.
+2. Pilih run terakhir yang berhasil, unduh artifact
+   **`flux-apk-arm64`**.
+3. Ekstrak zip-nya, lalu pasang file `.apk` di perangkat Android
+   (arm64, Android 8.0+). Aktifkan "install dari sumber tidak dikenal"
+   bila diminta.
+
+APK ditandatangani dengan kunci sekali pakai khusus build (throwaway
+key), jadi build ini hanya untuk pengujian, bukan distribusi.
+
+## Build dari Source
+
+Jalur yang terverifikasi untuk repo ini adalah GitHub Actions
+(workflow di atas). Untuk build lokal, kebutuhan dan versinya
+mengikuti pipeline upstream:
+
+| Kebutuhan | Versi |
 |---|---|
-| `apps/weblibre/` | Aplikasi Flutter (upstream WebLibre + fitur Flux di `lib/features/flux/`) |
-| `packages/flux_core/` | Mesin Flux: parser, validator, agent, registry, profil (Dart murni, teruji unit) |
-| `flux/config/` | 29 file konfigurasi XML bawaan (ui, browser, privacy, ai, gestures, downloads, tabs, tema, profil) |
-| `flux/schema/` | Skema XSD v1 untuk validasi konfigurasi |
-| `flux/docs/` | Dokumentasi pengguna, developer, dan agent |
-| `flux/PRD.md` | Dokumen kebutuhan produk (PRD) yang menjadi acuan implementasi |
+| JDK (Temurin) | 17 |
+| Go | 1.27.4 |
+| Flutter | 3.47.8 (stable) |
+| Node.js | 26.13.1 |
+| Android SDK | platform android-37, build-tools 36 |
+| Android NDK | sesuai `weblibre.ndkVersion` di `apps/weblibre/android/gradle.properties` |
 
-Detail teknis dan status implementasi per pasal PRD ada di
-[`flux/README.md`](flux/README.md).
+```bash
+# 1. Bootstrap workspace
+dart pub global activate melos 7.8.1
+melos bootstrap
 
-Verifikasi mesin:
+# 2. Aset eksternal + komponen web
+melos run update-assets --no-select
+melos run build-components --no-select
+
+# 3. Runtime Go (sing-box + IPtProxy, versi terpaku di
+#    native/go_mobile_runtime/pins.env — clone dulu kedua repo itu,
+#    lalu arahkan env SING_BOX_SOURCE dan IPTPROXY_SOURCE ke sana)
+melos run build-go-runtime --no-select
+
+# 4. Build APK
+cd apps/weblibre
+flutter build apk --release --flavor githubAlpha \
+  --target-platform android-arm64 --no-tree-shake-icons
+```
+
+Verifikasi mesin Flux tanpa build aplikasi:
 
 ```bash
 python3 flux/scripts/validate_configs.py   # 29 config vs XSD + aturan keamanan
 cd packages/flux_core && dart test         # unit test mesin Flux
 ```
 
+## Struktur Proyek
+
+```
+.
+├── apps/weblibre/        # Aplikasi Flutter (WebLibre + fitur Flux)
+│   └── lib/features/flux/  # Integrasi Flux di aplikasi
+├── packages/flux_core/   # Mesin Flux (Dart murni): parser XML,
+│                         # validator, agent, registry, profil
+├── flux/
+│   ├── config/           # 29 file konfigurasi XML bawaan
+│   ├── schema/           # Skema XSD v1
+│   ├── docs/             # Dokumentasi pengguna, developer, agent
+│   └── PRD.md            # Dokumen kebutuhan produk (acuan implementasi)
+└── native/               # Runtime Go (gomobile) dari upstream
+```
+
+Detail teknis dan status implementasi per pasal PRD:
+[`flux/README.md`](flux/README.md).
+
 ## Kredit
 
 Flux dibangun di atas [WebLibre](https://github.com/FaFre/WebLibre)
-oleh FaFre dan kontributornya, memakai GeckoView dari Mozilla.
-README asli WebLibre tersimpan di
-[`README.upstream.md`](README.upstream.md). Kode upstream tidak
-diubah di luar kebutuhan integrasi Flux agar tetap bisa mengikuti
-pembaruan upstream. Seluruh proyek berlisensi **AGPL-3.0** — lihat
-[`COPYING`](COPYING).
+oleh **FaFre** dan para kontributornya, memakai **GeckoView** dari
+Mozilla. README asli WebLibre tersimpan di
+[`README.upstream.md`](README.upstream.md). Kode upstream diubah
+seperlunya saja untuk integrasi Flux agar tetap bisa mengikuti
+pembaruan upstream.
+
+## Lisensi
+
+[AGPL-3.0](COPYING) — mengikuti lisensi upstream WebLibre.
