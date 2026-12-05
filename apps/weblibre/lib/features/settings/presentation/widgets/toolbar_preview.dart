@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
- * This file is part of WebLibre
+ * This file is part of Flux
  * (see https://weblibre.eu).
  *
  * This program is free software: you can redistribute it and/or modify
@@ -860,7 +860,7 @@ class PreviewBar extends HookConsumerWidget {
       securityInfoState: SecurityState(
         secure: true,
         host: 'weblibre.eu',
-        issuer: 'WebLibre',
+        issuer: 'Flux',
       ),
       // An article: the reader view is on offer, as on most pages.
       readerableState: ReaderableState(readerable: !home, active: false),

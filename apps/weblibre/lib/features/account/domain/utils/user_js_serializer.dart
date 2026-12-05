@@ -43,7 +43,7 @@ String serializeUserJs({
   String? exportedAt,
 }) {
   final buffer = StringBuffer();
-  buffer.writeln('// WebLibre Gecko prefs snapshot');
+  buffer.writeln('// Flux Gecko prefs snapshot');
   buffer.writeln('// schema_version=$schemaVersion');
   buffer.writeln(
     '// exported_at=${exportedAt ?? DateTime.now().toUtc().toIso8601String()}',

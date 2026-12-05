@@ -71,7 +71,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get profileCopy_secretDataDescription =>
-      'info masuk akun WebLibre, penyiapan sinkronisasi, dan detail proksi';
+      'info masuk akun Flux, penyiapan sinkronisasi, dan detail proksi';
 
   @override
   String get profileCopy_cannotBeUndone =>
@@ -82,27 +82,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get profileCopy_restartsToWork =>
-      'WebLibre harus dimulai ulang untuk melakukan ini.';
+      'Flux harus dimulai ulang untuk melakukan ini.';
 
   @override
   String get profileCopy_asksPasswordAfterRestart =>
-      'Setelah dimulai ulang, WebLibre akan meminta kata sandi berkas cadangan.';
+      'Setelah dimulai ulang, Flux akan meminta kata sandi berkas cadangan.';
 
   @override
-  String get profileCopy_reopenToContinue =>
-      'Tutup WebLibre, lalu buka kembali.';
+  String get profileCopy_reopenToContinue => 'Tutup Flux, lalu buka kembali.';
 
   @override
   String get profileCopy_signedInFromBackup =>
-      'Profil yang dipulihkan menggunakan akun WebLibre dari cadangan.';
+      'Profil yang dipulihkan menggunakan akun Flux dari cadangan.';
 
   @override
   String get profileCopy_olderBackupKeepsCredentials =>
-      'Cadangan yang dibuat oleh versi WebLibre yang lebih lama tidak memuat data tersebut, sehingga profil tetap memakai info masuk dan kredensialnya saat ini.';
+      'Cadangan yang dibuat oleh versi Flux yang lebih lama tidak memuat data tersebut, sehingga profil tetap memakai info masuk dan kredensialnya saat ini.';
 
   @override
   String profileCopy_restartCouldNotBeScheduled(String nothingChanged) {
-    return 'WebLibre tidak dapat menjadwalkan mulai ulang yang diperlukan untuk operasi ini. $nothingChanged';
+    return 'Flux tidak dapat menjadwalkan mulai ulang yang diperlukan untuk operasi ini. $nothingChanged';
   }
 
   @override
@@ -182,7 +181,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get about_githubTitle => 'GitHub';
 
   @override
-  String get account_screenTitle => 'Akun WebLibre';
+  String get account_screenTitle => 'Akun Flux';
 
   @override
   String get account_searchHint => 'Cari pengaturan akun';
@@ -209,7 +208,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get account_sectionEncryptedSync => 'Sinkronisasi Terenkripsi';
 
   @override
-  String get account_signInTitle => 'Masuk ke Akun WebLibre';
+  String get account_signInTitle => 'Masuk ke Akun Flux';
 
   @override
   String get account_signInKeywords =>
@@ -322,12 +321,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String account_adoptBodyUsable(String name) {
-    return 'WebLibre menyimpan info masuk untuk $name dari masa sebelum setiap profil memiliki akun terpisah. Info masuk ini bukan dari cadangan, dan tidak ada catatan di perangkat ini tentang profil mana pemiliknya, jadi WebLibre tidak akan menebak.';
+    return 'Flux menyimpan info masuk untuk $name dari masa sebelum setiap profil memiliki akun terpisah. Info masuk ini bukan dari cadangan, dan tidak ada catatan di perangkat ini tentang profil mana pemiliknya, jadi Flux tidak akan menebak.';
   }
 
   @override
   String get account_adoptBodyUnusable =>
-      'WebLibre menyimpan info masuk dari masa sebelum setiap profil memiliki akun terpisah, tetapi data tersimpannya rusak dan tidak dapat digunakan untuk masuk. Satu-satunya cara adalah masuk kembali; menghapusnya akan menghilangkan pesan ini.';
+      'Flux menyimpan info masuk dari masa sebelum setiap profil memiliki akun terpisah, tetapi data tersimpannya rusak dan tidak dapat digunakan untuk masuk. Satu-satunya cara adalah masuk kembali; menghapusnya akan menghilangkan pesan ini.';
 
   @override
   String get account_adoptRetryError =>
@@ -369,8 +368,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get account_signingInEllipsis => 'Sedang masuk...';
 
   @override
-  String get account_completeSignInInApp =>
-      'Selesaikan proses masuk di WebLibre';
+  String get account_completeSignInInApp => 'Selesaikan proses masuk di Flux';
 
   @override
   String get account_tooltipSignOut => 'Keluar';
@@ -380,7 +378,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get account_signOutConfirmContent =>
-      'Yakin ingin keluar dari Akun WebLibre Anda?';
+      'Yakin ingin keluar dari Akun Flux Anda?';
 
   @override
   String get account_resetSyncKeyTitle => 'Atur Ulang Kunci Sinkronisasi';
@@ -808,7 +806,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String addons_removeConfirmContent(String name) {
-    return 'Hapus $name dari WebLibre?';
+    return 'Hapus $name dari Flux?';
   }
 
   @override
@@ -832,7 +830,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get addons_switchEnabledSubtitleAllow =>
-      'Izinkan ekstensi ini berjalan di WebLibre.';
+      'Izinkan ekstensi ini berjalan di Flux.';
 
   @override
   String get addons_switchEnabledSubtitleCannot =>
@@ -872,7 +870,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get addons_menuFilterListsSubtitle =>
-      'Kelola daftar filter dan aktifkan filter yang direkomendasikan WebLibre';
+      'Kelola daftar filter dan aktifkan filter yang direkomendasikan Flux';
 
   @override
   String get addons_permissionsTitle => 'Izin';
@@ -1073,7 +1071,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get addons_statusUnsupported =>
-      'Ekstensi ini terpasang, tetapi WebLibre saat ini belum mendukungnya.';
+      'Ekstensi ini terpasang, tetapi Flux saat ini belum mendukungnya.';
 
   @override
   String get addons_permissionBookmarks => 'Membaca dan mengubah markah';
@@ -1209,7 +1207,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appLinks_dialogBody =>
-      'Tautan ini ditangani oleh aplikasi di luar WebLibre.';
+      'Tautan ini ditangani oleh aplikasi di luar Flux.';
 
   @override
   String appLinks_dialogRememberFor(String scope) {
@@ -1285,7 +1283,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_settingsTileSubtitle =>
-      'Periksa dan instal versi baru WebLibre';
+      'Periksa dan instal versi baru Flux';
 
   @override
   String get appUpdate_statusSectionTitle => 'Status';
@@ -1305,7 +1303,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get appUpdate_statusIdle => 'Belum diperiksa';
 
   @override
-  String get appUpdate_statusUpToDate => 'WebLibre sudah versi terbaru';
+  String get appUpdate_statusUpToDate => 'Flux sudah versi terbaru';
 
   @override
   String appUpdate_lastChecked(String time) {
@@ -1359,7 +1357,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_statusAwaitingPermission =>
-      'Izinkan WebLibre menginstal pembaruan';
+      'Izinkan Flux menginstal pembaruan';
 
   @override
   String get appUpdate_statusAwaitingUserAction => 'Menunggu konfirmasi';
@@ -1469,7 +1467,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String appUpdate_installedByOther(String app) {
-    return 'Versi ini diinstal oleh $app. Jika $app yang menjaga WebLibre tetap terbaru, pemeriksaan otomatis dapat dinonaktifkan di sini.';
+    return 'Versi ini diinstal oleh $app. Jika $app yang menjaga Flux tetap terbaru, pemeriksaan otomatis dapat dinonaktifkan di sini.';
   }
 
   @override
@@ -1491,7 +1489,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_failureRoutingUnavailable =>
-      'Koneksi yang diatur untuk WebLibre tidak tersedia, sehingga pembaruan tidak dapat diperiksa.';
+      'Koneksi yang diatur untuk Flux tidak tersedia, sehingga pembaruan tidak dapat diperiksa.';
 
   @override
   String get appUpdate_failureMetadataInvalid =>
@@ -1499,7 +1497,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_failureClientTooOld =>
-      'Versi WebLibre ini tidak dapat membaca informasi pembaruan saat ini. Instal versi terbaru secara manual.';
+      'Versi Flux ini tidak dapat membaca informasi pembaruan saat ini. Instal versi terbaru secara manual.';
 
   @override
   String get appUpdate_failureMetadataExpired =>
@@ -1507,7 +1505,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_failureMetadataRollback =>
-      'Server pembaruan mengirim informasi yang lebih lama daripada yang sudah dimiliki WebLibre.';
+      'Server pembaruan mengirim informasi yang lebih lama daripada yang sudah dimiliki Flux.';
 
   @override
   String get appUpdate_failureMetadataPredatesBuild =>
@@ -1539,11 +1537,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_failureApkIdentityMismatch =>
-      'Pembaruan yang diunduh ditujukan untuk build WebLibre lain dan telah dihapus.';
+      'Pembaruan yang diunduh ditujukan untuk build Flux lain dan telah dihapus.';
 
   @override
   String get appUpdate_failureSignerUntrusted =>
-      'Pembaruan yang diunduh tidak ditandatangani oleh WebLibre dan telah dihapus.';
+      'Pembaruan yang diunduh tidak ditandatangani oleh Flux dan telah dihapus.';
 
   @override
   String get appUpdate_failureAuthorizationStale =>
@@ -1559,7 +1557,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_failureInstallPermissionDenied =>
-      'WebLibre tidak diizinkan menginstal pembaruan.';
+      'Flux tidak diizinkan menginstal pembaruan.';
 
   @override
   String get appUpdate_failureInstallCancelled => 'Penginstalan dibatalkan.';
@@ -1590,7 +1588,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_failurePlayUnavailable =>
-      'Google Play tidak dapat memperbarui WebLibre saat ini.';
+      'Google Play tidak dapat memperbarui Flux saat ini.';
 
   @override
   String get appUpdate_failurePlayError =>
@@ -1621,12 +1619,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String appUpdate_announcement(String version) {
-    return 'WebLibre $version tersedia';
+    return 'Flux $version tersedia';
   }
 
   @override
-  String get appUpdate_announcementUnknownVersion =>
-      'Pembaruan WebLibre tersedia';
+  String get appUpdate_announcementUnknownVersion => 'Pembaruan Flux tersedia';
 
   @override
   String get appUpdate_announcementView => 'Lihat';
@@ -1648,7 +1645,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_permissionDialogBody =>
-      'Android memerlukan izin “Instal aplikasi tak dikenal” untuk WebLibre. Izin ini hanya digunakan untuk pembaruan WebLibre sendiri yang sudah diverifikasi.';
+      'Android memerlukan izin “Instal aplikasi tak dikenal” untuk Flux. Izin ini hanya digunakan untuk pembaruan Flux sendiri yang sudah diverifikasi.';
 
   @override
   String get appUpdate_permissionDialogOpenSettings => 'Buka pengaturan';
@@ -1658,11 +1655,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appUpdate_installDialogBody =>
-      'Android akan meminta konfirmasi pembaruan. Lalu WebLibre akan ditutup untuk menginstalnya. Buka kembali setelahnya.';
+      'Android akan meminta konfirmasi pembaruan. Lalu Flux akan ditutup untuk menginstalnya. Buka kembali setelahnya.';
 
   @override
   String get appUpdate_installDialogBodyPrivateTabs =>
-      'Android akan meminta konfirmasi pembaruan. Lalu WebLibre akan ditutup untuk menginstalnya. Buka kembali setelahnya. Tab pribadi akan ditutup.';
+      'Android akan meminta konfirmasi pembaruan. Lalu Flux akan ditutup untuk menginstalnya. Buka kembali setelahnya. Tab pribadi akan ditutup.';
 
   @override
   String get bangs_menuTitle => 'Bang';
@@ -1778,7 +1775,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Enkode spasi sebagai + alih-alih %20. Beberapa situs mewajibkan salah satu format.';
 
   @override
-  String get bangs_tooltipOfficialSearch => 'Pencarian resmi WebLibre';
+  String get bangs_tooltipOfficialSearch => 'Pencarian resmi Flux';
 
   @override
   String get bangs_tooltipCustomizeAsOwn =>
@@ -2340,14 +2337,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get browserActions_moveToBackgroundDescription =>
-      'Kirim WebLibre ke latar belakang';
+      'Kirim Flux ke latar belakang';
 
   @override
   String get browserActions_quitBrowserTitle => 'Keluar';
 
   @override
   String get browserActions_quitBrowserDescription =>
-      'Tutup semua tab dan keluar dari WebLibre';
+      'Tutup semua tab dan keluar dari Flux';
 
   @override
   String get browserActions_categoryCreate => 'Buat';
@@ -2444,7 +2441,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get browserActions_showAboutTitle => 'Tentang';
 
   @override
-  String get browserActions_showAboutDescription => 'Tentang WebLibre';
+  String get browserActions_showAboutDescription => 'Tentang Flux';
 
   @override
   String get browserActions_newContainerTitle => 'Kontainer Baru';
@@ -3945,7 +3942,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get browser_resumeFreezeStateUnknown =>
-      'Kontainer tidak dilanjutkan karena WebLibre tidak dapat memeriksa apa yang dibekukan. Coba lagi.';
+      'Kontainer tidak dilanjutkan karena Flux tidak dapat memeriksa apa yang dibekukan. Coba lagi.';
 
   @override
   String get browser_freezeBusy =>
@@ -4117,9 +4114,9 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Catatan WebLibre tentang kontainer mana yang dibekukan rusak, jadi demi keamanan WebLibre membekukan semua $count kontainer yang memiliki penyimpanan kuki sendiri. Lanjutkan masing-masing saat Anda ingin situsnya berjalan lagi.',
+          'Catatan Flux tentang kontainer mana yang dibekukan rusak, jadi demi keamanan Flux membekukan semua $count kontainer yang memiliki penyimpanan kuki sendiri. Lanjutkan masing-masing saat Anda ingin situsnya berjalan lagi.',
       one:
-          'Catatan WebLibre tentang kontainer mana yang dibekukan rusak, jadi demi keamanan WebLibre membekukan kontainer yang memiliki penyimpanan kuki sendiri. Lanjutkan kontainer tersebut saat Anda ingin situsnya berjalan lagi.',
+          'Catatan Flux tentang kontainer mana yang dibekukan rusak, jadi demi keamanan Flux membekukan kontainer yang memiliki penyimpanan kuki sendiri. Lanjutkan kontainer tersebut saat Anda ingin situsnya berjalan lagi.',
     );
     return '$_temp0';
   }
@@ -4129,7 +4126,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get browser_freezeRecoveryFailed =>
-      'WebLibre tidak dapat memulihkan daftar kontainer yang dibekukan, sehingga untuk sementara semua kontainer tetap dibekukan';
+      'Flux tidak dapat memulihkan daftar kontainer yang dibekukan, sehingga untuk sementara semua kontainer tetap dibekukan';
 
   @override
   String browser_containerDeletionNotFinished(String container) {
@@ -6391,11 +6388,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get splitView_frozenToBeSafeDetail =>
-      'Catatan kontainer yang dibekukan milik WebLibre rusak. Lanjutkan untuk memuat tab ini.';
+      'Catatan kontainer yang dibekukan milik Flux rusak. Lanjutkan untuk memuat tab ini.';
 
   @override
   String get splitView_frozenRecoveryTitle =>
-      'Dibekukan sampai WebLibre selesai memulihkan daftar kontainer yang dibekukan';
+      'Dibekukan sampai Flux selesai memulihkan daftar kontainer yang dibekukan';
 
   @override
   String get splitView_couldNotOpen => 'Tidak dapat membuka tampilan terpisah';
@@ -6504,11 +6501,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tabs_freezeRecoveryRestoring =>
-      'Catatan WebLibre tentang kontainer mana yang dibekukan rusak. Sampai dipulihkan, setiap kontainer dengan penyimpanan kuki sendiri tetap dibekukan.';
+      'Catatan Flux tentang kontainer mana yang dibekukan rusak. Sampai dipulihkan, setiap kontainer dengan penyimpanan kuki sendiri tetap dibekukan.';
 
   @override
   String get tabs_freezeRecoveryFailed =>
-      'Catatan WebLibre tentang kontainer mana yang dibekukan rusak, dan pemulihannya belum selesai. Sampai selesai, setiap kontainer dengan penyimpanan kuki sendiri tetap dibekukan.';
+      'Catatan Flux tentang kontainer mana yang dibekukan rusak, dan pemulihannya belum selesai. Sampai selesai, setiap kontainer dengan penyimpanan kuki sendiri tetap dibekukan.';
 
   @override
   String tabs_deleteContainerLockedTabs(int count) {
@@ -6534,7 +6531,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tabs_deleteContainerFreezeStateUnknown =>
-      'Kontainer tidak dihapus karena WebLibre tidak dapat memeriksa apakah kontainer tersebut dibekukan. Coba lagi.';
+      'Kontainer tidak dihapus karena Flux tidak dapat memeriksa apakah kontainer tersebut dibekukan. Coba lagi.';
 
   @override
   String get tabs_deleteContainerSiteDataPending =>
@@ -6807,7 +6804,7 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Setelah tidak digunakan selama $count menit, dihitung saat WebLibre terbuka',
+          'Setelah tidak digunakan selama $count menit, dihitung saat Flux terbuka',
     );
     return '$_temp0';
   }
@@ -6818,14 +6815,14 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Setelah tidak digunakan selama $count jam, dihitung saat WebLibre terbuka',
+          'Setelah tidak digunakan selama $count jam, dihitung saat Flux terbuka',
     );
     return '$_temp0';
   }
 
   @override
   String get tabs_autoFreezeExplanation =>
-      'Membekukan kontainer ini setelah tidak ada tab di dalamnya yang digunakan selama waktu yang Anda pilih. Hanya waktu saat WebLibre terbuka yang dihitung. Pembekuan melepas tab-tabnya dari memori dan menghentikan apa yang berjalan di latar belakang, termasuk notifikasi, sampai Anda melanjutkannya. Pembekuan ditunda selama salah satu tabnya memutar media, sedang dalam panggilan, memiliki unduhan, atau diatur ke \"Tetap aktif\". Teks yang diketik menundanya sampai kontainer tidak digunakan selama satu jam; setelah itu teks tersebut dapat hilang.';
+      'Membekukan kontainer ini setelah tidak ada tab di dalamnya yang digunakan selama waktu yang Anda pilih. Hanya waktu saat Flux terbuka yang dihitung. Pembekuan melepas tab-tabnya dari memori dan menghentikan apa yang berjalan di latar belakang, termasuk notifikasi, sampai Anda melanjutkannya. Pembekuan ditunda selama salah satu tabnya memutar media, sedang dalam panggilan, memiliki unduhan, atau diatur ke \"Tetap aktif\". Teks yang diketik menundanya sampai kontainer tidak digunakan selama satu jam; setelah itu teks tersebut dapat hilang.';
 
   @override
   String get tabs_isolatedAppLinkSettings =>
@@ -7265,7 +7262,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Jumlah goresan yang digambar sebelum saran muncul';
 
   @override
-  String get intentGatekeeper_dialogTitle => 'Buka tautan di WebLibre?';
+  String get intentGatekeeper_dialogTitle => 'Buka tautan di Flux?';
 
   @override
   String intentGatekeeper_appIsTryingToOpenLink(
@@ -7391,7 +7388,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboarding_welcomeBackTitle => 'Selamat datang kembali!';
 
   @override
-  String get onboarding_welcomeTitle => 'Selamat datang di WebLibre';
+  String get onboarding_welcomeTitle => 'Selamat datang di Flux';
 
   @override
   String get onboarding_modeRestoreTitle => 'Pulihkan dari cadangan';
@@ -7441,7 +7438,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboarding_aiWarningPoint1 =>
-      'WebLibre membaca judul tab yang terbuka dan menyarankan kontainer yang cocok untuk tiap tab beserta namanya.';
+      'Flux membaca judul tab yang terbuka dan menyarankan kontainer yang cocok untuk tiap tab beserta namanya.';
 
   @override
   String get onboarding_aiWarningPoint2 =>
@@ -7475,14 +7472,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboarding_permissionsNotificationsSubtitle =>
-      'Memungkinkan WebLibre menampilkan kemajuan unduhan';
+      'Memungkinkan Flux menampilkan kemajuan unduhan';
 
   @override
   String get onboarding_permissionsDefaultBrowserTitle => 'Peramban bawaan';
 
   @override
   String get onboarding_permissionsDefaultBrowserSubtitle =>
-      'Jadikan WebLibre sebagai peramban bawaan Anda';
+      'Jadikan Flux sebagai peramban bawaan Anda';
 
   @override
   String get onboarding_privacyBrowserLanguagesTitle => 'Bahasa situs web';
@@ -7517,7 +7514,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboarding_webEngineHardeningSubtitle =>
-      'Mengaktifkan semua pengaturan keamanan yang direkomendasikan WebLibre';
+      'Mengaktifkan semua pengaturan keamanan yang direkomendasikan Flux';
 
   @override
   String get onboarding_fingerprintProtectionTitle =>
@@ -7574,7 +7571,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboarding_presetTitle =>
-      'Seberapa banyak yang perlu ditampilkan WebLibre?';
+      'Seberapa banyak yang perlu ditampilkan Flux?';
 
   @override
   String get onboarding_presetAverageTitle => 'Sekadar menjelajah';
@@ -7741,15 +7738,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboarding_setupStepFailedUBlock =>
-      'uBlock Origin tidak dapat dipasang. WebLibre akan mencoba lagi saat dimulai berikutnya.';
+      'uBlock Origin tidak dapat dipasang. Flux akan mencoba lagi saat dimulai berikutnya.';
 
   @override
   String get onboarding_setupStepFailedFilters =>
-      'Filter uBlock Origin yang direkomendasikan tidak dapat diaktifkan. WebLibre akan mencoba lagi saat dimulai berikutnya.';
+      'Filter uBlock Origin yang direkomendasikan tidak dapat diaktifkan. Flux akan mencoba lagi saat dimulai berikutnya.';
 
   @override
   String get onboarding_setupStepFailedHardening =>
-      'Sebagian pengaturan keamanan yang disarankan tidak dapat diaktifkan. WebLibre akan mencoba lagi saat dimulai berikutnya.';
+      'Sebagian pengaturan keamanan yang disarankan tidak dapat diaktifkan. Flux akan mencoba lagi saat dimulai berikutnya.';
 
   @override
   String get onboarding_searchStepTitle => 'Pencarian';
@@ -7892,7 +7889,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get proxy_autostartLabel => 'Mulai otomatis';
 
   @override
-  String get proxy_autostartTooltip => 'Dimulai bersama WebLibre';
+  String get proxy_autostartTooltip => 'Dimulai bersama Flux';
 
   @override
   String proxy_egressIpTooltip(String ip) {
@@ -8035,7 +8032,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String proxy_wireGuardTrademarkDisclaimer(String brand) {
-    return '$brand adalah merek dagang terdaftar milik Jason A. Donenfeld; semua hak dilindungi undang-undang. WebLibre tidak didukung, disponsori, atau berafiliasi dengan Jason A. Donenfeld.';
+    return '$brand adalah merek dagang terdaftar milik Jason A. Donenfeld; semua hak dilindungi undang-undang. Flux tidak didukung, disponsori, atau berafiliasi dengan Jason A. Donenfeld.';
   }
 
   @override
@@ -8066,7 +8063,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get proxy_startAutomaticallySubtitle =>
-      'Hubungkan profil ini saat WebLibre dimulai, sehingga tab yang menggunakannya langsung siap tanpa konfirmasi';
+      'Hubungkan profil ini saat Flux dimulai, sehingga tab yang menggunakannya langsung siap tanpa konfirmasi';
 
   @override
   String proxy_dnsOverrideExplanation(String brand) {
@@ -8288,7 +8285,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get proxy_importNoImportableProxy =>
-      'Konfigurasi sing-box ini tidak berisi proksi yang dapat diimpor WebLibre.';
+      'Konfigurasi sing-box ini tidak berisi proksi yang dapat diimpor Flux.';
 
   @override
   String get proxy_importMissingType =>
@@ -8301,12 +8298,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String proxy_importDetourThroughOtherOutbound(String tag) {
-    return 'Proksi ini terhubung melalui \"$tag\", outbound lain dalam konfigurasinya. WebLibre tidak dapat merangkai proksi, dan menghubungkannya secara langsung akan memperlihatkan alamat IP Anda kepada server itu.';
+    return 'Proksi ini terhubung melalui \"$tag\", outbound lain dalam konfigurasinya. Flux tidak dapat merangkai proksi, dan menghubungkannya secara langsung akan memperlihatkan alamat IP Anda kepada server itu.';
   }
 
   @override
   String proxy_importUnresolvedDetour(String tag) {
-    return 'Proksi ini terhubung melalui \"$tag\", yang didefinisikan di bagian lain konfigurasinya. Impor seluruh konfigurasi agar WebLibre dapat memeriksa apa yang dilakukan \"$tag\".';
+    return 'Proksi ini terhubung melalui \"$tag\", yang didefinisikan di bagian lain konfigurasinya. Impor seluruh konfigurasi agar Flux dapat memeriksa apa yang dilakukan \"$tag\".';
   }
 
   @override
@@ -9157,11 +9154,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_mlDownloadsClearDialogContent =>
-      'Ini menghapus model AI dan berkas runtime ONNX yang diunduh untuk profil ini. Berkas tersebut akan diunduh lagi saat diperlukan. Mulai ulang WebLibre sebelum mencoba fitur ML lagi.';
+      'Ini menghapus model AI dan berkas runtime ONNX yang diunduh untuk profil ini. Berkas tersebut akan diunduh lagi saat diperlukan. Mulai ulang Flux sebelum mencoba fitur ML lagi.';
 
   @override
   String get settings_mlDownloadsClearedMessage =>
-      'Unduhan ML dihapus. Mulai ulang WebLibre sebelum mencoba lagi.';
+      'Unduhan ML dihapus. Mulai ulang Flux sebelum mencoba lagi.';
 
   @override
   String settings_mlDownloadsClearFailedMessage(String error) {
@@ -9313,7 +9310,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_externalLinkHandlingSubtitle =>
-      'Pilih cara tautan eksternal dibuka di WebLibre';
+      'Pilih cara tautan eksternal dibuka di Flux';
 
   @override
   String get settings_promptOptionLabel => 'Tanya';
@@ -10195,11 +10192,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_defaultBrowserTileSubtitleSet =>
-      'WebLibre adalah peramban bawaan Anda';
+      'Flux adalah peramban bawaan Anda';
 
   @override
   String get settings_defaultBrowserTileSubtitleNotSet =>
-      'Jadikan WebLibre sebagai peramban bawaan Anda';
+      'Jadikan Flux sebagai peramban bawaan Anda';
 
   @override
   String get settings_defaultBrowserButtonDefault => 'Bawaan';
@@ -10313,7 +10310,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_appLanguageTranslationsNote =>
-      'Terjemahan masih baru dan mungkin belum lengkap atau kurang akurat, jadi WebLibre menggunakan bahasa Inggris sampai Anda memilih bahasa lain. Pilih \"Bawaan sistem\" untuk mengikuti bahasa perangkat Anda.';
+      'Terjemahan masih baru dan mungkin belum lengkap atau kurang akurat, jadi Flux menggunakan bahasa Inggris sampai Anda memilih bahasa lain. Pilih \"Bawaan sistem\" untuk mengikuti bahasa perangkat Anda.';
 
   @override
   String get settings_refreshRateTitle => 'Kecepatan Refresh';
@@ -10417,7 +10414,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_indexDefaultBrowserSubtitle =>
-      'Jadikan WebLibre sebagai peramban bawaan Anda';
+      'Jadikan Flux sebagai peramban bawaan Anda';
 
   @override
   String get settings_appearanceSectionTitle => 'Tampilan';
@@ -10435,7 +10432,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_indexAppLanguageSubtitle =>
-      'Pilih bahasa untuk antarmuka WebLibre sendiri';
+      'Pilih bahasa untuk antarmuka Flux sendiri';
 
   @override
   String get settings_indexRefreshRateSubtitle =>
@@ -10897,18 +10894,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_autoDeleteBrowsingDataSubtitle =>
-      'Hapus data penjelajahan yang dipilih saat keluar atau setiap kali WebLibre dimulai';
+      'Hapus data penjelajahan yang dipilih saat keluar atau setiap kali Flux dimulai';
 
   @override
   String get settings_autoDeleteBrowsingDataQuitOnlySubtitle =>
-      'Hapus data penjelajahan yang dipilih saat keluar dari WebLibre';
+      'Hapus data penjelajahan yang dipilih saat keluar dari Flux';
 
   @override
   String get settings_autoDeleteOnStartTitle => 'Hapus Juga Saat Dimulai';
 
   @override
   String get settings_autoDeleteOnStartSubtitle =>
-      'Mencakup sesi yang berakhir tanpa \"Keluar\", misalnya saat WebLibre diusap dari daftar terbaru atau ditutup Android di latar belakang. Jika nonaktif, datanya tetap ada hingga Anda keluar berikutnya.';
+      'Mencakup sesi yang berakhir tanpa \"Keluar\", misalnya saat Flux diusap dari daftar terbaru atau ditutup Android di latar belakang. Jika nonaktif, datanya tetap ada hingga Anda keluar berikutnya.';
 
   @override
   String get settings_confirmBeforeQuitTitle => 'Konfirmasi Sebelum Keluar';
@@ -10919,7 +10916,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_confirmBeforeQuitSubtitle =>
-      'Tanyakan sebelum \"Keluar\" menutup WebLibre. Tekan lama \"Keluar\" untuk melewati pertanyaan ini.';
+      'Tanyakan sebelum \"Keluar\" menutup Flux. Tekan lama \"Keluar\" untuk melewati pertanyaan ini.';
 
   @override
   String get settings_trackingProtectionExceptionsSearchHint =>
@@ -11154,7 +11151,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_uBlockFilterListsTileSubtitle =>
-      'Kelola daftar filter dan aktifkan filter yang direkomendasikan WebLibre';
+      'Kelola daftar filter dan aktifkan filter yang direkomendasikan Flux';
 
   @override
   String get settings_fissionEnabledTitle => 'Fission (Isolasi Situs)';
@@ -11214,7 +11211,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_blockAppsOpeningBrowserSubtitle =>
-      'Tanya sebelum membuka tautan yang dikirim aplikasi lain ke WebLibre.';
+      'Tanya sebelum membuka tautan yang dikirim aplikasi lain ke Flux.';
 
   @override
   String get settings_managedAppsSectionHeader => 'Aplikasi yang dikelola';
@@ -11346,7 +11343,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_transferExportFolderRefused =>
-      'WebLibre tidak lagi dapat menyimpan ke folder ekspor. Pilih folder itu lagi, lalu coba ulang: memilih folder yang sama akan memperbarui akses.';
+      'Flux tidak lagi dapat menyimpan ke folder ekspor. Pilih folder itu lagi, lalu coba ulang: memilih folder yang sama akan memperbarui akses.';
 
   @override
   String get settings_transferExportFolderFull =>
@@ -11376,7 +11373,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_transferImportNothingApplicable =>
-      'Ekspor ini tidak berisi apa pun yang dapat diterapkan oleh versi WebLibre ini.';
+      'Ekspor ini tidak berisi apa pun yang dapat diterapkan oleh versi Flux ini.';
 
   @override
   String get settings_transferImportedSuccess => 'Pengaturan diimpor';
@@ -11423,7 +11420,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_importErrorNotSettingsExport =>
-      'Ini bukan ekspor pengaturan WebLibre.';
+      'Ini bukan ekspor pengaturan Flux.';
 
   @override
   String get settings_importErrorMissingFormatVersion =>
@@ -11431,7 +11428,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String settings_importErrorNewerFormatVersion(int version, int supported) {
-    return 'Ekspor ini ditulis oleh versi WebLibre yang lebih baru (format $version, versi ini hanya dapat membaca hingga $supported). Perbarui aplikasi, lalu coba lagi.';
+    return 'Ekspor ini ditulis oleh versi Flux yang lebih baru (format $version, versi ini hanya dapat membaca hingga $supported). Perbarui aplikasi, lalu coba lagi.';
   }
 
   @override
@@ -11450,12 +11447,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String settings_importErrorUnreadablePrefsLine(String section, String line) {
-    return 'Bagian \"$section\" memiliki baris yang tidak dapat dibaca WebLibre: \"$line\". Mengimpornya akan mengatur ulang preferensi alih-alih memulihkannya.';
+    return 'Bagian \"$section\" memiliki baris yang tidak dapat dibaca Flux: \"$line\". Mengimpornya akan mengatur ulang preferensi alih-alih memulihkannya.';
   }
 
   @override
   String settings_importErrorNotPrefsSnapshot(String section) {
-    return 'Bagian \"$section\" bukan snapshot preferensi WebLibre.';
+    return 'Bagian \"$section\" bukan snapshot preferensi Flux.';
   }
 
   @override
@@ -11465,7 +11462,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String settings_importErrorUnreadablePref(String section, String pref) {
-    return 'Bagian \"$section\" berisi preferensi yang tidak dapat dibaca kembali oleh WebLibre: \"$pref\".';
+    return 'Bagian \"$section\" berisi preferensi yang tidak dapat dibaca kembali oleh Flux: \"$pref\".';
   }
 
   @override
@@ -11474,7 +11471,7 @@ class AppLocalizationsId extends AppLocalizations {
     int version,
     int supported,
   ) {
-    return 'Bagian \"$section\" ditulis oleh versi WebLibre yang lebih baru (skema $version, versi ini hanya dapat membaca hingga $supported). Perbarui aplikasi, lalu coba lagi.';
+    return 'Bagian \"$section\" ditulis oleh versi Flux yang lebih baru (skema $version, versi ini hanya dapat membaca hingga $supported). Perbarui aplikasi, lalu coba lagi.';
   }
 
   @override
@@ -11969,7 +11966,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_ublockApplyHardeningsDialogMessage =>
-      'Ini mengaktifkan daftar filter tambahan pilihan WebLibre dan menambahkan daftar yang menghapus bagian pelacakan dari tautan.';
+      'Ini mengaktifkan daftar filter tambahan pilihan Flux dan menambahkan daftar yang menghapus bagian pelacakan dari tautan.';
 
   @override
   String get settings_ublockInfoBannerMessage =>
@@ -11996,11 +11993,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Aktifkan sekumpulan daftar filter tambahan pilihan.';
 
   @override
-  String get settings_ublockManageTitle => 'Kelola dengan WebLibre';
+  String get settings_ublockManageTitle => 'Kelola dengan Flux';
 
   @override
   String get settings_ublockManageSubtitle =>
-      'WebLibre mengatur daftar filter uBlock Origin yang aktif pada saat peramban dimulai berikutnya.';
+      'Flux mengatur daftar filter uBlock Origin yang aktif pada saat peramban dimulai berikutnya.';
 
   @override
   String get settings_ublockManageHint =>
@@ -12025,7 +12022,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_ublockExternalListsHint =>
-      'URL mentah diteruskan ke uBlock Origin sebagai daftar eksternal. Deskripsi hanya ditampilkan di sini, di WebLibre.';
+      'URL mentah diteruskan ke uBlock Origin sebagai daftar eksternal. Deskripsi hanya ditampilkan di sini, di Flux.';
 
   @override
   String get settings_ublockNoExternalLists =>
@@ -12211,7 +12208,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Pasang dan kelola sumber ekstensi';
 
   @override
-  String get settings_categoryAccountTitle => 'Akun WebLibre';
+  String get settings_categoryAccountTitle => 'Akun Flux';
 
   @override
   String get settings_categoryAccountKeywords =>
@@ -12334,7 +12331,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_indexAppOpeningProtectionSubtitle =>
-      'Atur aplikasi mana yang boleh membuka WebLibre secara langsung';
+      'Atur aplikasi mana yang boleh membuka Flux secara langsung';
 
   @override
   String get settings_privacySectionDataManagementTitle => 'Pengelolaan Data';
@@ -12822,7 +12819,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Tampilkan ikon situs web alih-alih gambar mini halaman di tampilan daftar tab';
 
   @override
-  String get settings_previewPageTitle => 'Pratinjau WebLibre';
+  String get settings_previewPageTitle => 'Pratinjau Flux';
 
   @override
   String get settings_previewTabNews => 'Berita';
@@ -12960,9 +12957,9 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count bagian dalam berkas ini ($sections) tidak dapat dibaca oleh versi WebLibre ini dan akan dilewati.',
+          '$count bagian dalam berkas ini ($sections) tidak dapat dibaca oleh versi Flux ini dan akan dilewati.',
       one:
-          '1 bagian dalam berkas ini ($sections) tidak dapat dibaca oleh versi WebLibre ini dan akan dilewati.',
+          '1 bagian dalam berkas ini ($sections) tidak dapat dibaca oleh versi Flux ini dan akan dilewati.',
     );
     return '$_temp0';
   }
@@ -13152,7 +13149,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_categoryFeatureControlSubtitle =>
-      'Pilih fitur yang ditampilkan WebLibre';
+      'Pilih fitur yang ditampilkan Flux';
 
   @override
   String get settings_categoryFeatureControlKeywords =>
@@ -13160,7 +13157,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_featureControlIntro =>
-      'Sembunyikan fitur yang tidak Anda gunakan agar WebLibre tetap sederhana. Selama fitur disembunyikan, pengaturannya menggunakan nilai bawaan. Perubahan Anda tetap disimpan dan diterapkan lagi saat Anda menampilkannya. Koneksi dan apa pun yang Anda buat tetap berjalan.';
+      'Sembunyikan fitur yang tidak Anda gunakan agar Flux tetap sederhana. Selama fitur disembunyikan, pengaturannya menggunakan nilai bawaan. Perubahan Anda tetap disimpan dan diterapkan lagi saat Anda menampilkannya. Koneksi dan apa pun yang Anda buat tetap berjalan.';
 
   @override
   String get settings_featureControlHiddenInUse =>
@@ -13217,7 +13214,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settings_autoSleepTabsSubtitle =>
-      'Selama WebLibre terbuka, melepas tab yang sudah lama tidak Anda lihat dari memori. Ketuk Bangunkan pada tab yang tidur untuk memuatnya lagi.';
+      'Selama Flux terbuka, melepas tab yang sudah lama tidak Anda lihat dari memori. Ketuk Bangunkan pada tab yang tidur untuk memuatnya lagi.';
 
   @override
   String get settings_autoSleepTabsKeywords =>
@@ -13744,12 +13741,12 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String tor_startAutomaticallySectionSubtitle(String brand) {
-    return 'Hubungkan layanan $brand saat WebLibre dimulai';
+    return 'Hubungkan layanan $brand saat Flux dimulai';
   }
 
   @override
   String tor_startAutomaticallySubtitle(String brand) {
-    return 'Hubungkan layanan $brand saat WebLibre dimulai, sehingga tab yang menggunakannya langsung siap tanpa konfirmasi';
+    return 'Hubungkan layanan $brand saat Flux dimulai, sehingga tab yang menggunakannya langsung siap tanpa konfirmasi';
   }
 
   @override
@@ -13860,7 +13857,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String tor_trademarkDisclaimer(String brand) {
-    return '$brand adalah merek dagang dari The Tor Project; semua hak dilindungi undang-undang. WebLibre tidak didukung, disponsori, atau berafiliasi dengan Tor Project.';
+    return '$brand adalah merek dagang dari The Tor Project; semua hak dilindungi undang-undang. Flux tidak didukung, disponsori, atau berafiliasi dengan Tor Project.';
   }
 
   @override
@@ -13911,7 +13908,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_backupRestartsTitle =>
-      'WebLibre dimulai ulang untuk melakukan ini';
+      'Flux dimulai ulang untuk melakukan ini';
 
   @override
   String user_backupRestartsSubtitle(String restartClosesCurrentProfile) {
@@ -13924,7 +13921,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_setPasswordNextSubtitle =>
-      'Setelah dimulai ulang, WebLibre akan meminta kata sandi berkas cadangan.';
+      'Setelah dimulai ulang, Flux akan meminta kata sandi berkas cadangan.';
 
   @override
   String get user_verifyBackupIntegrityTitle =>
@@ -13939,11 +13936,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String user_tempDataSkippedSubtitle(String shortcutsNeedPinningAgain) {
-    return 'Berkas cache dan data lain yang dapat dibuat ulang oleh WebLibre tidak disimpan. $shortcutsNeedPinningAgain';
+    return 'Berkas cache dan data lain yang dapat dibuat ulang oleh Flux tidak disimpan. $shortcutsNeedPinningAgain';
   }
 
   @override
-  String get user_accountDataIncludedTitle => 'Data akun WebLibre disertakan';
+  String get user_accountDataIncludedTitle => 'Data akun Flux disertakan';
 
   @override
   String user_accountDataIncludedSubtitle(String profileSecretDataDescription) {
@@ -13951,8 +13948,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get user_closingToTakeBackup =>
-      'Menutup WebLibre untuk membuat cadangan…';
+  String get user_closingToTakeBackup => 'Menutup Flux untuk membuat cadangan…';
 
   @override
   String get user_actionBackup => 'Cadangkan';
@@ -13993,7 +13989,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_backupFolderRefusedContent =>
-      'WebLibre tidak lagi dapat membuat berkas di folder ini, meskipun folder itu masih ada. Pilih folder itu lagi: memilih folder yang sama akan memperbarui akses. Jika tidak membantu, pilih folder baru, misalnya di dalam Dokumen.';
+      'Flux tidak lagi dapat membuat berkas di folder ini, meskipun folder itu masih ada. Pilih folder itu lagi: memilih folder yang sama akan memperbarui akses. Jika tidak membantu, pilih folder baru, misalnya di dalam Dokumen.';
 
   @override
   String user_backupFolderStillRefused(String folderName) {
@@ -14072,7 +14068,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_lockMethodNoneSubtitle =>
-      'Siapa pun yang menggunakan WebLibre di perangkat ini dapat membuka profil ini';
+      'Siapa pun yang menggunakan Flux di perangkat ini dapat membuka profil ini';
 
   @override
   String get user_lockMethodDeviceTitle => 'Kunci perangkat';
@@ -14097,7 +14093,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_profilePasswordUnrecoverableSubtitle =>
-      'Tanpa kata sandi, profil ini tidak dapat dibuka, dicadangkan, atau dihapus. Kata sandi ini mengunci WebLibre, tetapi tidak mengenkripsi data profil.';
+      'Tanpa kata sandi, profil ini tidak dapat dibuka, dicadangkan, atau dihapus. Kata sandi ini mengunci Flux, tetapi tidak mengenkripsi data profil.';
 
   @override
   String get user_setProfilePasswordTitle => 'Atur kata sandi profil';
@@ -14121,7 +14117,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_profilePasswordInterrupted =>
-      'WebLibre ditinggalkan saat pemeriksaan. Masukkan kata sandi lagi.';
+      'Flux ditinggalkan saat pemeriksaan. Masukkan kata sandi lagi.';
 
   @override
   String get user_profilePasswordSaveFailed =>
@@ -14196,7 +14192,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_lockInBackgroundSubtitle =>
-      'Segera setelah WebLibre meninggalkan layar';
+      'Segera setelah Flux meninggalkan layar';
 
   @override
   String get user_lockAfterTimeoutTitle => 'Kunci setelah batas waktu';
@@ -14210,7 +14206,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_lockOnStartupSubtitle =>
-      'Buka kunci sekali saat memulai, lalu tetap terbuka hingga WebLibre ditutup sepenuhnya';
+      'Buka kunci sekali saat memulai, lalu tetap terbuka hingga Flux ditutup sepenuhnya';
 
   @override
   String get user_timeoutFieldTitle => 'Batas waktu';
@@ -14283,7 +14279,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_newProfileNoSignInTitle =>
-      'Profil baru dimulai tanpa info masuk WebLibre';
+      'Profil baru dimulai tanpa info masuk Flux';
 
   @override
   String get user_newProfileNoSignInSubtitle =>
@@ -14353,7 +14349,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get user_accountDataRestoredTitle => 'Data akun WebLibre dipulihkan';
+  String get user_accountDataRestoredTitle => 'Data akun Flux dipulihkan';
 
   @override
   String user_accountDataRestoredSubtitle(
@@ -14393,8 +14389,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get user_restoringBackupProgress => 'Memulihkan cadangan…';
 
   @override
-  String get user_closingToRestoreProgress =>
-      'Menutup WebLibre untuk memulihkan…';
+  String get user_closingToRestoreProgress => 'Menutup Flux untuk memulihkan…';
 
   @override
   String get user_actionRestore => 'Pulihkan';
@@ -14406,7 +14401,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String user_switchClosesReopensAs(String profileName) {
-    return 'WebLibre akan ditutup dan dibuka kembali sebagai \"$profileName\".';
+    return 'Flux akan ditutup dan dibuka kembali sebagai \"$profileName\".';
   }
 
   @override
@@ -14469,7 +14464,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get user_quitBrowserDontAskAgainSavesQuitAndStart =>
-      'Data yang dicentang di atas akan dihapus setiap kali keluar dan setiap kali WebLibre dimulai. Anda dapat mengubah keduanya di pengaturan.';
+      'Data yang dicentang di atas akan dihapus setiap kali keluar dan setiap kali Flux dimulai. Anda dapat mengubah keduanya di pengaturan.';
 
   @override
   String get user_quitBrowserDeleteDataTitle => 'Hapus data penjelajahan';
@@ -15385,14 +15380,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_haltMaintenanceBody =>
-      'Pencadangan, pemulihan, atau penghapusan dari sesi sebelumnya belum selesai. WebLibre harus menyelesaikannya sebelum profil apa pun dapat dibuka.';
+      'Pencadangan, pemulihan, atau penghapusan dari sesi sebelumnya belum selesai. Flux harus menyelesaikannya sebelum profil apa pun dapat dibuka.';
 
   @override
   String get startup_haltUnavailableTitle => 'Proses awal belum siap';
 
   @override
   String startup_haltUnavailableBody(String reopenToContinue) {
-    return 'WebLibre perlu dimulai ulang sebelum dapat memilih profil. $reopenToContinue';
+    return 'Flux perlu dimulai ulang sebelum dapat memilih profil. $reopenToContinue';
   }
 
   @override
@@ -15400,7 +15395,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_haltProfileAccessBusyBody =>
-      'Tugas WebLibre lain masih menggunakan profil ini. Coba lagi sebentar lagi.';
+      'Tugas Flux lain masih menggunakan profil ini. Coba lagi sebentar lagi.';
 
   @override
   String get startup_haltNoProfileTitle =>
@@ -15408,7 +15403,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_haltNoProfileBody =>
-      'WebLibre tidak dapat membaca profil yang ada atau membuat profil baru. Penyimpanan mungkin penuh atau tidak tersedia.';
+      'Flux tidak dapat membaca profil yang ada atau membuat profil baru. Penyimpanan mungkin penuh atau tidak tersedia.';
 
   @override
   String get startup_haltArbitrationFailedTitle =>
@@ -15416,7 +15411,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String startup_haltArbitrationFailedBody(String reopenToContinue) {
-    return 'WebLibre tidak akan menebak profil mana yang digunakan. $reopenToContinue';
+    return 'Flux tidak akan menebak profil mana yang digunakan. $reopenToContinue';
   }
 
   @override
@@ -15426,7 +15421,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get startup_tryingAgain => 'Mencoba lagi…';
 
   @override
-  String get startup_closeWebLibre => 'Tutup WebLibre';
+  String get startup_closeWebLibre => 'Tutup Flux';
 
   @override
   String get startup_technicalDetails => 'Detail teknis';
@@ -15440,7 +15435,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceNotRunnableUnsupported =>
-      'Tugas ini dibuat oleh versi WebLibre yang lebih baru dan tidak dapat dijalankan di sini.';
+      'Tugas ini dibuat oleh versi Flux yang lebih baru dan tidak dapat dijalankan di sini.';
 
   @override
   String get startup_maintenanceNotRunnableNoDestination =>
@@ -15452,11 +15447,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceNotRunnableRestoreHere =>
-      'WebLibre tidak dapat memulihkan dari layar awal ini.';
+      'Flux tidak dapat memulihkan dari layar awal ini.';
 
   @override
   String get startup_maintenanceNotRunnableDeleteHere =>
-      'WebLibre tidak dapat menghapus profil dari layar awal ini.';
+      'Flux tidak dapat menghapus profil dari layar awal ini.';
 
   @override
   String get startup_maintenanceRecoveredRestore =>
@@ -15482,7 +15477,7 @@ class AppLocalizationsId extends AppLocalizations {
     String nothingChanged,
     String reopenToContinue,
   ) {
-    return 'WebLibre tidak dapat lagi bekerja dengan aman pada profil ini. $nothingChanged $reopenToContinue';
+    return 'Flux tidak dapat lagi bekerja dengan aman pada profil ini. $nothingChanged $reopenToContinue';
   }
 
   @override
@@ -15496,7 +15491,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceEvidenceDiscardedKept =>
-      'Catatan tugas yang terputus telah dibuang. WebLibre tidak dapat menentukan milik profil mana data yang tersimpan, sehingga data tersebut tetap disimpan di perangkat alih-alih dihapus.';
+      'Catatan tugas yang terputus telah dibuang. Flux tidak dapat menentukan milik profil mana data yang tersimpan, sehingga data tersebut tetap disimpan di perangkat alih-alih dihapus.';
 
   @override
   String startup_maintenanceWrongPassword(String nothingChanged) {
@@ -15515,7 +15510,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String startup_maintenanceUnsupportedArchiveVersion(String nothingChanged) {
-    return 'Berkas cadangan ini dibuat oleh versi WebLibre yang lebih baru dan tidak dapat dibaca di sini. $nothingChanged';
+    return 'Berkas cadangan ini dibuat oleh versi Flux yang lebih baru dan tidak dapat dibaca di sini. $nothingChanged';
   }
 
   @override
@@ -15547,7 +15542,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String startup_maintenanceBackupFolderFull(String nothingChanged) {
-    return 'Penyimpanan tempat folder cadangan berada sudah penuh. Kosongkan ruang di sana, lalu coba ulang, atau buka WebLibre dan mulai cadangan baru ke folder lain. $nothingChanged';
+    return 'Penyimpanan tempat folder cadangan berada sudah penuh. Kosongkan ruang di sana, lalu coba ulang, atau buka Flux dan mulai cadangan baru ke folder lain. $nothingChanged';
   }
 
   @override
@@ -15556,22 +15551,22 @@ class AppLocalizationsId extends AppLocalizations {
     String free,
     String nothingChanged,
   ) {
-    return 'Cadangan memerlukan sekitar $required, tetapi hanya tersisa $free di penyimpanan tempat folder cadangan berada. Kosongkan ruang di sana, lalu coba ulang, atau buka WebLibre dan mulai cadangan baru ke folder lain. $nothingChanged';
+    return 'Cadangan memerlukan sekitar $required, tetapi hanya tersisa $free di penyimpanan tempat folder cadangan berada. Kosongkan ruang di sana, lalu coba ulang, atau buka Flux dan mulai cadangan baru ke folder lain. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupFolderUnresponsive(String nothingChanged) {
-    return 'Penyimpanan folder cadangan tidak merespons. Pastikan penyimpanan itu tersedia (terhubung, atau daring untuk folder cloud), lalu coba ulang, atau buka WebLibre dan mulai cadangan baru ke folder lain. $nothingChanged';
+    return 'Penyimpanan folder cadangan tidak merespons. Pastikan penyimpanan itu tersedia (terhubung, atau daring untuk folder cloud), lalu coba ulang, atau buka Flux dan mulai cadangan baru ke folder lain. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupIncomplete(String nothingChanged) {
-    return 'Folder cadangan tidak menerima cadangan secara utuh, jadi cadangan itu tidak dipertahankan. Coba ulang. Jika terus terjadi, buka WebLibre dan mulai cadangan baru ke folder lain. $nothingChanged';
+    return 'Folder cadangan tidak menerima cadangan secara utuh, jadi cadangan itu tidak dipertahankan. Coba ulang. Jika terus terjadi, buka Flux dan mulai cadangan baru ke folder lain. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupWriteFailed(String nothingChanged) {
-    return 'Cadangan tidak dapat ditulis ke folder. Folder tetap dipilih. Coba ulang, dan jika terus gagal, buka WebLibre dan mulai cadangan baru ke folder lain. $nothingChanged';
+    return 'Cadangan tidak dapat ditulis ke folder. Folder tetap dipilih. Coba ulang, dan jika terus gagal, buka Flux dan mulai cadangan baru ke folder lain. $nothingChanged';
   }
 
   @override
@@ -15579,12 +15574,12 @@ class AppLocalizationsId extends AppLocalizations {
     String detail,
     String nothingChanged,
   ) {
-    return 'Cadangan tidak dapat ditulis ke folder ($detail). Folder tetap dipilih. Coba ulang, dan jika terus gagal, buka WebLibre dan mulai cadangan baru ke folder lain. $nothingChanged';
+    return 'Cadangan tidak dapat ditulis ke folder ($detail). Folder tetap dipilih. Coba ulang, dan jika terus gagal, buka Flux dan mulai cadangan baru ke folder lain. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupArchiveUnreadable(String nothingChanged) {
-    return 'Cadangan yang sudah selesai tidak dapat dibaca dari penyimpanan internal WebLibre untuk disalin ke folder. Coba ulang. $nothingChanged';
+    return 'Cadangan yang sudah selesai tidak dapat dibaca dari penyimpanan internal Flux untuk disalin ke folder. Coba ulang. $nothingChanged';
   }
 
   @override
@@ -15624,7 +15619,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceMustFinish =>
-      'Tugas ini harus selesai sebelum profil apa pun dapat dibuka. WebLibre menjaga profil tetap tertutup selama proses berlangsung.';
+      'Tugas ini harus selesai sebelum profil apa pun dapat dibuka. Flux menjaga profil tetap tertutup selama proses berlangsung.';
 
   @override
   String get startup_maintenanceNothingLeft =>
@@ -15632,7 +15627,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceCannotReadRecord =>
-      'WebLibre menemukan pekerjaan profil yang terputus, tetapi tidak dapat membaca catatannya.';
+      'Flux menemukan pekerjaan profil yang terputus, tetapi tidak dapat membaca catatannya.';
 
   @override
   String get startup_maintenancePasswordLabel => 'Kata sandi berkas cadangan';
@@ -15669,14 +15664,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Buang catatan dan lanjutkan';
 
   @override
-  String get startup_maintenanceOpenWebLibreRetry => 'Buka WebLibre';
+  String get startup_maintenanceOpenWebLibreRetry => 'Buka Flux';
 
   @override
-  String get startup_maintenanceOpenWebLibre => 'Buka WebLibre';
+  String get startup_maintenanceOpenWebLibre => 'Buka Flux';
 
   @override
   String get startup_maintenanceTakesSeveralMinutes =>
-      'Ini dapat memakan waktu beberapa menit. Biarkan WebLibre tetap terbuka.';
+      'Ini dapat memakan waktu beberapa menit. Biarkan Flux tetap terbuka.';
 
   @override
   String get startup_maintenanceThenAfterThisOne =>
@@ -15695,7 +15690,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceInterruptedUnreadable =>
-      'Tugas ini terputus setelah dimulai, dan WebLibre tidak dapat membaca apa yang sedang dikerjakannya. Tugas ini tidak dapat dijalankan lagi sebelum catatan tersebut ditangani.';
+      'Tugas ini terputus setelah dimulai, dan Flux tidak dapat membaca apa yang sedang dikerjakannya. Tugas ini tidak dapat dijalankan lagi sebelum catatan tersebut ditangani.';
 
   @override
   String get startup_maintenanceDiscardDialogTitle =>
@@ -15703,7 +15698,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceDiscardDialogContent =>
-      'WebLibre tidak dapat membaca apa yang sedang dilakukan oleh pencadangan, pemulihan, atau penghapusan saat terhenti. Membuang catatan memungkinkan peramban dibuka lagi, tetapi profil yang sedang digantikan mungkin perlu diperiksa setelahnya.\n\nJika profil tersebut hilang, WebLibre memulihkan data yang disimpannya sebelum penggantian. Jika profil tersebut ada, WebLibre menghapus data tersimpan itu. Jika WebLibre tidak dapat menentukan milik profil mana data tersimpan tersebut, data itu tetap disimpan alih-alih dihapus.';
+      'Flux tidak dapat membaca apa yang sedang dilakukan oleh pencadangan, pemulihan, atau penghapusan saat terhenti. Membuang catatan memungkinkan peramban dibuka lagi, tetapi profil yang sedang digantikan mungkin perlu diperiksa setelahnya.\n\nJika profil tersebut hilang, Flux memulihkan data yang disimpannya sebelum penggantian. Jika profil tersebut ada, Flux menghapus data tersimpan itu. Jika Flux tidak dapat menentukan milik profil mana data tersimpan tersebut, data itu tetap disimpan alih-alih dihapus.';
 
   @override
   String get startup_maintenanceDiscardIt => 'Buang';
@@ -15827,7 +15822,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceRestoreCloneConsequence =>
-      'Pemulihan ini dibuat oleh versi WebLibre yang lebih baru dan tidak dapat dijalankan di sini.';
+      'Pemulihan ini dibuat oleh versi Flux yang lebih baru dan tidak dapat dijalankan di sini.';
 
   @override
   String startup_maintenanceRestoreCloneActivity(String profileName) {
@@ -15855,7 +15850,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startup_maintenanceUnknownConsequence =>
-      'Tugas ini dibuat oleh versi WebLibre yang lebih baru dan tidak dapat dijalankan.';
+      'Tugas ini dibuat oleh versi Flux yang lebih baru dan tidak dapat dijalankan.';
 
   @override
   String get startup_maintenanceUnknownActivity => 'Sedang bekerja…';

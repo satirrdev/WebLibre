@@ -1,7 +1,7 @@
 /*
  * Copyright (c) 2024-2026 Fabian Freund.
  *
- * This file is part of WebLibre
+ * This file is part of Flux
  * (see https://weblibre.eu).
  *
  * This program is free software: you can redistribute it and/or modify
@@ -98,7 +98,7 @@ class FluxShieldScreen extends ConsumerWidget {
                         const RadioListTile<TrackingProtectionPolicy>.adaptive(
                           value: TrackingProtectionPolicy.recommended,
                           title: Text('Standar'),
-                          subtitle: Text('Seimbang, bawaan Firefox/WebLibre'),
+                          subtitle: Text('Seimbang, bawaan Firefox/Flux'),
                         ),
                         const RadioListTile<TrackingProtectionPolicy>.adaptive(
                           value: TrackingProtectionPolicy.strict,

@@ -226,10 +226,10 @@ abstract class AppLocalizations {
   /// **'tabs, history, bookmarks, settings and saved site logins'**
   String get profileCopy_dataDescription;
 
-  /// List fragment inserted into sentences about profile backups. Names the sensitive account data that backups include. Lowercase, no final period. WebLibre is the app name.
+  /// List fragment inserted into sentences about profile backups. Names the sensitive account data that backups include. Lowercase, no final period. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre account sign-in, sync setup and proxy details'**
+  /// **'Flux account sign-in, sync setup and proxy details'**
   String get profileCopy_secretDataDescription;
 
   /// Standalone sentence appended to warnings before deleting or overwriting a browser profile.
@@ -247,37 +247,37 @@ abstract class AppLocalizations {
   /// Standalone sentence in profile backup, restore and delete screens: the app has to restart to carry out the operation. Always followed by further sentences.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre must restart to do this.'**
+  /// **'Flux must restart to do this.'**
   String get profileCopy_restartsToWork;
 
   /// Standalone sentence in the backup restore flow: after restarting, the app asks for the backup file password.
   ///
   /// In en, this message translates to:
-  /// **'After restarting, WebLibre asks for the backup file password.'**
+  /// **'After restarting, Flux asks for the backup file password.'**
   String get profileCopy_asksPasswordAfterRestart;
 
   /// Standalone instruction appended to startup error messages that can only be cleared by fully closing and reopening the app.
   ///
   /// In en, this message translates to:
-  /// **'Close WebLibre and open it again.'**
+  /// **'Close Flux and open it again.'**
   String get profileCopy_reopenToContinue;
 
   /// Standalone sentence in the warning before restoring a backup over an existing profile: account sign-ins are taken from the backup, not kept from the replaced profile.
   ///
   /// In en, this message translates to:
-  /// **'The restored profile uses the WebLibre account from the backup.'**
+  /// **'The restored profile uses the Flux account from the backup.'**
   String get profileCopy_signedInFromBackup;
 
   /// Standalone sentence that follows the note that a restored profile uses the account from the backup. "These" refers to the account sign-in and credentials; backups from older app versions have none, so the current ones are kept.
   ///
   /// In en, this message translates to:
-  /// **'A backup made by an older version of WebLibre carries none of these, and the profile keeps the ones it has now.'**
+  /// **'A backup made by an older version of Flux carries none of these, and the profile keeps the ones it has now.'**
   String get profileCopy_olderBackupKeepsCredentials;
 
   /// Error message when a profile backup, restore or delete needs an app restart that the system refused to schedule. nothingChanged is the sentence "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'WebLibre could not schedule the restart required for this operation. {nothingChanged}'**
+  /// **'Flux could not schedule the restart required for this operation. {nothingChanged}'**
   String profileCopy_restartCouldNotBeScheduled(String nothingChanged);
 
   /// Standalone sentence in profile backup and restore screens: home-screen shortcuts that open a profile stop working after a restore and must be added to the home screen again.
@@ -382,13 +382,13 @@ abstract class AppLocalizations {
   /// **'GitHub'**
   String get about_githubTitle;
 
-  /// Title of the settings screen for the WebLibre Account (the app's own optional online account for the supporter subscription, search credits and encrypted settings sync). WebLibre is the app name.
+  /// Title of the settings screen for the Flux Account (the app's own optional online account for the supporter subscription, search credits and encrypted settings sync). Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre Account'**
+  /// **'Flux Account'**
   String get account_screenTitle;
 
-  /// Placeholder of the search field on the WebLibre Account screen.
+  /// Placeholder of the search field on the Flux Account screen.
   ///
   /// In en, this message translates to:
   /// **'Search account settings'**
@@ -400,19 +400,19 @@ abstract class AppLocalizations {
   /// **'Failed to load account'**
   String get account_loadFailed;
 
-  /// Section heading on the WebLibre Account screen for sign-in status.
+  /// Section heading on the Flux Account screen for sign-in status.
   ///
   /// In en, this message translates to:
   /// **'Account'**
   String get account_sectionAccount;
 
-  /// Section heading on the WebLibre Account screen for the supporter subscription.
+  /// Section heading on the Flux Account screen for the supporter subscription.
   ///
   /// In en, this message translates to:
   /// **'Subscription'**
   String get account_sectionSubscription;
 
-  /// Section heading on the WebLibre Account screen for prepaid search credits.
+  /// Section heading on the Flux Account screen for prepaid search credits.
   ///
   /// In en, this message translates to:
   /// **'Search Credits'**
@@ -436,10 +436,10 @@ abstract class AppLocalizations {
   /// **'Encrypted Sync'**
   String get account_sectionEncryptedSync;
 
-  /// Row that starts signing in to the WebLibre Account; also the title of the account section while signed out.
+  /// Row that starts signing in to the Flux Account; also the title of the account section while signed out.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to WebLibre Account'**
+  /// **'Sign in to Flux Account'**
   String get account_signInTitle;
 
   /// Comma-separated search terms for this setting. Not displayed; include synonyms users might type.
@@ -631,13 +631,13 @@ abstract class AppLocalizations {
   /// Body of the leftover sign-in card. name is the account's email or name, or "a previous sign-in".
   ///
   /// In en, this message translates to:
-  /// **'WebLibre kept a sign-in for {name} from before profiles had separate accounts. It is not from a backup, and nothing on this device records which profile it belonged to, so WebLibre will not guess.'**
+  /// **'Flux kept a sign-in for {name} from before profiles had separate accounts. It is not from a backup, and nothing on this device records which profile it belonged to, so Flux will not guess.'**
   String account_adoptBodyUsable(String name);
 
   /// Body of the card when the leftover sign-in is damaged and can only be removed.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre kept a sign-in from before profiles had separate accounts, but the saved data is damaged and cannot be used to sign in. Signing in again is the only way back; removing it clears this message.'**
+  /// **'Flux kept a sign-in from before profiles had separate accounts, but the saved data is damaged and cannot be used to sign in. Signing in again is the only way back; removing it clears this message.'**
   String get account_adoptBodyUnusable;
 
   /// Error on the leftover sign-in card when using or removing it failed.
@@ -706,10 +706,10 @@ abstract class AppLocalizations {
   /// **'Signing in...'**
   String get account_signingInEllipsis;
 
-  /// Instruction under the sign-in progress: finish signing in on the web page opened in WebLibre.
+  /// Instruction under the sign-in progress: finish signing in on the web page opened in Flux.
   ///
   /// In en, this message translates to:
-  /// **'Complete sign-in in WebLibre'**
+  /// **'Complete sign-in in Flux'**
   String get account_completeSignInInApp;
 
   /// Tooltip of the sign-out button on the signed-in account row.
@@ -724,10 +724,10 @@ abstract class AppLocalizations {
   /// **'Sign out?'**
   String get account_signOutConfirmTitle;
 
-  /// Body of the sign-out confirmation dialog. "WebLibre Account" is the account's name.
+  /// Body of the sign-out confirmation dialog. "Flux Account" is the account's name.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to sign out of your WebLibre Account?'**
+  /// **'Are you sure you want to sign out of your Flux Account?'**
   String get account_signOutConfirmContent;
 
   /// Row, and dialog title, for resetting the encryption key used for sync; the account password must be entered again.
@@ -922,13 +922,13 @@ abstract class AppLocalizations {
   /// **'Failed to load snapshots: {error}'**
   String account_failedLoadSnapshots(String error);
 
-  /// Confirmation after uploading a snapshot. kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.
+  /// Confirmation after uploading a snapshot. kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, weblibreSettings{Settings stored} geckoUserJs{Gecko Prefs stored} other{Snapshot stored}}'**
   String account_syncKindStored(String kind);
 
-  /// Heading of a list of stored snapshots. kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences (Gecko is the engine's name). Translate each case; keep the case names unchanged.
+  /// Heading of a list of stored snapshots. kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences (Gecko is the engine's name). Translate each case; keep the case names unchanged.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, weblibreSettings{Settings Snapshots} geckoUserJs{Gecko Prefs Snapshots} other{Snapshots}}'**
@@ -940,7 +940,7 @@ abstract class AppLocalizations {
   /// **'Store Current'**
   String get account_storeCurrentTitle;
 
-  /// Line under "Store Current". kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.
+  /// Line under "Store Current". kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, weblibreSettings{Encrypt and upload the current settings} geckoUserJs{Encrypt and upload the current Gecko prefs} other{Encrypt and upload the current data}}'**
@@ -958,7 +958,7 @@ abstract class AppLocalizations {
   /// **'Failed to store: {error}'**
   String account_failedToStore(String error);
 
-  /// Confirmation after restoring a snapshot. kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.
+  /// Confirmation after restoring a snapshot. kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.
   ///
   /// In en, this message translates to:
   /// **'{kind, select, weblibreSettings{Settings restored} geckoUserJs{Gecko Prefs restored} other{Snapshot restored}}'**
@@ -1420,10 +1420,10 @@ abstract class AppLocalizations {
   /// **'Remove extension?'**
   String get addons_removeConfirmTitle;
 
-  /// Body of that dialog. name is the extension's name; WebLibre is the app name.
+  /// Body of that dialog. name is the extension's name; Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Remove {name} from WebLibre?'**
+  /// **'Remove {name} from Flux?'**
   String addons_removeConfirmContent(String name);
 
   /// Line under the automatic updates switch when automatic extension updates are turned off app-wide.
@@ -1459,7 +1459,7 @@ abstract class AppLocalizations {
   /// Line under the enabled switch.
   ///
   /// In en, this message translates to:
-  /// **'Allow this extension to run in WebLibre.'**
+  /// **'Allow this extension to run in Flux.'**
   String get addons_switchEnabledSubtitleAllow;
 
   /// Line under the enabled switch when it cannot be turned on for safety reasons.
@@ -1516,7 +1516,7 @@ abstract class AppLocalizations {
   /// **'Open the extension options page'**
   String get addons_menuExtensionSettingsSubtitleInline;
 
-  /// Row shown only for the uBlock Origin extension: manage its filter lists and WebLibre's extra hardening lists.
+  /// Row shown only for the uBlock Origin extension: manage its filter lists and Flux's extra hardening lists.
   ///
   /// In en, this message translates to:
   /// **'Filter Lists'**
@@ -1525,7 +1525,7 @@ abstract class AppLocalizations {
   /// Line under "Filter Lists & Hardenings".
   ///
   /// In en, this message translates to:
-  /// **'Manage filter lists and turn on WebLibre\'s recommended filters'**
+  /// **'Manage filter lists and turn on Flux\'s recommended filters'**
   String get addons_menuFilterListsSubtitle;
 
   /// Heading of the list of permissions, and row opening that list, on the extension screens.
@@ -1834,10 +1834,10 @@ abstract class AppLocalizations {
   /// **'This extension is soft-blocked, but it can still be re-enabled.'**
   String get addons_statusSoftBlockedDisabled;
 
-  /// Warning on an installed extension this app cannot run. WebLibre is the app name.
+  /// Warning on an installed extension this app cannot run. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'This extension is installed, but WebLibre does not currently support it.'**
+  /// **'This extension is installed, but Flux does not currently support it.'**
   String get addons_statusUnsupported;
 
   /// Plain-language description of the "bookmarks" extension permission, shown in permission lists. Mirrors Firefox's wording; reuse its translation if available.
@@ -2050,10 +2050,10 @@ abstract class AppLocalizations {
   /// **'Open in another app?'**
   String get appLinks_dialogTitleGeneric;
 
-  /// Body of the dialog asking whether to open a link in an installed app. WebLibre is the app name.
+  /// Body of the dialog asking whether to open a link in an installed app. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'This link is handled by an app outside WebLibre.'**
+  /// **'This link is handled by an app outside Flux.'**
   String get appLinks_dialogBody;
 
   /// Checkbox label in the open-in-app dialog. scope is a website domain (e.g. example.com) or an Android app package name; the choice is remembered for it.
@@ -2062,7 +2062,7 @@ abstract class AppLocalizations {
   /// **'Remember my choice for {scope}'**
   String appLinks_dialogRememberFor(String scope);
 
-  /// Warning in the open-in-app prompt when WebLibre applies extra protection to this link (for example its connection rules or privacy settings): the other app connects on its own and does not follow them.
+  /// Warning in the open-in-app prompt when Flux applies extra protection to this link (for example its connection rules or privacy settings): the other app connects on its own and does not follow them.
   ///
   /// In en, this message translates to:
   /// **'This link is protected here. The app opens its own connection, outside the rules this tab follows.'**
@@ -2179,7 +2179,7 @@ abstract class AppLocalizations {
   /// Subtitle of the App updates settings row.
   ///
   /// In en, this message translates to:
-  /// **'Check for and install new versions of WebLibre'**
+  /// **'Check for and install new versions of Flux'**
   String get appUpdate_settingsTileSubtitle;
 
   /// Section header on the App updates screen above the update status (up to date, available, downloading, failed …).
@@ -2215,7 +2215,7 @@ abstract class AppLocalizations {
   /// Status on the App updates screen when the installed version is the newest.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre is up to date'**
+  /// **'Flux is up to date'**
   String get appUpdate_statusUpToDate;
 
   /// Line under the update status: when the last successful check happened. {time} is a date and time, already formatted.
@@ -2224,7 +2224,7 @@ abstract class AppLocalizations {
   /// **'Last checked {time}'**
   String appUpdate_lastChecked(String time);
 
-  /// Status while WebLibre checks for a new version.
+  /// Status while Flux checks for a new version.
   ///
   /// In en, this message translates to:
   /// **'Checking for updates…'**
@@ -2293,7 +2293,7 @@ abstract class AppLocalizations {
   /// Status when the update is ready but Android's permission to install apps is missing.
   ///
   /// In en, this message translates to:
-  /// **'Allow WebLibre to install updates'**
+  /// **'Allow Flux to install updates'**
   String get appUpdate_statusAwaitingPermission;
 
   /// Status while Android waits for the user to confirm the installation in its own dialog.
@@ -2368,7 +2368,7 @@ abstract class AppLocalizations {
   /// **'Install'**
   String get appUpdate_actionInstall;
 
-  /// Button that opens Android's settings to allow WebLibre to install updates.
+  /// Button that opens Android's settings to allow Flux to install updates.
   ///
   /// In en, this message translates to:
   /// **'Allow…'**
@@ -2386,7 +2386,7 @@ abstract class AppLocalizations {
   /// **'Cancel installation'**
   String get appUpdate_actionCancelInstallation;
 
-  /// Button (Google Play builds) that restarts WebLibre to finish installing a downloaded update.
+  /// Button (Google Play builds) that restarts Flux to finish installing a downloaded update.
   ///
   /// In en, this message translates to:
   /// **'Restart'**
@@ -2491,7 +2491,7 @@ abstract class AppLocalizations {
   /// Informational line on the App updates screen when another app (for example an update manager) installed the current version. {app} is that app's name.
   ///
   /// In en, this message translates to:
-  /// **'This version was installed by {app}. If {app} keeps WebLibre up to date, automatic checks can be turned off here.'**
+  /// **'This version was installed by {app}. If {app} keeps Flux up to date, automatic checks can be turned off here.'**
   String appUpdate_installedByOther(String app);
 
   /// Headline of the status on the App updates screen when checking for updates failed. The reason follows below it as a separate sentence.
@@ -2524,10 +2524,10 @@ abstract class AppLocalizations {
   /// **'Couldn\'t reach the update server. Check the connection and try again.'**
   String get appUpdate_failureNetwork;
 
-  /// Error when the configured proxy or Tor connection is not available. WebLibre never falls back to a direct connection.
+  /// Error when the configured proxy or Tor connection is not available. Flux never falls back to a direct connection.
   ///
   /// In en, this message translates to:
-  /// **'The connection WebLibre is set to use isn\'t available, so updates can\'t be checked.'**
+  /// **'The connection Flux is set to use isn\'t available, so updates can\'t be checked.'**
   String get appUpdate_failureRoutingUnavailable;
 
   /// Error when the signed update information is invalid.
@@ -2539,7 +2539,7 @@ abstract class AppLocalizations {
   /// Error when the update information uses a newer format than this version understands.
   ///
   /// In en, this message translates to:
-  /// **'This version of WebLibre can\'t read the current update information. Install the newest version manually.'**
+  /// **'This version of Flux can\'t read the current update information. Install the newest version manually.'**
   String get appUpdate_failureClientTooOld;
 
   /// Error when the update information looks expired, usually because the device clock is wrong.
@@ -2551,7 +2551,7 @@ abstract class AppLocalizations {
   /// Error when the update information is older than information accepted before.
   ///
   /// In en, this message translates to:
-  /// **'The update server sent older information than WebLibre already has.'**
+  /// **'The update server sent older information than Flux already has.'**
   String get appUpdate_failureMetadataRollback;
 
   /// Error on the App updates screen when the update information was published before the installed version was built, which is normal shortly after a new release. A Retry button is shown next to it.
@@ -2599,13 +2599,13 @@ abstract class AppLocalizations {
   /// Error when the downloaded package is for another build (track, renderer, device type).
   ///
   /// In en, this message translates to:
-  /// **'The downloaded update is for a different build of WebLibre and was deleted.'**
+  /// **'The downloaded update is for a different build of Flux and was deleted.'**
   String get appUpdate_failureApkIdentityMismatch;
 
-  /// Error when the downloaded package's signature isn't WebLibre's.
+  /// Error when the downloaded package's signature isn't Flux's.
   ///
   /// In en, this message translates to:
-  /// **'The downloaded update isn\'t signed by WebLibre and was deleted.'**
+  /// **'The downloaded update isn\'t signed by Flux and was deleted.'**
   String get appUpdate_failureSignerUntrusted;
 
   /// Error when installing offline and the stored update information is too old.
@@ -2629,7 +2629,7 @@ abstract class AppLocalizations {
   /// Error when Android's permission to install apps is missing.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre isn\'t allowed to install updates.'**
+  /// **'Flux isn\'t allowed to install updates.'**
   String get appUpdate_failureInstallPermissionDenied;
 
   /// Error when the user cancelled Android's installation dialog.
@@ -2677,7 +2677,7 @@ abstract class AppLocalizations {
   /// Error on Google Play builds.
   ///
   /// In en, this message translates to:
-  /// **'Google Play can\'t update WebLibre right now.'**
+  /// **'Google Play can\'t update Flux right now.'**
   String get appUpdate_failurePlayUnavailable;
 
   /// Generic error on Google Play builds.
@@ -2731,13 +2731,13 @@ abstract class AppLocalizations {
   /// Snackbar shown once per version when a new version is found. {version} is a version number.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre {version} is available'**
+  /// **'Flux {version} is available'**
   String appUpdate_announcement(String version);
 
   /// Snackbar shown once when an update with unknown version number is found.
   ///
   /// In en, this message translates to:
-  /// **'A WebLibre update is available'**
+  /// **'A Flux update is available'**
   String get appUpdate_announcementUnknownVersion;
 
   /// Snackbar action that opens the App updates screen.
@@ -2746,7 +2746,7 @@ abstract class AppLocalizations {
   /// **'View'**
   String get appUpdate_announcementView;
 
-  /// Snackbar shown once after WebLibre updated itself. {version} is a version number.
+  /// Snackbar shown once after Flux updated itself. {version} is a version number.
   ///
   /// In en, this message translates to:
   /// **'Updated to {version}'**
@@ -2773,7 +2773,7 @@ abstract class AppLocalizations {
   /// Body of the permission dialog. 'Install unknown apps' is the name of Android's setting; use the name Android shows in your language.
   ///
   /// In en, this message translates to:
-  /// **'Android needs the “Install unknown apps” permission for WebLibre. It is used only for WebLibre\'s own verified updates.'**
+  /// **'Android needs the “Install unknown apps” permission for Flux. It is used only for Flux\'s own verified updates.'**
   String get appUpdate_permissionDialogBody;
 
   /// Dialog button that opens Android's permission screen.
@@ -2788,16 +2788,16 @@ abstract class AppLocalizations {
   /// **'Install update?'**
   String get appUpdate_installDialogTitle;
 
-  /// Body of WebLibre's install confirmation when no private tabs are open. Android shows its own confirmation after it.
+  /// Body of Flux's install confirmation when no private tabs are open. Android shows its own confirmation after it.
   ///
   /// In en, this message translates to:
-  /// **'Android asks you to confirm the update. WebLibre then closes to install it. Open it again afterwards.'**
+  /// **'Android asks you to confirm the update. Flux then closes to install it. Open it again afterwards.'**
   String get appUpdate_installDialogBody;
 
-  /// Body of WebLibre's install confirmation when private tabs are open: they are lost when the app closes. Android shows its own confirmation after it.
+  /// Body of Flux's install confirmation when private tabs are open: they are lost when the app closes. Android shows its own confirmation after it.
   ///
   /// In en, this message translates to:
-  /// **'Android asks you to confirm the update. WebLibre then closes to install it. Open it again afterwards. Private tabs will be closed.'**
+  /// **'Android asks you to confirm the update. Flux then closes to install it. Open it again afterwards. Private tabs will be closed.'**
   String get appUpdate_installDialogBodyPrivateTabs;
 
   /// Title of the bangs screen. A "bang" is a shortcut such as "!w" typed before a search to search a specific website directly (a DuckDuckGo convention); keep the term unless your language has an established equivalent.
@@ -3004,10 +3004,10 @@ abstract class AppLocalizations {
   /// **'Encode spaces as + instead of %20. Some sites require one format or the other.'**
   String get bangs_flagUrlEncodeSpaceToPlusSubtitle;
 
-  /// Tooltip of the crown icon marking a bang provided by WebLibre itself.
+  /// Tooltip of the crown icon marking a bang provided by Flux itself.
   ///
   /// In en, this message translates to:
-  /// **'Official WebLibre search'**
+  /// **'Official Flux search'**
   String get bangs_tooltipOfficialSearch;
 
   /// Tooltip of the button that makes an editable personal copy of a built-in bang.
@@ -3994,10 +3994,10 @@ abstract class AppLocalizations {
   /// **'Minimize'**
   String get browserActions_moveToBackgroundTitle;
 
-  /// Explanation under that browser action's name in the action lists: it sends the app to the background, like pressing the Home button. WebLibre is the app name.
+  /// Explanation under that browser action's name in the action lists: it sends the app to the background, like pressing the Home button. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Send WebLibre to the background'**
+  /// **'Send Flux to the background'**
   String get browserActions_moveToBackgroundDescription;
 
   /// Name of the browser action that closes all tabs and exits the app, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short.
@@ -4006,10 +4006,10 @@ abstract class AppLocalizations {
   /// **'Quit'**
   String get browserActions_quitBrowserTitle;
 
-  /// Explanation under that browser action's name in the action lists: it closes all tabs and exits the app. WebLibre is the app name.
+  /// Explanation under that browser action's name in the action lists: it closes all tabs and exits the app. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Close all tabs and quit WebLibre'**
+  /// **'Close all tabs and quit Flux'**
   String get browserActions_quitBrowserDescription;
 
   /// Heading of a group of browser actions that create something new (a container, a bookmark folder, a profile, ...) in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions.
@@ -4174,16 +4174,16 @@ abstract class AppLocalizations {
   /// **'View the app\'s error logs'**
   String get browserActions_showErrorLogsDescription;
 
-  /// Name of the browser action that opens the About screen. WebLibre is the app name, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and in the Actions section of the search screen. Keep it short.
+  /// Name of the browser action that opens the About screen. Flux is the app name, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and in the Actions section of the search screen. Keep it short.
   ///
   /// In en, this message translates to:
   /// **'About'**
   String get browserActions_showAboutTitle;
 
-  /// Explanation under that browser action's name in the action lists: it opens the About screen. WebLibre is the app name.
+  /// Explanation under that browser action's name in the action lists: it opens the About screen. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'About WebLibre'**
+  /// **'About Flux'**
   String get browserActions_showAboutDescription;
 
   /// Name of the browser action that starts creating a new container (a separate browsing identity), shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and in the Actions section of the search screen. Keep it short.
@@ -6262,7 +6262,7 @@ abstract class AppLocalizations {
   /// **'Unlock this tab to move it to a container with its own storage'**
   String get browser_lockedTabCannotMove;
 
-  /// Error message at the bottom of the screen when moving a tab into, or out of, a container that keeps its own cookies did nothing because WebLibre could not check whether the tab is locked (with "Lock tab"). Such a move reopens the tab. The tab is still where it was; trying again usually works.
+  /// Error message at the bottom of the screen when moving a tab into, or out of, a container that keeps its own cookies did nothing because Flux could not check whether the tab is locked (with "Lock tab"). Such a move reopens the tab. The tab is still where it was; trying again usually works.
   ///
   /// In en, this message translates to:
   /// **'The tab was not moved. Try again.'**
@@ -6286,7 +6286,7 @@ abstract class AppLocalizations {
   /// **'This tab is locked'**
   String get browser_tabIsLocked;
 
-  /// Error message at the bottom of the screen when closing one or more tabs did nothing because WebLibre could not check which tabs are locked (with "Lock tab"). Every tab is still open; trying again usually works.
+  /// Error message at the bottom of the screen when closing one or more tabs did nothing because Flux could not check which tabs are locked (with "Lock tab"). Every tab is still open; trying again usually works.
   ///
   /// In en, this message translates to:
   /// **'Nothing was closed. Try again.'**
@@ -6526,28 +6526,28 @@ abstract class AppLocalizations {
   /// **'An isolated tab of this container shares its storage with a tab outside it, so it cannot be frozen'**
   String get browser_freezeSharedStorage;
 
-  /// Short message at the bottom of the screen: the container was not resumed because an isolated tab in another container that is still frozen uses the same cookie storage; resuming this one would let that tab run. This happens only after WebLibre restored frozen containers from a damaged record.
+  /// Short message at the bottom of the screen: the container was not resumed because an isolated tab in another container that is still frozen uses the same cookie storage; resuming this one would let that tab run. This happens only after Flux restored frozen containers from a damaged record.
   ///
   /// In en, this message translates to:
   /// **'An isolated tab of another frozen container shares this container\'s storage. Resume that container first.'**
   String get browser_resumeSharedWithFrozen;
 
-  /// Short message at the bottom of the screen: freezing or resuming is not possible yet because, after a damaged record was found, WebLibre is restoring which containers are frozen.
+  /// Short message at the bottom of the screen: freezing or resuming is not possible yet because, after a damaged record was found, Flux is restoring which containers are frozen.
   ///
   /// In en, this message translates to:
   /// **'Frozen containers are being restored. Try again in a moment.'**
   String get browser_freezeRecoveryPending;
 
-  /// Short message at the bottom of the screen after the user pressed Undo for a closed tab: the tab is not reopened, because the cookies and site data of the storage it ran in are waiting to be deleted (WebLibre retries that at every start).
+  /// Short message at the bottom of the screen after the user pressed Undo for a closed tab: the tab is not reopened, because the cookies and site data of the storage it ran in are waiting to be deleted (Flux retries that at every start).
   ///
   /// In en, this message translates to:
   /// **'This tab can\'t come back until its site data is deleted'**
   String get browser_undoWaitsForSiteData;
 
-  /// Short message at the bottom of the screen when resuming a frozen container stopped before anything was lifted, because WebLibre could not read its record of which storage is frozen ("Freeze" stops a container's background activity until it is resumed). The container stays frozen; resuming again tries again.
+  /// Short message at the bottom of the screen when resuming a frozen container stopped before anything was lifted, because Flux could not read its record of which storage is frozen ("Freeze" stops a container's background activity until it is resumed). The container stays frozen; resuming again tries again.
   ///
   /// In en, this message translates to:
-  /// **'The container was not resumed because WebLibre could not check what is frozen. Try again.'**
+  /// **'The container was not resumed because Flux could not check what is frozen. Try again.'**
   String get browser_resumeFreezeStateUnknown;
 
   /// Short message at the bottom of the screen: the container could not be frozen or resumed because it is being frozen, resumed, deleted or changed right now.
@@ -6598,7 +6598,7 @@ abstract class AppLocalizations {
   /// **'The browser engine refused to freeze this container. Nothing was changed.'**
   String get browser_freezeFailedEngineRefused;
 
-  /// Short message at the bottom of the screen: WebLibre could not write the record of the freeze to storage, so it did not start.
+  /// Short message at the bottom of the screen: Flux could not write the record of the freeze to storage, so it did not start.
   ///
   /// In en, this message translates to:
   /// **'The frozen state could not be saved, so the container was not frozen'**
@@ -6748,22 +6748,22 @@ abstract class AppLocalizations {
   /// **'Nothing was opened. The container stays frozen.'**
   String get browser_resumeAndOpenCancelled;
 
-  /// State of a container under its Resume entry and on the containers screen, when WebLibre froze it itself because its record of frozen containers was found damaged. The user resumes it when they want its sites to run again.
+  /// State of a container under its Resume entry and on the containers screen, when Flux froze it itself because its record of frozen containers was found damaged. The user resumes it when they want its sites to run again.
   ///
   /// In en, this message translates to:
   /// **'Frozen to be safe after a damaged record'**
   String get browser_containerFrozenToBeSafeLabel;
 
-  /// Title of the dialog shown once after WebLibre found its record of which containers are frozen damaged, and froze every container with its own cookie storage.
+  /// Title of the dialog shown once after Flux found its record of which containers are frozen damaged, and froze every container with its own cookie storage.
   ///
   /// In en, this message translates to:
   /// **'Containers frozen to be safe'**
   String get browser_frozenToBeSafeTitle;
 
-  /// Text of the dialog shown once after WebLibre found its record of frozen containers damaged. A frozen container's tabs stay unloaded and its sites cannot run in the background until it is resumed.
+  /// Text of the dialog shown once after Flux found its record of frozen containers damaged. A frozen container's tabs stay unloaded and its sites cannot run in the background until it is resumed.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{WebLibre\'s record of which containers are frozen was damaged, so to be safe it froze the container that has its own cookie storage. Resume it when you want its sites to run again.} other{WebLibre\'s record of which containers are frozen was damaged, so to be safe it froze all {count} containers that have their own cookie storage. Resume each one when you want its sites to run again.}}'**
+  /// **'{count, plural, =1{Flux\'s record of which containers are frozen was damaged, so to be safe it froze the container that has its own cookie storage. Resume it when you want its sites to run again.} other{Flux\'s record of which containers are frozen was damaged, so to be safe it froze all {count} containers that have their own cookie storage. Resume each one when you want its sites to run again.}}'**
   String browser_frozenToBeSafeContent(int count);
 
   /// Button of the dialog about containers frozen to be safe: open the list of containers, where each can be resumed.
@@ -6775,10 +6775,10 @@ abstract class AppLocalizations {
   /// Short message at the bottom of the screen with a Retry button: after a damaged record was found, restoring which containers are frozen did not finish. Until it does, the sites of every container with its own storage stay blocked.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre could not restore which containers are frozen, so every container stays frozen for now'**
+  /// **'Flux could not restore which containers are frozen, so every container stays frozen for now'**
   String get browser_freezeRecoveryFailed;
 
-  /// Short message at the bottom of the screen at start: WebLibre was closed while a frozen container was being deleted, before anything was removed, so the container is back as it was. container is the container's name, chosen by the user.
+  /// Short message at the bottom of the screen at start: Flux was closed while a frozen container was being deleted, before anything was removed, so the container is back as it was. container is the container's name, chosen by the user.
   ///
   /// In en, this message translates to:
   /// **'Deleting {container} did not finish, so it is still there'**
@@ -9292,7 +9292,7 @@ abstract class AppLocalizations {
   /// **'Cancel download'**
   String get history_downloadActionCancel;
 
-  /// Title of the sheet shown when a link is shared to or opened in WebLibre, offering ways to open it (new tab, custom tab, app) and to clean it.
+  /// Title of the sheet shown when a link is shared to or opened in Flux, offering ways to open it (new tab, custom tab, app) and to clean it.
   ///
   /// In en, this message translates to:
   /// **'Open link'**
@@ -10642,7 +10642,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 background message was skipped. Skipped messages are not delivered after Resume.} other{{count} background messages were skipped. Skipped messages are not delivered after Resume.}}'**
   String splitView_frozenSkippedMessages(int count);
 
-  /// Shown in place of a tab's page when WebLibre froze its container itself, because its record of frozen containers was found damaged. container is the container's name, chosen by the user.
+  /// Shown in place of a tab's page when Flux froze its container itself, because its record of frozen containers was found damaged. container is the container's name, chosen by the user.
   ///
   /// In en, this message translates to:
   /// **'{container} was frozen to be safe'**
@@ -10651,13 +10651,13 @@ abstract class AppLocalizations {
   /// Line under "{container} was frozen to be safe" in place of a tab's page.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre\'s record of frozen containers was damaged. Resume to load this tab.'**
+  /// **'Flux\'s record of frozen containers was damaged. Resume to load this tab.'**
   String get splitView_frozenToBeSafeDetail;
 
-  /// Shown in place of a tab's page while WebLibre restores which containers are frozen, after its record of them was found damaged. Every container with its own storage is frozen meanwhile.
+  /// Shown in place of a tab's page while Flux restores which containers are frozen, after its record of them was found damaged. Every container with its own storage is frozen meanwhile.
   ///
   /// In en, this message translates to:
-  /// **'Frozen until WebLibre has restored which containers are frozen'**
+  /// **'Frozen until Flux has restored which containers are frozen'**
   String get splitView_frozenRecoveryTitle;
 
   /// Snackbar when two pages could not be shown together, e.g. because the first tab was closed in the meantime. The chosen page opens normally instead.
@@ -10792,7 +10792,7 @@ abstract class AppLocalizations {
   /// **'Closed isolated tabs in {container}'**
   String tabs_siteDataPendingClosedIsolatedTabs(String container);
 
-  /// Entry of the list "Site data waiting to be deleted": data whose container is gone, found when WebLibre checked its records. It is deleted only when the user taps Delete data.
+  /// Entry of the list "Site data waiting to be deleted": data whose container is gone, found when Flux checked its records. It is deleted only when the user taps Delete data.
   ///
   /// In en, this message translates to:
   /// **'Container no longer exists'**
@@ -10828,7 +10828,7 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 storage area} other{{count} storage areas}}'**
   String tabs_siteDataPendingCount(int count);
 
-  /// Heading of a section at the top of the containers screen while WebLibre restores which containers are frozen, after its record of them was found damaged.
+  /// Heading of a section at the top of the containers screen while Flux restores which containers are frozen, after its record of them was found damaged.
   ///
   /// In en, this message translates to:
   /// **'Restoring frozen containers'**
@@ -10837,13 +10837,13 @@ abstract class AppLocalizations {
   /// Text of the section "Restoring frozen containers" while restoring is under way.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre\'s record of which containers are frozen was damaged. Until it is restored, every container with its own cookie storage stays frozen.'**
+  /// **'Flux\'s record of which containers are frozen was damaged. Until it is restored, every container with its own cookie storage stays frozen.'**
   String get tabs_freezeRecoveryRestoring;
 
   /// Text of the section "Restoring frozen containers" after an attempt to restore did not finish. A Retry button follows.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre\'s record of which containers are frozen was damaged, and restoring it did not finish. Until it does, every container with its own cookie storage stays frozen.'**
+  /// **'Flux\'s record of which containers are frozen was damaged, and restoring it did not finish. Until it does, every container with its own cookie storage stays frozen.'**
   String get tabs_freezeRecoveryFailed;
 
   /// Body of the dialog shown instead of deleting a container that holds locked tabs (tabs locked with "Lock tab" cannot be closed until unlocked). Nothing was deleted. count is the number of locked tabs.
@@ -10870,10 +10870,10 @@ abstract class AppLocalizations {
   /// **'The container was not deleted because its frozen state could not be saved. Try again.'**
   String get tabs_deleteContainerNotPersisted;
 
-  /// Short message at the bottom of the screen when deleting a container stopped before anything was closed or deleted, because WebLibre could not read its record of which containers are frozen ("Freeze" stops a container's background activity until it is resumed). Without it, the app does not know which site data belongs to the container. The container is still there; deleting it again tries again.
+  /// Short message at the bottom of the screen when deleting a container stopped before anything was closed or deleted, because Flux could not read its record of which containers are frozen ("Freeze" stops a container's background activity until it is resumed). Without it, the app does not know which site data belongs to the container. The container is still there; deleting it again tries again.
   ///
   /// In en, this message translates to:
-  /// **'The container was not deleted because WebLibre could not check whether it is frozen. Try again.'**
+  /// **'The container was not deleted because Flux could not check whether it is frozen. Try again.'**
   String get tabs_deleteContainerFreezeStateUnknown;
 
   /// Short message at the bottom of the screen after a frozen container was deleted but its site data (cookies, sign-ins, offline data, notification subscriptions) could not be deleted yet. That data stays blocked from running and the app tries again at every start.
@@ -10882,13 +10882,13 @@ abstract class AppLocalizations {
   /// **'Container deleted; site-data cleanup pending'**
   String get tabs_deleteContainerSiteDataPending;
 
-  /// Short message at the bottom of the screen when deleting a container was refused because a web app (an installed site opened in its own window) or a custom tab (a link from another app opened in a WebLibre window) still runs in the container. Nothing was closed or deleted; the user closes those windows and deletes the container again.
+  /// Short message at the bottom of the screen when deleting a container was refused because a web app (an installed site opened in its own window) or a custom tab (a link from another app opened in a Flux window) still runs in the container. Nothing was closed or deleted; the user closes those windows and deletes the container again.
   ///
   /// In en, this message translates to:
   /// **'Close this container\'s web apps and custom tabs first'**
   String get tabs_deleteContainerOpenInWebApp;
 
-  /// Short message at the bottom of the screen when deleting a frozen container was refused ("Freeze" stops a container's background activity until it is resumed). After WebLibre found its record of frozen containers damaged, storage that isolated tabs of two containers share was put under this container only; deleting it would delete that storage's site data while the other container's tab still uses it. Nothing was closed or deleted; once the container is resumed, deleting it leaves that storage to the other tab.
+  /// Short message at the bottom of the screen when deleting a frozen container was refused ("Freeze" stops a container's background activity until it is resumed). After Flux found its record of frozen containers damaged, storage that isolated tabs of two containers share was put under this container only; deleting it would delete that storage's site data while the other container's tab still uses it. Nothing was closed or deleted; once the container is resumed, deleting it leaves that storage to the other tab.
   ///
   /// In en, this message translates to:
   /// **'An isolated tab of another container uses this frozen container\'s storage. Resume the container before deleting it.'**
@@ -10900,7 +10900,7 @@ abstract class AppLocalizations {
   /// **'This container is still being changed. Try again in a moment.'**
   String get tabs_deleteContainerBusy;
 
-  /// Short message at the bottom of the screen when deleting a container was refused because WebLibre found its record of frozen containers damaged and is still restoring which containers are frozen. Until then every container is treated as frozen, and its site data could not be deleted reliably. Nothing was deleted; the Containers screen shows how restoring goes.
+  /// Short message at the bottom of the screen when deleting a container was refused because Flux found its record of frozen containers damaged and is still restoring which containers are frozen. Until then every container is treated as frozen, and its site data could not be deleted reliably. Nothing was deleted; the Containers screen shows how restoring goes.
   ///
   /// In en, this message translates to:
   /// **'No container can be deleted while frozen containers are being restored'**
@@ -11317,22 +11317,22 @@ abstract class AppLocalizations {
   /// **'Off'**
   String get tabs_autoFreezeOff;
 
-  /// Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many minutes. Only time while WebLibre is open counts.
+  /// Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many minutes. Only time while Flux is open counts.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{After 1 minute unused, counted while WebLibre is open} other{After {count} minutes unused, counted while WebLibre is open}}'**
+  /// **'{count, plural, =1{After 1 minute unused, counted while Flux is open} other{After {count} minutes unused, counted while Flux is open}}'**
   String tabs_autoFreezeAfterMinutes(int count);
 
-  /// Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many hours. Only time while WebLibre is open counts.
+  /// Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many hours. Only time while Flux is open counts.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{After 1 hour unused, counted while WebLibre is open} other{After {count} hours unused, counted while WebLibre is open}}'**
+  /// **'{count, plural, =1{After 1 hour unused, counted while Flux is open} other{After {count} hours unused, counted while Flux is open}}'**
   String tabs_autoFreezeAfterHours(int count);
 
-  /// Text at the top of the 'Freeze Automatically' dialog: what the choice does, that only time while WebLibre is open counts, what freezing stops, what keeps the container from freezing, and that typed form text only delays it (for an hour of no use, or the chosen time if longer) and may then be lost. "Keep awake" is the tab menu action of the same name.
+  /// Text at the top of the 'Freeze Automatically' dialog: what the choice does, that only time while Flux is open counts, what freezing stops, what keeps the container from freezing, and that typed form text only delays it (for an hour of no use, or the chosen time if longer) and may then be lost. "Keep awake" is the tab menu action of the same name.
   ///
   /// In en, this message translates to:
-  /// **'Freezes this container once none of its tabs has been used for the time you choose. Only time while WebLibre is open counts. Freezing unloads its tabs and stops what it runs in the background, notifications included, until you resume it. It waits while one of its tabs plays media, is in a call, holds a download, or is set to \"Keep awake\". Typed text keeps it waiting until it has been unused for an hour; the text may then be lost.'**
+  /// **'Freezes this container once none of its tabs has been used for the time you choose. Only time while Flux is open counts. Freezing unloads its tabs and stops what it runs in the background, notifications included, until you resume it. It waits while one of its tabs plays media, is in a call, holds a download, or is set to \"Keep awake\". Typed text keeps it waiting until it has been unused for an hour; the text may then be lost.'**
   String get tabs_autoFreezeExplanation;
 
   /// Switch in the container editor: use separate open-in-app settings for this container.
@@ -12079,13 +12079,13 @@ abstract class AppLocalizations {
   /// **'Number of strokes to draw before suggestions appear'**
   String get gestures_indexSuggestAfterSubtitle;
 
-  /// Title of the dialog shown when another app asks WebLibre to open a link, letting the user allow or block that app.
+  /// Title of the dialog shown when another app asks Flux to open a link, letting the user allow or block that app.
   ///
   /// In en, this message translates to:
-  /// **'Open link in WebLibre?'**
+  /// **'Open link in Flux?'**
   String get intentGatekeeper_dialogTitle;
 
-  /// Body of the dialog shown when another app asks WebLibre to open a link. appName is the requesting app; browserName is the app name, WebLibre. Both placeholders are rendered in bold.
+  /// Body of the dialog shown when another app asks Flux to open a link. appName is the requesting app; browserName is the app name, Flux. Both placeholders are rendered in bold.
   ///
   /// In en, this message translates to:
   /// **'{appName} is trying to open a link in {browserName}.'**
@@ -12286,16 +12286,16 @@ abstract class AppLocalizations {
   /// **'This profile could not be read, so nothing can be restored into it.'**
   String get onboarding_restoreTargetUnreadable;
 
-  /// Heading of the first-run welcome page when the user has used WebLibre before (e.g. after a major update).
+  /// Heading of the first-run welcome page when the user has used Flux before (e.g. after a major update).
   ///
   /// In en, this message translates to:
   /// **'Welcome back!'**
   String get onboarding_welcomeBackTitle;
 
-  /// Heading of the first-run welcome page for a new user. WebLibre is the app name.
+  /// Heading of the first-run welcome page for a new user. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to WebLibre'**
+  /// **'Welcome to Flux'**
   String get onboarding_welcomeTitle;
 
   /// Button on the first-run welcome page: replace this new profile with a profile from a backup file made earlier.
@@ -12352,7 +12352,7 @@ abstract class AppLocalizations {
   /// **'End User License Agreement'**
   String get onboarding_eulaDocumentTitle;
 
-  /// Heading of the page shown once after an update to people who set WebLibre up before the on-device AI features existed. The page only offers to turn those features on.
+  /// Heading of the page shown once after an update to people who set Flux up before the on-device AI features existed. The page only offers to turn those features on.
   ///
   /// In en, this message translates to:
   /// **'AI features'**
@@ -12379,7 +12379,7 @@ abstract class AppLocalizations {
   /// Bullet point in the AI notice box.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre reads the titles of your open tabs and suggests which container each one belongs in and what to call it.'**
+  /// **'Flux reads the titles of your open tabs and suggests which container each one belongs in and what to call it.'**
   String get onboarding_aiWarningPoint1;
 
   /// Bullet point in the AI notice box. The AI runs entirely on the device and all of its data stays there.
@@ -12439,19 +12439,19 @@ abstract class AppLocalizations {
   /// Explanation under the notifications permission switch: lets the browser show the progress of downloads. Not required; do not say it is.
   ///
   /// In en, this message translates to:
-  /// **'Lets WebLibre show the progress of downloads'**
+  /// **'Lets Flux show the progress of downloads'**
   String get onboarding_permissionsNotificationsSubtitle;
 
-  /// Switch that makes WebLibre the device's default browser.
+  /// Switch that makes Flux the device's default browser.
   ///
   /// In en, this message translates to:
   /// **'Default browser'**
   String get onboarding_permissionsDefaultBrowserTitle;
 
-  /// Explanation under the default browser switch. WebLibre is the app name.
+  /// Explanation under the default browser switch. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Set WebLibre as your default browser'**
+  /// **'Set Flux as your default browser'**
   String get onboarding_permissionsDefaultBrowserSubtitle;
 
   /// Row that opens the settings for which languages websites are told the user prefers.
@@ -12490,7 +12490,7 @@ abstract class AppLocalizations {
   /// **'Review languages'**
   String get onboarding_reviewLanguages;
 
-  /// Switch that applies WebLibre's recommended security settings to the browser engine (Gecko). Name the settings by who recommends them, not by comparison ("stricter" than what?).
+  /// Switch that applies Flux's recommended security settings to the browser engine (Gecko). Name the settings by who recommends them, not by comparison ("stricter" than what?).
   ///
   /// In en, this message translates to:
   /// **'Recommended security settings'**
@@ -12499,7 +12499,7 @@ abstract class AppLocalizations {
   /// Explanation under the web engine hardening switch.
   ///
   /// In en, this message translates to:
-  /// **'Turns on every security setting WebLibre recommends'**
+  /// **'Turns on every security setting Flux recommends'**
   String get onboarding_webEngineHardeningSubtitle;
 
   /// Switch that turns on the strict set of protections against browser fingerprinting (identifying a browser by its unique characteristics).
@@ -12574,13 +12574,13 @@ abstract class AppLocalizations {
   /// **'Blocks ads, trackers and harmful sites'**
   String get onboarding_ublockInstallSubtitle;
 
-  /// Switch, available once uBlock Origin is being installed: apply WebLibre's recommended uBlock Origin settings.
+  /// Switch, available once uBlock Origin is being installed: apply Flux's recommended uBlock Origin settings.
   ///
   /// In en, this message translates to:
   /// **'Use recommended filters'**
   String get onboarding_ublockApplyDefaultsTitle;
 
-  /// Explanation under "Use recommended filters": the extra uBlock Origin filter lists WebLibre recommends also hide cookie notices, social media widgets and other annoyances.
+  /// Explanation under "Use recommended filters": the extra uBlock Origin filter lists Flux recommends also hide cookie notices, social media widgets and other annoyances.
   ///
   /// In en, this message translates to:
   /// **'Also hides cookie banners, social media buttons and other annoyances'**
@@ -12589,7 +12589,7 @@ abstract class AppLocalizations {
   /// Title of the onboarding step where the user picks a setup preset (Just browsing, Tinkerer, Expert).
   ///
   /// In en, this message translates to:
-  /// **'How much should WebLibre show?'**
+  /// **'How much should Flux show?'**
   String get onboarding_presetTitle;
 
   /// Playful name of the simplest setup preset, for people who just want to browse privately. Keep it short and light.
@@ -12853,19 +12853,19 @@ abstract class AppLocalizations {
   /// Message after setup when installing the uBlock Origin extension failed.
   ///
   /// In en, this message translates to:
-  /// **'uBlock Origin could not be installed. WebLibre tries again on the next start.'**
+  /// **'uBlock Origin could not be installed. Flux tries again on the next start.'**
   String get onboarding_setupStepFailedUBlock;
 
   /// Message after setup when applying the optimized uBlock Origin filter lists failed.
   ///
   /// In en, this message translates to:
-  /// **'The recommended uBlock Origin filters could not be turned on. WebLibre tries again on the next start.'**
+  /// **'The recommended uBlock Origin filters could not be turned on. Flux tries again on the next start.'**
   String get onboarding_setupStepFailedFilters;
 
   /// Message after setup when the browser engine refused some of the recommended security settings chosen during setup (the "Recommended security settings" option, onboarding_webEngineHardeningTitle). The setup still finished; the settings are retried on each start until they apply.
   ///
   /// In en, this message translates to:
-  /// **'Some of the recommended security settings could not be turned on. WebLibre tries again on the next start.'**
+  /// **'Some of the recommended security settings could not be turned on. Flux tries again on the next start.'**
   String get onboarding_setupStepFailedHardening;
 
   /// Title of the onboarding step that asks for the default search engine and the search suggestion provider.
@@ -13102,10 +13102,10 @@ abstract class AppLocalizations {
   /// **'Autostart'**
   String get proxy_autostartLabel;
 
-  /// Tooltip of the autostart chip. WebLibre is the app name.
+  /// Tooltip of the autostart chip. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Starts with WebLibre'**
+  /// **'Starts with Flux'**
   String get proxy_autostartTooltip;
 
   /// Tooltip of the chip showing the public IP address websites see when using this proxy. ip is that address.
@@ -13312,10 +13312,10 @@ abstract class AppLocalizations {
   /// **'Tip: Use the add menu on the previous screen to import from a file, paste a share link, or scan a QR code.'**
   String get proxy_addMenuTip;
 
-  /// Legal trademark notice. brand is "WireGuard®"; Jason A. Donenfeld is a person's name; WebLibre is the app name. Keep the legal meaning exact.
+  /// Legal trademark notice. brand is "WireGuard®"; Jason A. Donenfeld is a person's name; Flux is the app name. Keep the legal meaning exact.
   ///
   /// In en, this message translates to:
-  /// **'{brand} is a registered trademark of Jason A. Donenfeld; all rights reserved. WebLibre is not endorsed or sponsored by, or affiliated with, Jason A. Donenfeld.'**
+  /// **'{brand} is a registered trademark of Jason A. Donenfeld; all rights reserved. Flux is not endorsed or sponsored by, or affiliated with, Jason A. Donenfeld.'**
   String proxy_wireGuardTrademarkDisclaimer(String brand);
 
   /// Import option for a WireGuard configuration file. brand is "WireGuard®".
@@ -13360,10 +13360,10 @@ abstract class AppLocalizations {
   /// **'Start Automatically'**
   String get proxy_startAutomaticallyTitle;
 
-  /// Explanation under that switch. WebLibre is the app name.
+  /// Explanation under that switch. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Connect this profile when WebLibre starts, so tabs using it are ready without a prompt'**
+  /// **'Connect this profile when Flux starts, so tabs using it are ready without a prompt'**
   String get proxy_startAutomaticallySubtitle;
 
   /// Explanation of the DNS override section. brand is "WireGuard®". DoH means DNS over HTTPS.
@@ -13693,7 +13693,7 @@ abstract class AppLocalizations {
   /// Error when an imported sing-box config contains only entries that are not proxies (direct, block, DNS and the like).
   ///
   /// In en, this message translates to:
-  /// **'This sing-box config has no proxy WebLibre can import.'**
+  /// **'This sing-box config has no proxy Flux can import.'**
   String get proxy_importNoImportableProxy;
 
   /// Error when an imported sing-box outbound lacks its type field. "type" is the sing-box key, untranslated.
@@ -13711,13 +13711,13 @@ abstract class AppLocalizations {
   /// Error when an imported sing-box outbound dials through another outbound of the same config (its "detour"). tag is that outbound's tag from the config, untranslated. Explains why it is not imported without the chain: the server would see the device's real IP address.
   ///
   /// In en, this message translates to:
-  /// **'This proxy connects through \"{tag}\", another outbound of its config. WebLibre cannot chain proxies, and connecting to it directly would show it your IP address.'**
+  /// **'This proxy connects through \"{tag}\", another outbound of its config. Flux cannot chain proxies, and connecting to it directly would show it your IP address.'**
   String proxy_importDetourThroughOtherOutbound(String tag);
 
   /// Error when a single sing-box outbound is imported on its own and dials through another outbound (its "detour") that is not part of what was imported. tag is that outbound's tag, untranslated. Asks for the whole config instead, since only that says whether the detour is safe to drop.
   ///
   /// In en, this message translates to:
-  /// **'This proxy connects through \"{tag}\", which is defined elsewhere in its config. Import the whole config so WebLibre can check what \"{tag}\" does.'**
+  /// **'This proxy connects through \"{tag}\", which is defined elsewhere in its config. Import the whole config so Flux can check what \"{tag}\" does.'**
   String proxy_importUnresolvedDetour(String tag);
 
   /// Error when an imported sing-box WireGuard endpoint lists no peer to connect to. brand is "WireGuard", untranslated.
@@ -14840,7 +14840,7 @@ abstract class AppLocalizations {
   /// **'Token issuance failed: {error}'**
   String searchCredits_issuanceFailed(String error);
 
-  /// Error line when downloading search tokens failed because the account session expired; the user must sign in to their WebLibre account again.
+  /// Error line when downloading search tokens failed because the account session expired; the user must sign in to their Flux account again.
   ///
   /// In en, this message translates to:
   /// **'Please sign in again to request tokens.'**
@@ -15026,16 +15026,16 @@ abstract class AppLocalizations {
   /// **'Clear ML downloads?'**
   String get settings_mlDownloadsClearDialogTitle;
 
-  /// Body of that dialog. ONNX is a technical name; WebLibre is the app name.
+  /// Body of that dialog. ONNX is a technical name; Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'This clears downloaded AI models and ONNX runtime files for this profile. They will be downloaded again when needed. Restart WebLibre before retrying ML features.'**
+  /// **'This clears downloaded AI models and ONNX runtime files for this profile. They will be downloaded again when needed. Restart Flux before retrying ML features.'**
   String get settings_mlDownloadsClearDialogContent;
 
-  /// Confirmation after deleting downloaded AI model files. WebLibre is the app name.
+  /// Confirmation after deleting downloaded AI model files. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'ML downloads cleared. Restart WebLibre before retrying.'**
+  /// **'ML downloads cleared. Restart Flux before retrying.'**
   String get settings_mlDownloadsClearedMessage;
 
   /// Error message when deleting AI model files failed. error is technical error text, usually English.
@@ -15296,10 +15296,10 @@ abstract class AppLocalizations {
   /// **'intents'**
   String get settings_externalLinkHandlingKeywords;
 
-  /// Explanation under that setting. WebLibre is the app name.
+  /// Explanation under that setting. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Choose how external links open in WebLibre'**
+  /// **'Choose how external links open in Flux'**
   String get settings_externalLinkHandlingSubtitle;
 
   /// Option: ask each time how to open the link.
@@ -16736,7 +16736,7 @@ abstract class AppLocalizations {
   /// **'Appearance, downloads, and browser defaults.'**
   String get settings_generalSubtitle;
 
-  /// Row showing whether WebLibre is the device's default browser, with a button to change it.
+  /// Row showing whether Flux is the device's default browser, with a button to change it.
   ///
   /// In en, this message translates to:
   /// **'Default Browser'**
@@ -16748,25 +16748,25 @@ abstract class AppLocalizations {
   /// **'system browser'**
   String get settings_defaultBrowserTileKeywords;
 
-  /// Line under that row when WebLibre is the default browser.
+  /// Line under that row when Flux is the default browser.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre is your default browser'**
+  /// **'Flux is your default browser'**
   String get settings_defaultBrowserTileSubtitleSet;
 
   /// Line under that row when it is not.
   ///
   /// In en, this message translates to:
-  /// **'Set WebLibre as your default browser'**
+  /// **'Set Flux as your default browser'**
   String get settings_defaultBrowserTileSubtitleNotSet;
 
-  /// Label of the disabled button when WebLibre is already the default browser. Keep it short.
+  /// Label of the disabled button when Flux is already the default browser. Keep it short.
   ///
   /// In en, this message translates to:
   /// **'Default'**
   String get settings_defaultBrowserButtonDefault;
 
-  /// Button that asks Android to make WebLibre the default browser. Keep it short.
+  /// Button that asks Android to make Flux the default browser. Keep it short.
   ///
   /// In en, this message translates to:
   /// **'Set'**
@@ -16940,7 +16940,7 @@ abstract class AppLocalizations {
   /// **'System default'**
   String get settings_appLanguageSystemDefault;
 
-  /// Line under the "System default" app language option. language is the name of the language the device settings currently select, written in that language itself, e.g. "English" or "Deutsch". Differs from the device language when WebLibre is not translated into it.
+  /// Line under the "System default" app language option. language is the name of the language the device settings currently select, written in that language itself, e.g. "English" or "Deutsch". Differs from the device language when Flux is not translated into it.
   ///
   /// In en, this message translates to:
   /// **'Currently: {language}'**
@@ -16949,7 +16949,7 @@ abstract class AppLocalizations {
   /// Note above the app language list. Explains that the translations are still new and that the app stays in English until the user picks a language. "System default" is the option label settings_appLanguageSystemDefault; keep it identical to your translation of that label.
   ///
   /// In en, this message translates to:
-  /// **'Translations are new and may be incomplete or inaccurate, so WebLibre uses English until you choose another language. Pick \"System default\" to follow your device\'s language.'**
+  /// **'Translations are new and may be incomplete or inaccurate, so Flux uses English until you choose another language. Pick \"System default\" to follow your device\'s language.'**
   String get settings_appLanguageTranslationsNote;
 
   /// Setting for the screen refresh rate the app requests.
@@ -17024,7 +17024,7 @@ abstract class AppLocalizations {
   /// **'Use the system Downloads folder'**
   String get settings_downloadFolderResetTooltip;
 
-  /// Switch: hand downloads to another app instead of downloading in WebLibre.
+  /// Switch: hand downloads to another app instead of downloading in Flux.
   ///
   /// In en, this message translates to:
   /// **'Use external download manager'**
@@ -17074,13 +17074,13 @@ abstract class AppLocalizations {
     String packageName,
   );
 
-  /// Line under that row when no app is remembered and the external download manager switch is off, so WebLibre downloads everything itself and no chooser appears.
+  /// Line under that row when no app is remembered and the external download manager switch is off, so Flux downloads everything itself and no chooser appears.
   ///
   /// In en, this message translates to:
   /// **'Not set — only used with an external download manager'**
   String get settings_preferredDownloadManagerSubtitleExternalOff;
 
-  /// Line under that row when an app is remembered but the external download manager switch is off, so WebLibre downloads everything itself. appName is the remembered app's name, or its Android package id when it is no longer installed.
+  /// Line under that row when an app is remembered but the external download manager switch is off, so Flux downloads everything itself. appName is the remembered app's name, or its Android package id when it is no longer installed.
   ///
   /// In en, this message translates to:
   /// **'{appName} — not used while the external download manager is off'**
@@ -17107,7 +17107,7 @@ abstract class AppLocalizations {
   /// Summary of the default browser setting, shown as a settings search result.
   ///
   /// In en, this message translates to:
-  /// **'Set WebLibre as your default browser'**
+  /// **'Set Flux as your default browser'**
   String get settings_indexDefaultBrowserSubtitle;
 
   /// Section heading on the general settings screen for appearance settings.
@@ -17122,7 +17122,7 @@ abstract class AppLocalizations {
   /// **'Choose system, light, or dark mode'**
   String get settings_indexThemeSubtitle;
 
-  /// Title of the app language setting (the language of WebLibre's own interface).
+  /// Title of the app language setting (the language of Flux's own interface).
   ///
   /// In en, this message translates to:
   /// **'App Language'**
@@ -17137,7 +17137,7 @@ abstract class AppLocalizations {
   /// Summary of the app language setting.
   ///
   /// In en, this message translates to:
-  /// **'Choose the language WebLibre\'s own interface uses'**
+  /// **'Choose the language Flux\'s own interface uses'**
   String get settings_indexAppLanguageSubtitle;
 
   /// Summary of the refresh rate setting, shown as a settings search result.
@@ -17182,7 +17182,7 @@ abstract class AppLocalizations {
   /// **'Downloads'**
   String get settings_downloadsSectionTitle;
 
-  /// Section heading on the general settings screen, title of the tile under it and of the screen it opens. That screen lists the questions WebLibre asks before an action, which the user can answer once with "Don't ask again" and change back there.
+  /// Section heading on the general settings screen, title of the tile under it and of the screen it opens. That screen lists the questions Flux asks before an action, which the user can answer once with "Don't ask again" and change back there.
   ///
   /// In en, this message translates to:
   /// **'Confirmations'**
@@ -17905,16 +17905,16 @@ abstract class AppLocalizations {
   /// Explanation under "Delete Browsing Data Automatically".
   ///
   /// In en, this message translates to:
-  /// **'Delete selected browsing data when you quit or every time WebLibre starts'**
+  /// **'Delete selected browsing data when you quit or every time Flux starts'**
   String get settings_autoDeleteBrowsingDataSubtitle;
 
   /// Replaces the explanation under "Delete Browsing Data Automatically" while "Also Delete on Start" is off: the data is deleted only when the user taps Quit.
   ///
   /// In en, this message translates to:
-  /// **'Delete selected browsing data when you quit WebLibre'**
+  /// **'Delete selected browsing data when you quit Flux'**
   String get settings_autoDeleteBrowsingDataQuitOnlySubtitle;
 
-  /// Switch under "Delete Browsing Data Automatically", shown while it is on. On (the default), the chosen data is also deleted every time WebLibre starts; off, only when the user taps Quit.
+  /// Switch under "Delete Browsing Data Automatically", shown while it is on. On (the default), the chosen data is also deleted every time Flux starts; off, only when the user taps Quit.
   ///
   /// In en, this message translates to:
   /// **'Also Delete on Start'**
@@ -17923,7 +17923,7 @@ abstract class AppLocalizations {
   /// Explanation under "Also Delete on Start". "Quit" is the Quit button / menu entry. Android may end an app it has kept in the background at any time.
   ///
   /// In en, this message translates to:
-  /// **'Covers sessions that ended without Quit, such as WebLibre being swiped away or closed by Android in the background. When off, their data stays until you next quit.'**
+  /// **'Covers sessions that ended without Quit, such as Flux being swiped away or closed by Android in the background. When off, their data stays until you next quit.'**
   String get settings_autoDeleteOnStartSubtitle;
 
   /// Switch: show a confirmation dialog when the user taps Quit. The dialog's "Don't ask again" checkbox turns this off.
@@ -17941,7 +17941,7 @@ abstract class AppLocalizations {
   /// Explanation under "Confirm Before Quitting". "Quit" is the Quit button / menu entry.
   ///
   /// In en, this message translates to:
-  /// **'Ask before Quit closes WebLibre. Long press Quit to skip the question.'**
+  /// **'Ask before Quit closes Flux. Long press Quit to skip the question.'**
   String get settings_confirmBeforeQuitSubtitle;
 
   /// Placeholder of the search field on the exceptions list.
@@ -18322,10 +18322,10 @@ abstract class AppLocalizations {
   /// **'ublock, filters, hardenings'**
   String get settings_uBlockFilterListsTileKeywords;
 
-  /// Explanation under that row. WebLibre is the app name.
+  /// Explanation under that row. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Manage filter lists and turn on WebLibre\'s recommended filters'**
+  /// **'Manage filter lists and turn on Flux\'s recommended filters'**
   String get settings_uBlockFilterListsTileSubtitle;
 
   /// Switch for site isolation (each website in its own process). "Fission" is Mozilla's project name.
@@ -18400,7 +18400,7 @@ abstract class AppLocalizations {
   /// **'Enable mozAddonManager API exposure for web content and extension pages. Requires an app restart.'**
   String get settings_extensionsWebApiSubtitle;
 
-  /// Heading of the settings that control which other apps may open links in WebLibre.
+  /// Heading of the settings that control which other apps may open links in Flux.
   ///
   /// In en, this message translates to:
   /// **'App-Opening Protection'**
@@ -18418,10 +18418,10 @@ abstract class AppLocalizations {
   /// **'intent gatekeeper, external apps'**
   String get settings_blockAppsOpeningBrowserKeywords;
 
-  /// Explanation under that switch. WebLibre is the app name.
+  /// Explanation under that switch. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Ask before opening links that other apps send to WebLibre.'**
+  /// **'Ask before opening links that other apps send to Flux.'**
   String get settings_blockAppsOpeningBrowserSubtitle;
 
   /// Heading above the list of apps with a remembered allow/block choice.
@@ -18637,7 +18637,7 @@ abstract class AppLocalizations {
   /// Error when the export folder is still there but no longer accepts new files, or its access was revoked. The next export opens the folder picker.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre can no longer save to the export folder. Choose it again and retry: picking the same folder renews the access.'**
+  /// **'Flux can no longer save to the export folder. Choose it again and retry: picking the same folder renews the access.'**
   String get settings_transferExportFolderRefused;
 
   /// Error when exporting settings fails because the storage holding the export folder is full. The folder stays chosen.
@@ -18676,10 +18676,10 @@ abstract class AppLocalizations {
   /// **'Could not copy the export: {error}'**
   String settings_transferCopyFailed(String error);
 
-  /// Error when the export contains no settings this app version understands. WebLibre is the app name.
+  /// Error when the export contains no settings this app version understands. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'This export holds nothing this version of WebLibre can apply.'**
+  /// **'This export holds nothing this version of Flux can apply.'**
   String get settings_transferImportNothingApplicable;
 
   /// Confirmation after importing settings.
@@ -18718,7 +18718,7 @@ abstract class AppLocalizations {
   /// **'Could not read the clipboard: {error}'**
   String settings_transferReadClipboardFailed(String error);
 
-  /// Name of the export section holding WebLibre's own settings, shown as a checkbox on the export screen and in the import dialog.
+  /// Name of the export section holding Flux's own settings, shown as a checkbox on the export screen and in the import dialog.
   ///
   /// In en, this message translates to:
   /// **'App settings'**
@@ -18748,10 +18748,10 @@ abstract class AppLocalizations {
   /// **'This is not a JSON file.'**
   String get settings_importErrorNotJson;
 
-  /// Error when importing settings: the JSON is not a WebLibre settings export. WebLibre is the app name.
+  /// Error when importing settings: the JSON is not a Flux settings export. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'This is not a WebLibre settings export.'**
+  /// **'This is not a Flux settings export.'**
   String get settings_importErrorNotSettingsExport;
 
   /// Error when importing settings: the file lacks its format version number.
@@ -18763,7 +18763,7 @@ abstract class AppLocalizations {
   /// Error when importing settings from a newer app version. version is the file's format number; supported is the highest this app reads.
   ///
   /// In en, this message translates to:
-  /// **'This export was written by a newer version of WebLibre (format {version}, this version reads up to {supported}). Update the app and try again.'**
+  /// **'This export was written by a newer version of Flux (format {version}, this version reads up to {supported}). Update the app and try again.'**
   String settings_importErrorNewerFormatVersion(int version, int supported);
 
   /// Error when importing settings: the file holds no sections.
@@ -18787,13 +18787,13 @@ abstract class AppLocalizations {
   /// Error when importing engine preferences: one line of the section is not in the expected format. section is the name of an export section as shown in the export and import lists (such as "App settings"), or the raw key a file used for a section this version does not know. line is that line from the file, possibly shortened.
   ///
   /// In en, this message translates to:
-  /// **'The \"{section}\" section has a line WebLibre cannot read: \"{line}\". Importing it would reset preferences rather than restore them.'**
+  /// **'The \"{section}\" section has a line Flux cannot read: \"{line}\". Importing it would reset preferences rather than restore them.'**
   String settings_importErrorUnreadablePrefsLine(String section, String line);
 
-  /// Error when importing engine preferences: the section lacks the marker WebLibre writes. section is the name of an export section as shown in the export and import lists (such as "App settings"), or the raw key a file used for a section this version does not know.
+  /// Error when importing engine preferences: the section lacks the marker Flux writes. section is the name of an export section as shown in the export and import lists (such as "App settings"), or the raw key a file used for a section this version does not know.
   ///
   /// In en, this message translates to:
-  /// **'The \"{section}\" section is not a WebLibre preferences snapshot.'**
+  /// **'The \"{section}\" section is not a Flux preferences snapshot.'**
   String settings_importErrorNotPrefsSnapshot(String section);
 
   /// Error when importing engine preferences: the section lacks its schema version. section is the name of an export section as shown in the export and import lists (such as "App settings"), or the raw key a file used for a section this version does not know.
@@ -18805,13 +18805,13 @@ abstract class AppLocalizations {
   /// Error when importing engine preferences: one preference would be lost on import. section is the name of an export section as shown in the export and import lists (such as "App settings"), or the raw key a file used for a section this version does not know. pref is the preference name.
   ///
   /// In en, this message translates to:
-  /// **'The \"{section}\" section holds a preference WebLibre could not read back: \"{pref}\".'**
+  /// **'The \"{section}\" section holds a preference Flux could not read back: \"{pref}\".'**
   String settings_importErrorUnreadablePref(String section, String pref);
 
   /// Error when importing settings: one section comes from a newer app version. section is the name of an export section as shown in the export and import lists (such as "App settings"), or the raw key a file used for a section this version does not know. version is its schema number; supported is the highest this app reads.
   ///
   /// In en, this message translates to:
-  /// **'The \"{section}\" section was written by a newer version of WebLibre (schema {version}, this version reads up to {supported}). Update the app and try again.'**
+  /// **'The \"{section}\" section was written by a newer version of Flux (schema {version}, this version reads up to {supported}). Update the app and try again.'**
   String settings_importErrorNewerSectionSchema(
     String section,
     int version,
@@ -19566,7 +19566,7 @@ abstract class AppLocalizations {
   /// **'Search lists, groups, and external URLs'**
   String get settings_ublockListsSearchHint;
 
-  /// Section heading for whether WebLibre manages uBlock Origin's lists.
+  /// Section heading for whether Flux manages uBlock Origin's lists.
   ///
   /// In en, this message translates to:
   /// **'Management'**
@@ -19608,7 +19608,7 @@ abstract class AppLocalizations {
   /// **'This will restore uBlock Origin to its default filter list configuration and remove any external lists you added.'**
   String get settings_ublockResetDialogMessage;
 
-  /// Title of the confirmation dialog before enabling WebLibre's recommended extra filter lists. WebLibre is the app name.
+  /// Title of the confirmation dialog before enabling Flux's recommended extra filter lists. Flux is the app name.
   ///
   /// In en, this message translates to:
   /// **'Turn On Recommended Filters?'**
@@ -19617,7 +19617,7 @@ abstract class AppLocalizations {
   /// Body of that dialog.
   ///
   /// In en, this message translates to:
-  /// **'This turns on extra filter lists chosen by WebLibre and adds a list that removes tracking parts from links.'**
+  /// **'This turns on extra filter lists chosen by Flux and adds a list that removes tracking parts from links.'**
   String get settings_ublockApplyHardeningsDialogMessage;
 
   /// Note above the filter lists: changes need an app restart.
@@ -19644,7 +19644,7 @@ abstract class AppLocalizations {
   /// **'Restore uBlock Origin\'s default filter list configuration.'**
   String get settings_ublockQuickResetSubtitle;
 
-  /// Row that enables WebLibre's recommended extra filter lists (asks for confirmation).
+  /// Row that enables Flux's recommended extra filter lists (asks for confirmation).
   ///
   /// In en, this message translates to:
   /// **'Turn On Recommended Filters'**
@@ -19656,16 +19656,16 @@ abstract class AppLocalizations {
   /// **'Enable a curated set of additional filter lists.'**
   String get settings_ublockQuickApplyHardeningsSubtitle;
 
-  /// Switch: let WebLibre control which filter lists uBlock Origin uses.
+  /// Switch: let Flux control which filter lists uBlock Origin uses.
   ///
   /// In en, this message translates to:
-  /// **'Manage with WebLibre'**
+  /// **'Manage with Flux'**
   String get settings_ublockManageTitle;
 
   /// Explanation under that switch.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre controls uBlock Origin\'s enabled filter lists at the next browser start.'**
+  /// **'Flux controls uBlock Origin\'s enabled filter lists at the next browser start.'**
   String get settings_ublockManageSubtitle;
 
   /// Note shown while management is off. uBO is short for uBlock Origin; "My filters" is uBlock Origin's name for the user's own rules.
@@ -19707,7 +19707,7 @@ abstract class AppLocalizations {
   /// Explanation above the external filter lists.
   ///
   /// In en, this message translates to:
-  /// **'Raw URLs are forwarded to uBlock Origin as external lists. Descriptions are only shown here in WebLibre.'**
+  /// **'Raw URLs are forwarded to uBlock Origin as external lists. Descriptions are only shown here in Flux.'**
   String get settings_ublockExternalListsHint;
 
   /// Shown when no external filter list is added.
@@ -20022,10 +20022,10 @@ abstract class AppLocalizations {
   /// **'Install and manage extension sources'**
   String get settings_categoryExtensionsSubtitle;
 
-  /// Category on the main settings screen for the app's own account. WebLibre is the app name.
+  /// Category on the main settings screen for the app's own account. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre Account'**
+  /// **'Flux Account'**
   String get settings_categoryAccountTitle;
 
   /// Comma-separated search terms for this setting. Not displayed; include synonyms users might type.
@@ -20214,10 +20214,10 @@ abstract class AppLocalizations {
   /// **'App-Opening Protection'**
   String get settings_privacySectionAppOpeningProtectionTitle;
 
-  /// Summary of the app-opening protection setting, shown as a settings search result. WebLibre is the app name.
+  /// Summary of the app-opening protection setting, shown as a settings search result. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Control which apps may launch WebLibre directly'**
+  /// **'Control which apps may launch Flux directly'**
   String get settings_indexAppOpeningProtectionSubtitle;
 
   /// Section heading on the privacy & security screen.
@@ -21030,10 +21030,10 @@ abstract class AppLocalizations {
   /// **'Display website icons instead of page thumbnails in tab list view'**
   String get settings_showFaviconsSubtitle;
 
-  /// Title of the sample page shown in the toolbar preview. WebLibre is the app name.
+  /// Title of the sample page shown in the toolbar preview. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre Preview'**
+  /// **'Flux Preview'**
   String get settings_previewPageTitle;
 
   /// Title of a sample regular tab in the toolbar preview.
@@ -21252,10 +21252,10 @@ abstract class AppLocalizations {
   /// **'The sections you pick replace what this profile has now. Anything you leave unchecked stays as it is.'**
   String get settings_importSettingsDescription;
 
-  /// Note in the import dialog when the export contains sections from a newer app version. count is the number of those sections; sections is their keys as written in the file, quoted and comma-separated (they have no translatable name). WebLibre is the app name.
+  /// Note in the import dialog when the export contains sections from a newer app version. count is the number of those sections; sections is their keys as written in the file, quoted and comma-separated (they have no translatable name). Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 section in this file ({sections}) can\'t be read by this version of WebLibre and will be skipped.} other{{count} sections in this file ({sections}) can\'t be read by this version of WebLibre and will be skipped.}}'**
+  /// **'{count, plural, =1{1 section in this file ({sections}) can\'t be read by this version of Flux and will be skipped.} other{{count} sections in this file ({sections}) can\'t be read by this version of Flux and will be skipped.}}'**
   String settings_unreadableSections(int count, String sections);
 
   /// Label in front of when the export file was created.
@@ -21528,7 +21528,7 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load tracker statistics.'**
   String get settings_trackerStatisticsLoadFailed;
 
-  /// Settings category and screen title. Lists the features WebLibre can show or hide (each with a switch) and the presets that set them all at once; the same switches as Customize in the first-run setup.
+  /// Settings category and screen title. Lists the features Flux can show or hide (each with a switch) and the presets that set them all at once; the same switches as Customize in the first-run setup.
   ///
   /// In en, this message translates to:
   /// **'Feature Control'**
@@ -21537,7 +21537,7 @@ abstract class AppLocalizations {
   /// Subtitle of the Feature Control settings category.
   ///
   /// In en, this message translates to:
-  /// **'Choose which features WebLibre shows'**
+  /// **'Choose which features Flux shows'**
   String get settings_categoryFeatureControlSubtitle;
 
   /// Comma-separated search terms for the Feature Control settings category. Never displayed.
@@ -21549,7 +21549,7 @@ abstract class AppLocalizations {
   /// Intro at the top of Settings > Feature Control: why to hide features, and what hiding one does and does not do.
   ///
   /// In en, this message translates to:
-  /// **'Hide features you don\'t use to keep WebLibre simple. While a feature is hidden, its settings use their defaults. Your changes are kept and apply again when you show it. Connections and anything you created keep working.'**
+  /// **'Hide features you don\'t use to keep Flux simple. While a feature is hidden, its settings use their defaults. Your changes are kept and apply again when you show it. Connections and anything you created keep working.'**
   String get settings_featureControlIntro;
 
   /// Snackbar after hiding a feature that is in use, for example connections while a VPN runs, or containers that exist: it keeps working.
@@ -21639,7 +21639,7 @@ abstract class AppLocalizations {
   /// Explains automatic tab sleep under its switch, in about one line: what it does, and how a sleeping tab loads again. "Wake" is the button on a sleeping tab's page (browser_wakeTabShort).
   ///
   /// In en, this message translates to:
-  /// **'While WebLibre is open, unloads tabs you have not looked at for a while. Tap Wake on a sleeping tab to load it again.'**
+  /// **'While Flux is open, unloads tabs you have not looked at for a while. Tap Wake on a sleeping tab to load it again.'**
   String get settings_autoSleepTabsSubtitle;
 
   /// Comma-separated search words for the automatic tab sleep setting. Never displayed.
@@ -22482,16 +22482,16 @@ abstract class AppLocalizations {
   /// **'autostart, launch, startup, boot'**
   String get tor_startAutomaticallyKeywords;
 
-  /// Short explanation of the Tor auto-start switch, shown as a settings search result. brand is "Tor™"; WebLibre is the app name.
+  /// Short explanation of the Tor auto-start switch, shown as a settings search result. brand is "Tor™"; Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Connect the {brand} service when WebLibre starts'**
+  /// **'Connect the {brand} service when Flux starts'**
   String tor_startAutomaticallySectionSubtitle(String brand);
 
-  /// Explanation under the Tor auto-start switch: tabs that must use Tor can load right away without asking to start it. brand is "Tor™"; WebLibre is the app name.
+  /// Explanation under the Tor auto-start switch: tabs that must use Tor can load right away without asking to start it. brand is "Tor™"; Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Connect the {brand} service when WebLibre starts, so tabs using it are ready without a prompt'**
+  /// **'Connect the {brand} service when Flux starts, so tabs using it are ready without a prompt'**
   String tor_startAutomaticallySubtitle(String brand);
 
   /// Row that switches Tor to new routes through the network, so new connections appear to come from a different place. "New Identity" is Tor's own term.
@@ -22674,10 +22674,10 @@ abstract class AppLocalizations {
   /// **'legal'**
   String get tor_trademarkKeywords;
 
-  /// Legal trademark notice. brand is "Tor™". "The Tor Project" is an organization name; WebLibre is the app name. Keep the legal meaning exact.
+  /// Legal trademark notice. brand is "Tor™". "The Tor Project" is an organization name; Flux is the app name. Keep the legal meaning exact.
   ///
   /// In en, this message translates to:
-  /// **'{brand} is a trademark of The Tor Project; all rights reserved. WebLibre is not endorsed or sponsored by, or affiliated with, the Tor Project.'**
+  /// **'{brand} is a trademark of The Tor Project; all rights reserved. Flux is not endorsed or sponsored by, or affiliated with, the Tor Project.'**
   String tor_trademarkDisclaimer(String brand);
 
   /// Subtitle of the Tor settings screen listing what it configures. "Onion routing" is how Tor works; bridges are hidden entry points; pluggable transports disguise the traffic.
@@ -22758,10 +22758,10 @@ abstract class AppLocalizations {
   /// **'Restarting to take the backup'**
   String get user_restartingToTakeBackup;
 
-  /// Row on the backup screen explaining that the app restarts to take the backup. WebLibre is the app name.
+  /// Row on the backup screen explaining that the app restarts to take the backup. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre restarts to do this'**
+  /// **'Flux restarts to do this'**
   String get user_backupRestartsTitle;
 
   /// Explanation under that row. restartClosesCurrentProfile is a full sentence saying the restart also closes the profile currently in use.
@@ -22779,7 +22779,7 @@ abstract class AppLocalizations {
   /// Explanation under that row.
   ///
   /// In en, this message translates to:
-  /// **'After restarting, WebLibre asks for the backup file password.'**
+  /// **'After restarting, Flux asks for the backup file password.'**
   String get user_setPasswordNextSubtitle;
 
   /// Switch on the backup screen: check the finished backup file by test-reading it.
@@ -22803,16 +22803,16 @@ abstract class AppLocalizations {
   /// Explanation under that row. shortcutsNeedPinningAgain is a full sentence about re-adding home-screen shortcuts after restoring.
   ///
   /// In en, this message translates to:
-  /// **'Cache files and other data WebLibre can rebuild are not saved. {shortcutsNeedPinningAgain}'**
+  /// **'Cache files and other data Flux can rebuild are not saved. {shortcutsNeedPinningAgain}'**
   String user_tempDataSkippedSubtitle(String shortcutsNeedPinningAgain);
 
-  /// Row on the backup screen: WebLibre account sign-in data is included in the backup file.
+  /// Row on the backup screen: Flux account sign-in data is included in the backup file.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre account data is included'**
+  /// **'Flux account data is included'**
   String get user_accountDataIncludedTitle;
 
-  /// Explanation under that row. profileSecretDataDescription is a lowercase list such as "WebLibre account sign-in, sync setup and proxy details".
+  /// Explanation under that row. profileSecretDataDescription is a lowercase list such as "Flux account sign-in, sync setup and proxy details".
   ///
   /// In en, this message translates to:
   /// **'The backup file includes this profile’s {profileSecretDataDescription}. Replacing a profile restores them; creating a new profile does not. Use a strong password.'**
@@ -22821,7 +22821,7 @@ abstract class AppLocalizations {
   /// Progress text while the app closes to take a backup.
   ///
   /// In en, this message translates to:
-  /// **'Closing WebLibre to take the backup…'**
+  /// **'Closing Flux to take the backup…'**
   String get user_closingToTakeBackup;
 
   /// Button that starts a profile backup (asks for confirmation).
@@ -22887,7 +22887,7 @@ abstract class AppLocalizations {
   /// Body of that dialog. Explains that re-selecting the same folder in the system picker usually fixes it.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre can no longer create files in this folder, even if it is still there. Choose it again: picking the same folder renews the access. If that doesn\'t help, choose a new folder, for example one in Documents.'**
+  /// **'Flux can no longer create files in this folder, even if it is still there. Choose it again: picking the same folder renews the access. If that doesn\'t help, choose a new folder, for example one in Documents.'**
   String get user_backupFolderRefusedContent;
 
   /// Error message when the backup folder failed its check, the user chose that same folder again in the system picker, and it still does not accept new files. folderName is the folder's name.
@@ -23013,7 +23013,7 @@ abstract class AppLocalizations {
   /// Explanation under the "No lock" option.
   ///
   /// In en, this message translates to:
-  /// **'Anyone using WebLibre on this device can open this profile'**
+  /// **'Anyone using Flux on this device can open this profile'**
   String get user_lockMethodNoneSubtitle;
 
   /// Lock method option: Android's own prompt (fingerprint, face, or the device PIN, pattern or password) opens the profile.
@@ -23028,7 +23028,7 @@ abstract class AppLocalizations {
   /// **'Fingerprint, face or the device PIN. Anyone who can unlock this device can open this profile.'**
   String get user_lockMethodDeviceSubtitle;
 
-  /// Lock method option: a password set in WebLibre, only for this profile, opens it.
+  /// Lock method option: a password set in Flux, only for this profile, opens it.
   ///
   /// In en, this message translates to:
   /// **'Profile password'**
@@ -23055,7 +23055,7 @@ abstract class AppLocalizations {
   /// Explanation under that warning. Says honestly that the password only guards the app, the files on the device are not encrypted.
   ///
   /// In en, this message translates to:
-  /// **'Without it, this profile can\'t be opened, backed up or deleted. The password locks WebLibre; it does not encrypt the profile\'s data.'**
+  /// **'Without it, this profile can\'t be opened, backed up or deleted. The password locks Flux; it does not encrypt the profile\'s data.'**
   String get user_profilePasswordUnrecoverableSubtitle;
 
   /// Title of the dialog for choosing a new profile password.
@@ -23097,7 +23097,7 @@ abstract class AppLocalizations {
   /// Error under the profile password field when the password was right but the user left the app while it was being checked, so it did not take effect and has to be entered again.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre was closed or switched away from during the check. Enter the password again.'**
+  /// **'Flux was closed or switched away from during the check. Enter the password again.'**
   String get user_profilePasswordInterrupted;
 
   /// Error in the set-password dialog when the new profile password could not be prepared. Nothing was saved.
@@ -23184,10 +23184,10 @@ abstract class AppLocalizations {
   /// **'Lock in background'**
   String get user_lockInBackgroundTitle;
 
-  /// Explanation under "Lock in background". WebLibre is the app name.
+  /// Explanation under "Lock in background". Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'As soon as WebLibre leaves the screen'**
+  /// **'As soon as Flux leaves the screen'**
   String get user_lockInBackgroundSubtitle;
 
   /// Auto-lock option: lock after a period without use.
@@ -23208,10 +23208,10 @@ abstract class AppLocalizations {
   /// **'Lock on startup only'**
   String get user_lockOnStartupTitle;
 
-  /// Explanation under "Lock on startup only". WebLibre is the app name.
+  /// Explanation under "Lock on startup only". Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Unlock once at startup, then stay unlocked until WebLibre is fully closed'**
+  /// **'Unlock once at startup, then stay unlocked until Flux is fully closed'**
   String get user_lockOnStartupSubtitle;
 
   /// Row for choosing how long before the profile locks.
@@ -23334,10 +23334,10 @@ abstract class AppLocalizations {
   /// **'Restart and overwrite one profile with this backup'**
   String get user_replaceExistingProfileSubtitle;
 
-  /// Note when restoring as a new profile: WebLibre account sign-in is not carried over.
+  /// Note when restoring as a new profile: Flux account sign-in is not carried over.
   ///
   /// In en, this message translates to:
-  /// **'A new profile starts without WebLibre sign-in'**
+  /// **'A new profile starts without Flux sign-in'**
   String get user_newProfileNoSignInTitle;
 
   /// Explanation under that note.
@@ -23421,10 +23421,10 @@ abstract class AppLocalizations {
   /// **'The name comes from the backup. {shortcutsNeedPinningAgain}'**
   String user_profileWillBeCalledSubtitle(String shortcutsNeedPinningAgain);
 
-  /// Note when replacing a profile: WebLibre account sign-in data from the backup is restored.
+  /// Note when replacing a profile: Flux account sign-in data from the backup is restored.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre account data is restored'**
+  /// **'Flux account data is restored'**
   String get user_accountDataRestoredTitle;
 
   /// Explanation under that note. profileSecretDataDescription is a lowercase list; signedInFromBackup and olderBackupKeepsCredentials are full sentences.
@@ -23477,10 +23477,10 @@ abstract class AppLocalizations {
   /// **'Restoring backup…'**
   String get user_restoringBackupProgress;
 
-  /// Progress text while the app closes to replace a profile with a backup. WebLibre is the app name.
+  /// Progress text while the app closes to replace a profile with a backup. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Closing WebLibre to restore…'**
+  /// **'Closing Flux to restore…'**
   String get user_closingToRestoreProgress;
 
   /// Button that starts restoring the backup.
@@ -23495,10 +23495,10 @@ abstract class AppLocalizations {
   /// **'Switch to \"{profileName}\"?'**
   String user_switchToProfileTitle(String profileName);
 
-  /// Body of that dialog. profileName is the target profile; WebLibre is the app name.
+  /// Body of that dialog. profileName is the target profile; Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre closes and reopens as \"{profileName}\".'**
+  /// **'Flux closes and reopens as \"{profileName}\".'**
   String user_switchClosesReopensAs(String profileName);
 
   /// Bulleted list in the switch dialog. Keep the "•" bullets and line break (\n).
@@ -23606,7 +23606,7 @@ abstract class AppLocalizations {
   /// Same as user_quitBrowserDontAskAgainSavesQuit, for when "Delete Browsing Data Automatically" also deletes on every start: the ticked data is added to it and deleted on every quit and every start from now on.
   ///
   /// In en, this message translates to:
-  /// **'The data ticked above will be deleted on every quit and every time WebLibre starts. You can change both in settings.'**
+  /// **'The data ticked above will be deleted on every quit and every time Flux starts. You can change both in settings.'**
   String get user_quitBrowserDontAskAgainSavesQuitAndStart;
 
   /// Expandable row in the quit confirmation dialog. Expanded, it lists the browsing data types as checkboxes; the ticked ones are deleted on this quit.
@@ -24164,7 +24164,7 @@ abstract class AppLocalizations {
   /// **'Receive website notifications through a separate app'**
   String get webPush_screenSubtitle;
 
-  /// Title of the row for the app that delivers website notifications to WebLibre (a UnifiedPush distributor such as ntfy).
+  /// Title of the row for the app that delivers website notifications to Flux (a UnifiedPush distributor such as ntfy).
   ///
   /// In en, this message translates to:
   /// **'Notification Delivery App'**
@@ -24314,7 +24314,7 @@ abstract class AppLocalizations {
   /// **'Could not turn off website notifications: {error}'**
   String webPush_couldNotDisableWebPush(String error);
 
-  /// Title of the setting showing whether WebLibre has the Android permission to show notifications.
+  /// Title of the setting showing whether Flux has the Android permission to show notifications.
   ///
   /// In en, this message translates to:
   /// **'Notification Permission'**
@@ -24446,31 +24446,31 @@ abstract class AppLocalizations {
   /// **'Websites allowed to send you notifications'**
   String get webPush_indexSiteSubscriptionsSubtitle;
 
-  /// Short message at the bottom of the screen after the user tapped a website's notification: the cookies and site data of the storage the website ran in are waiting to be deleted (a deleted container's data, which WebLibre keeps retrying, or a group of isolated tabs that were all closed while their container was frozen, deleted when the container resumes), so the website can no longer be woken, and the notification was removed.
+  /// Short message at the bottom of the screen after the user tapped a website's notification: the cookies and site data of the storage the website ran in are waiting to be deleted (a deleted container's data, which Flux keeps retrying, or a group of isolated tabs that were all closed while their container was frozen, deleted when the container resumes), so the website can no longer be woken, and the notification was removed.
   ///
   /// In en, this message translates to:
   /// **'This site\'s data is being deleted, so its notification was removed'**
   String get webPush_notificationSiteDataBeingDeleted;
 
-  /// Short message at the bottom of the screen after the user tapped a website's notification and nothing opened: the container the website ran in is frozen, and WebLibre could not ask whether to resume it (no screen was up yet, or the container was frozen a moment before). The notification is still showing; tapping it again asks whether to resume the container.
+  /// Short message at the bottom of the screen after the user tapped a website's notification and nothing opened: the container the website ran in is frozen, and Flux could not ask whether to resume it (no screen was up yet, or the container was frozen a moment before). The notification is still showing; tapping it again asks whether to resume the container.
   ///
   /// In en, this message translates to:
   /// **'This site\'s container is frozen, so its notification did not open. Tap it again to resume the container.'**
   String get webPush_notificationContainerFrozen;
 
-  /// Short message at the bottom of the screen after the user tapped a website's notification and nothing opened: the proxy connection of the container (or of the browser) the website runs in is not ready, and WebLibre does not wake the website without it. The notification is still showing and can be tapped again.
+  /// Short message at the bottom of the screen after the user tapped a website's notification and nothing opened: the proxy connection of the container (or of the browser) the website runs in is not ready, and Flux does not wake the website without it. The notification is still showing and can be tapped again.
   ///
   /// In en, this message translates to:
   /// **'This site\'s connection is not ready yet, so its notification did not open. Tap it again in a moment.'**
   String get webPush_notificationRoutingNotReady;
 
-  /// Short message at the bottom of the screen after the user tapped a website's notification and nothing opened. The website ran in a group of isolated tabs inside a container, and every tab of that group is closed (a web app window still uses it). Without a tab, the group no longer takes the proxy connection its container sets, so WebLibre does not wake the website. The notification is still showing.
+  /// Short message at the bottom of the screen after the user tapped a website's notification and nothing opened. The website ran in a group of isolated tabs inside a container, and every tab of that group is closed (a web app window still uses it). Without a tab, the group no longer takes the proxy connection its container sets, so Flux does not wake the website. The notification is still showing.
   ///
   /// In en, this message translates to:
   /// **'This site\'s isolated tabs are all closed, so its notification would not use its container\'s connection and did not open.'**
   String get webPush_notificationGroupWithoutRoute;
 
-  /// Short message at the bottom of the screen after the user tapped a website's notification: the website ran in a container that was deleted while its site data was kept. Without the container there is no proxy connection for it, so WebLibre does not wake the website, and the notification was removed.
+  /// Short message at the bottom of the screen after the user tapped a website's notification: the website ran in a container that was deleted while its site data was kept. Without the container there is no proxy connection for it, so Flux does not wake the website, and the notification was removed.
   ///
   /// In en, this message translates to:
   /// **'This site\'s container was deleted, so its notification was removed'**
@@ -25040,10 +25040,10 @@ abstract class AppLocalizations {
   /// **'Unfinished profile work'**
   String get startup_haltMaintenanceTitle;
 
-  /// Body of that startup screen. WebLibre is the app name.
+  /// Body of that startup screen. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'A backup, restore or deletion from an earlier run did not finish. WebLibre must finish it before any profile can open.'**
+  /// **'A backup, restore or deletion from an earlier run did not finish. Flux must finish it before any profile can open.'**
   String get startup_haltMaintenanceBody;
 
   /// Heading of the startup screen shown when the app cannot choose a profile yet and must restart.
@@ -25052,10 +25052,10 @@ abstract class AppLocalizations {
   /// **'Startup is not ready'**
   String get startup_haltUnavailableTitle;
 
-  /// Body of that startup screen. reopenToContinue is the sentence "Close WebLibre and open it again."
+  /// Body of that startup screen. reopenToContinue is the sentence "Close Flux and open it again."
   ///
   /// In en, this message translates to:
-  /// **'WebLibre needs to restart before it can choose a profile. {reopenToContinue}'**
+  /// **'Flux needs to restart before it can choose a profile. {reopenToContinue}'**
   String startup_haltUnavailableBody(String reopenToContinue);
 
   /// Heading of the startup screen shown when the chosen profile is still being used by a background task.
@@ -25067,7 +25067,7 @@ abstract class AppLocalizations {
   /// Body of that startup screen.
   ///
   /// In en, this message translates to:
-  /// **'Another WebLibre task is still using this profile. Try again in a moment.'**
+  /// **'Another Flux task is still using this profile. Try again in a moment.'**
   String get startup_haltProfileAccessBusyBody;
 
   /// Heading of the startup screen shown when no browser profile can be opened or created.
@@ -25079,7 +25079,7 @@ abstract class AppLocalizations {
   /// Body of that startup screen: probably a storage problem.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre could not read an existing profile or create a new one. Storage may be full or unavailable.'**
+  /// **'Flux could not read an existing profile or create a new one. Storage may be full or unavailable.'**
   String get startup_haltNoProfileBody;
 
   /// Heading of the startup screen shown when the app cannot safely decide which profile to open.
@@ -25088,10 +25088,10 @@ abstract class AppLocalizations {
   /// **'Cannot tell which profile to open'**
   String get startup_haltArbitrationFailedTitle;
 
-  /// Body of that startup screen. reopenToContinue is the sentence "Close WebLibre and open it again."
+  /// Body of that startup screen. reopenToContinue is the sentence "Close Flux and open it again."
   ///
   /// In en, this message translates to:
-  /// **'WebLibre will not guess which profile to use. {reopenToContinue}'**
+  /// **'Flux will not guess which profile to use. {reopenToContinue}'**
   String startup_haltArbitrationFailedBody(String reopenToContinue);
 
   /// Button on a startup problem screen that retries opening a profile.
@@ -25106,10 +25106,10 @@ abstract class AppLocalizations {
   /// **'Trying again…'**
   String get startup_tryingAgain;
 
-  /// Button on a startup problem screen that closes the app. WebLibre is the app name.
+  /// Button on a startup problem screen that closes the app. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Close WebLibre'**
+  /// **'Close Flux'**
   String get startup_closeWebLibre;
 
   /// Expandable section on a startup problem screen showing technical error details.
@@ -25133,7 +25133,7 @@ abstract class AppLocalizations {
   /// Reason shown when a pending profile task cannot be run: a newer app version created it.
   ///
   /// In en, this message translates to:
-  /// **'This task was created by a newer version of WebLibre and cannot run here.'**
+  /// **'This task was created by a newer version of Flux and cannot run here.'**
   String get startup_maintenanceNotRunnableUnsupported;
 
   /// Reason shown when a pending profile backup cannot be run: the folder to save it to is unknown.
@@ -25151,13 +25151,13 @@ abstract class AppLocalizations {
   /// Reason shown when a pending restore cannot be run from the startup maintenance screen.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre cannot restore from this startup screen.'**
+  /// **'Flux cannot restore from this startup screen.'**
   String get startup_maintenanceNotRunnableRestoreHere;
 
   /// Reason shown when a pending profile deletion cannot be run from the startup maintenance screen.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre cannot delete a profile from this startup screen.'**
+  /// **'Flux cannot delete a profile from this startup screen.'**
   String get startup_maintenanceNotRunnableDeleteHere;
 
   /// Result message after the app completed a profile restore that had been interrupted.
@@ -25190,10 +25190,10 @@ abstract class AppLocalizations {
   /// **'It did not finish.'**
   String get startup_maintenanceTaskDidNotFinish;
 
-  /// Error message when the profile task had to stop because another part of the app took over the profile. nothingChanged is "Nothing has been changed."; reopenToContinue is "Close WebLibre and open it again."
+  /// Error message when the profile task had to stop because another part of the app took over the profile. nothingChanged is "Nothing has been changed."; reopenToContinue is "Close Flux and open it again."
   ///
   /// In en, this message translates to:
-  /// **'WebLibre can no longer safely work on this profile. {nothingChanged} {reopenToContinue}'**
+  /// **'Flux can no longer safely work on this profile. {nothingChanged} {reopenToContinue}'**
   String startup_maintenanceLeaseLost(
     String nothingChanged,
     String reopenToContinue,
@@ -25214,7 +25214,7 @@ abstract class AppLocalizations {
   /// Result message after discarding that record, when saved profile data of unknown ownership was kept on the device.
   ///
   /// In en, this message translates to:
-  /// **'The interrupted record was discarded. WebLibre could not tell which profile the saved data belonged to, so it kept the saved data on the device rather than removing it.'**
+  /// **'The interrupted record was discarded. Flux could not tell which profile the saved data belonged to, so it kept the saved data on the device rather than removing it.'**
   String get startup_maintenanceEvidenceDiscardedKept;
 
   /// Error message when the entered password does not open the backup file. nothingChanged is "Nothing has been changed."
@@ -25238,7 +25238,7 @@ abstract class AppLocalizations {
   /// Error message when the backup file comes from a newer app version. nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'This backup file was created by a newer version of WebLibre and cannot be read here. {nothingChanged}'**
+  /// **'This backup file was created by a newer version of Flux and cannot be read here. {nothingChanged}'**
   String startup_maintenanceUnsupportedArchiveVersion(String nothingChanged);
 
   /// Error message when the device lacks space for a profile task. required and free are formatted sizes such as "1.2 GB"; nothingChanged is "Nothing has been changed."
@@ -25275,13 +25275,13 @@ abstract class AppLocalizations {
   /// Error message when a backup failed because the storage holding the chosen backup folder (for example an SD card) is full. The folder itself is fine and stays chosen; the app's own storage is not the problem. nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'There\'s no space left where the backup folder is stored. Free up space there and try again, or open WebLibre and start a new backup to another folder. {nothingChanged}'**
+  /// **'There\'s no space left where the backup folder is stored. Free up space there and try again, or open Flux and start a new backup to another folder. {nothingChanged}'**
   String startup_maintenanceBackupFolderFull(String nothingChanged);
 
   /// Error message when a backup failed because the storage holding the chosen backup folder (for example an SD card) has some space left, but not enough for this backup. The folder itself is fine and stays chosen. required and free are formatted sizes such as "1.2 GB"; nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'The backup needs about {required}, but only {free} is free where the backup folder is stored. Free up space there and try again, or open WebLibre and start a new backup to another folder. {nothingChanged}'**
+  /// **'The backup needs about {required}, but only {free} is free where the backup folder is stored. Free up space there and try again, or open Flux and start a new backup to another folder. {nothingChanged}'**
   String startup_maintenanceBackupFolderTooSmall(
     String required,
     String free,
@@ -25291,25 +25291,25 @@ abstract class AppLocalizations {
   /// Error message when a backup was stopped because the storage holding the backup folder (a cloud drive, a USB stick) did not answer a test write in time. The folder stays chosen. nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'The backup folder\'s storage didn\'t respond. Make sure it\'s available (connected, or online for a cloud folder) and try again, or open WebLibre and start a new backup to another folder. {nothingChanged}'**
+  /// **'The backup folder\'s storage didn\'t respond. Make sure it\'s available (connected, or online for a cloud folder) and try again, or open Flux and start a new backup to another folder. {nothingChanged}'**
   String startup_maintenanceBackupFolderUnresponsive(String nothingChanged);
 
   /// Error message when the backup was copied into its folder but the folder reported holding fewer bytes than were sent, so the incomplete file was removed. The folder stays chosen. nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'The backup folder didn\'t receive the whole backup, so it wasn\'t kept. Try again. If it keeps happening, open WebLibre and start a new backup to another folder. {nothingChanged}'**
+  /// **'The backup folder didn\'t receive the whole backup, so it wasn\'t kept. Try again. If it keeps happening, open Flux and start a new backup to another folder. {nothingChanged}'**
   String startup_maintenanceBackupIncomplete(String nothingChanged);
 
   /// Error message when writing the backup into its folder failed for a reason that does not blame the folder (the storage app crashed, an unrecognised error). Not "choose the folder again": the folder is fine. nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'The backup couldn\'t be written to the folder. The folder stays chosen. Try again, and if it keeps failing, open WebLibre and start a new backup to another folder. {nothingChanged}'**
+  /// **'The backup couldn\'t be written to the folder. The folder stays chosen. Try again, and if it keeps failing, open Flux and start a new backup to another folder. {nothingChanged}'**
   String startup_maintenanceBackupWriteFailed(String nothingChanged);
 
   /// Same as startup_maintenanceBackupWriteFailed, with the storage app's own error message. detail is untranslated technical text, usually English, kept for bug reports; nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'The backup couldn\'t be written to the folder ({detail}). The folder stays chosen. Try again, and if it keeps failing, open WebLibre and start a new backup to another folder. {nothingChanged}'**
+  /// **'The backup couldn\'t be written to the folder ({detail}). The folder stays chosen. Try again, and if it keeps failing, open Flux and start a new backup to another folder. {nothingChanged}'**
   String startup_maintenanceBackupWriteFailedDetail(
     String detail,
     String nothingChanged,
@@ -25318,7 +25318,7 @@ abstract class AppLocalizations {
   /// Error message when the packed backup file in the app's own storage could not be read while copying it into the backup folder. Neither the folder nor its storage is the problem. nothingChanged is "Nothing has been changed."
   ///
   /// In en, this message translates to:
-  /// **'The finished backup couldn\'t be read back from WebLibre\'s own storage to copy it to the folder. Try again. {nothingChanged}'**
+  /// **'The finished backup couldn\'t be read back from Flux\'s own storage to copy it to the folder. Try again. {nothingChanged}'**
   String startup_maintenanceBackupArchiveUnreadable(String nothingChanged);
 
   /// Error message when a pending profile task refers to a profile that has since been deleted.
@@ -25375,10 +25375,10 @@ abstract class AppLocalizations {
   /// **'Profile maintenance'**
   String get startup_maintenanceHeadline;
 
-  /// Line under the maintenance heading while a task is pending. WebLibre is the app name.
+  /// Line under the maintenance heading while a task is pending. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'This task must finish before any profile can open. WebLibre keeps the profile closed while it works.'**
+  /// **'This task must finish before any profile can open. Flux keeps the profile closed while it works.'**
   String get startup_maintenanceMustFinish;
 
   /// Line under the maintenance heading when all pending tasks are done.
@@ -25390,7 +25390,7 @@ abstract class AppLocalizations {
   /// Line under the maintenance heading when interrupted work was found but its record is unreadable.
   ///
   /// In en, this message translates to:
-  /// **'WebLibre found interrupted profile work, but cannot read its record.'**
+  /// **'Flux found interrupted profile work, but cannot read its record.'**
   String get startup_maintenanceCannotReadRecord;
 
   /// Label of the password field for encrypting a new backup file or opening one to restore.
@@ -25447,22 +25447,22 @@ abstract class AppLocalizations {
   /// **'Discard the record and continue'**
   String get startup_maintenanceDiscardAndContinueNoTasks;
 
-  /// Secondary button after a failed profile task: leave the maintenance screen and open the browser anyway. WebLibre is the app name.
+  /// Secondary button after a failed profile task: leave the maintenance screen and open the browser anyway. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Open WebLibre'**
+  /// **'Open Flux'**
   String get startup_maintenanceOpenWebLibreRetry;
 
-  /// Button after all profile tasks are done: continue into the browser. WebLibre is the app name.
+  /// Button after all profile tasks are done: continue into the browser. Flux is the app name.
   ///
   /// In en, this message translates to:
-  /// **'Open WebLibre'**
+  /// **'Open Flux'**
   String get startup_maintenanceOpenWebLibre;
 
   /// Note under the progress text while a profile task runs.
   ///
   /// In en, this message translates to:
-  /// **'This can take several minutes. Keep WebLibre open.'**
+  /// **'This can take several minutes. Keep Flux open.'**
   String get startup_maintenanceTakesSeveralMinutes;
 
   /// Heading above the list of profile tasks queued after the current one.
@@ -25492,7 +25492,7 @@ abstract class AppLocalizations {
   /// Note on an interrupted task whose record cannot be read.
   ///
   /// In en, this message translates to:
-  /// **'This was interrupted after it started, and WebLibre cannot read what it was doing. It cannot be run again until that record is dealt with.'**
+  /// **'This was interrupted after it started, and Flux cannot read what it was doing. It cannot be run again until that record is dealt with.'**
   String get startup_maintenanceInterruptedUnreadable;
 
   /// Title of the confirmation dialog before discarding the record of an interrupted profile task.
@@ -25504,7 +25504,7 @@ abstract class AppLocalizations {
   /// Body of that dialog explaining what happens to data saved during an interrupted profile replacement. Keep the blank line (\n\n).
   ///
   /// In en, this message translates to:
-  /// **'WebLibre cannot read what a backup, restore or deletion was doing when it stopped. Discarding the record lets the browser open again, but a profile that was being replaced may need to be checked afterward.\n\nIf the profile is missing, WebLibre restores the data it saved before replacing it. If the profile is present, WebLibre removes that saved data. If WebLibre cannot tell which profile the saved data belongs to, it keeps the data rather than removing it.'**
+  /// **'Flux cannot read what a backup, restore or deletion was doing when it stopped. Discarding the record lets the browser open again, but a profile that was being replaced may need to be checked afterward.\n\nIf the profile is missing, Flux restores the data it saved before replacing it. If the profile is present, Flux removes that saved data. If Flux cannot tell which profile the saved data belongs to, it keeps the data rather than removing it.'**
   String get startup_maintenanceDiscardDialogContent;
 
   /// Confirm button of that dialog.
@@ -25537,7 +25537,7 @@ abstract class AppLocalizations {
   /// **'Back up \"{profileName}\"'**
   String startup_maintenanceBackupDescribe(String profileName);
 
-  /// Explanation under a pending backup task. secretDataDescription is a lowercase list such as "WebLibre account sign-in, sync setup and proxy details".
+  /// Explanation under a pending backup task. secretDataDescription is a lowercase list such as "Flux account sign-in, sync setup and proxy details".
   ///
   /// In en, this message translates to:
   /// **'Writes an encrypted backup file of this profile, including its {secretDataDescription}.'**
@@ -25683,7 +25683,7 @@ abstract class AppLocalizations {
   /// Explanation under that task: it cannot run here.
   ///
   /// In en, this message translates to:
-  /// **'This restore was created by a newer version of WebLibre and cannot run here.'**
+  /// **'This restore was created by a newer version of Flux and cannot run here.'**
   String get startup_maintenanceRestoreCloneConsequence;
 
   /// Progress text while a backup is restored as a new profile. profileName is the profile's name.
@@ -25725,7 +25725,7 @@ abstract class AppLocalizations {
   /// Explanation under a task of an unknown kind: it was created by a newer app version.
   ///
   /// In en, this message translates to:
-  /// **'This task was created by a newer version of WebLibre and cannot run.'**
+  /// **'This task was created by a newer version of Flux and cannot run.'**
   String get startup_maintenanceUnknownConsequence;
 
   /// Progress text while a task of an unknown kind runs.
@@ -26106,7 +26106,7 @@ abstract class AppLocalizations {
   /// **'Keep'**
   String get rememberedPrompt_answerKeep;
 
-  /// Settings row title. Back on a tab another app opened, once the tab has no earlier page, leaves WebLibre; this sets whether that asks, keeps the tab or discards it.
+  /// Settings row title. Back on a tab another app opened, once the tab has no earlier page, leaves Flux; this sets whether that asks, keeps the tab or discards it.
   ///
   /// In en, this message translates to:
   /// **'Leaving a tab opened by another app'**

@@ -71,7 +71,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileCopy_secretDataDescription =>
-      'вход в аккаунт WebLibre, настройки синхронизации и данные прокси';
+      'вход в аккаунт Flux, настройки синхронизации и данные прокси';
 
   @override
   String get profileCopy_cannotBeUndone => 'Это действие нельзя отменить.';
@@ -81,27 +81,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileCopy_restartsToWork =>
-      'Для этого WebLibre нужно перезапустить.';
+      'Для этого Flux нужно перезапустить.';
 
   @override
   String get profileCopy_asksPasswordAfterRestart =>
-      'После перезапуска WebLibre запросит пароль файла резервной копии.';
+      'После перезапуска Flux запросит пароль файла резервной копии.';
 
   @override
-  String get profileCopy_reopenToContinue =>
-      'Закройте WebLibre и откройте снова.';
+  String get profileCopy_reopenToContinue => 'Закройте Flux и откройте снова.';
 
   @override
   String get profileCopy_signedInFromBackup =>
-      'Восстановленный профиль использует аккаунт WebLibre из резервной копии.';
+      'Восстановленный профиль использует аккаунт Flux из резервной копии.';
 
   @override
   String get profileCopy_olderBackupKeepsCredentials =>
-      'Резервная копия, созданная старой версией WebLibre, не содержит данных входа в аккаунт, поэтому текущие данные входа сохранятся.';
+      'Резервная копия, созданная старой версией Flux, не содержит данных входа в аккаунт, поэтому текущие данные входа сохранятся.';
 
   @override
   String profileCopy_restartCouldNotBeScheduled(String nothingChanged) {
-    return 'WebLibre не удалось запланировать перезапуск, необходимый для этой операции. $nothingChanged';
+    return 'Flux не удалось запланировать перезапуск, необходимый для этой операции. $nothingChanged';
   }
 
   @override
@@ -191,7 +190,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get about_githubTitle => 'GitHub';
 
   @override
-  String get account_screenTitle => 'Аккаунт WebLibre';
+  String get account_screenTitle => 'Аккаунт Flux';
 
   @override
   String get account_searchHint => 'Поиск в настройках аккаунта';
@@ -218,7 +217,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get account_sectionEncryptedSync => 'Зашифрованная синхронизация';
 
   @override
-  String get account_signInTitle => 'Войти в аккаунт WebLibre';
+  String get account_signInTitle => 'Войти в аккаунт Flux';
 
   @override
   String get account_signInKeywords =>
@@ -330,12 +329,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String account_adoptBodyUsable(String name) {
-    return 'WebLibre сохранил вход ($name) со времён, когда у профилей ещё не было отдельных аккаунтов. Он не из резервной копии, и на этом устройстве нигде не записано, какому профилю он принадлежал, поэтому WebLibre не будет гадать.';
+    return 'Flux сохранил вход ($name) со времён, когда у профилей ещё не было отдельных аккаунтов. Он не из резервной копии, и на этом устройстве нигде не записано, какому профилю он принадлежал, поэтому Flux не будет гадать.';
   }
 
   @override
   String get account_adoptBodyUnusable =>
-      'WebLibre сохранил вход со времён, когда у профилей ещё не было отдельных аккаунтов, но сохранённые данные повреждены и не подходят для входа. Вернуть доступ можно только повторным входом; удаление убирает это сообщение.';
+      'Flux сохранил вход со времён, когда у профилей ещё не было отдельных аккаунтов, но сохранённые данные повреждены и не подходят для входа. Вернуть доступ можно только повторным входом; удаление убирает это сообщение.';
 
   @override
   String get account_adoptRetryError =>
@@ -377,7 +376,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get account_signingInEllipsis => 'Выполняется вход…';
 
   @override
-  String get account_completeSignInInApp => 'Завершите вход в WebLibre';
+  String get account_completeSignInInApp => 'Завершите вход в Flux';
 
   @override
   String get account_tooltipSignOut => 'Выйти';
@@ -386,7 +385,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get account_signOutConfirmTitle => 'Выйти?';
 
   @override
-  String get account_signOutConfirmContent => 'Выйти из аккаунта WebLibre?';
+  String get account_signOutConfirmContent => 'Выйти из аккаунта Flux?';
 
   @override
   String get account_resetSyncKeyTitle => 'Сбросить ключ синхронизации';
@@ -812,7 +811,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String addons_removeConfirmContent(String name) {
-    return 'Удалить $name из WebLibre?';
+    return 'Удалить $name из Flux?';
   }
 
   @override
@@ -836,7 +835,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addons_switchEnabledSubtitleAllow =>
-      'Разрешить этому расширению работать в WebLibre.';
+      'Разрешить этому расширению работать в Flux.';
 
   @override
   String get addons_switchEnabledSubtitleCannot =>
@@ -876,7 +875,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addons_menuFilterListsSubtitle =>
-      'Управление списками фильтров и включение фильтров, рекомендованных WebLibre';
+      'Управление списками фильтров и включение фильтров, рекомендованных Flux';
 
   @override
   String get addons_permissionsTitle => 'Разрешения';
@@ -1079,7 +1078,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addons_statusUnsupported =>
-      'Это расширение установлено, но WebLibre пока его не поддерживает.';
+      'Это расширение установлено, но Flux пока его не поддерживает.';
 
   @override
   String get addons_permissionBookmarks => 'Читать и изменять закладки';
@@ -1216,7 +1215,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appLinks_dialogBody =>
-      'Эту ссылку обрабатывает приложение вне WebLibre.';
+      'Эту ссылку обрабатывает приложение вне Flux.';
 
   @override
   String appLinks_dialogRememberFor(String scope) {
@@ -1293,7 +1292,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_settingsTileSubtitle =>
-      'Поиск и установка новых версий WebLibre';
+      'Поиск и установка новых версий Flux';
 
   @override
   String get appUpdate_statusSectionTitle => 'Состояние';
@@ -1313,8 +1312,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdate_statusIdle => 'Проверка ещё не выполнялась';
 
   @override
-  String get appUpdate_statusUpToDate =>
-      'Установлена последняя версия WebLibre';
+  String get appUpdate_statusUpToDate => 'Установлена последняя версия Flux';
 
   @override
   String appUpdate_lastChecked(String time) {
@@ -1368,7 +1366,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_statusAwaitingPermission =>
-      'Разрешите WebLibre устанавливать обновления';
+      'Разрешите Flux устанавливать обновления';
 
   @override
   String get appUpdate_statusAwaitingUserAction => 'Ожидание подтверждения';
@@ -1479,7 +1477,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String appUpdate_installedByOther(String app) {
-    return 'Эта версия установлена приложением $app. Если $app обновляет WebLibre, автоматическую проверку здесь можно отключить.';
+    return 'Эта версия установлена приложением $app. Если $app обновляет Flux, автоматическую проверку здесь можно отключить.';
   }
 
   @override
@@ -1501,7 +1499,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_failureRoutingUnavailable =>
-      'Подключение, которое должен использовать WebLibre, недоступно, поэтому проверить обновления нельзя.';
+      'Подключение, которое должен использовать Flux, недоступно, поэтому проверить обновления нельзя.';
 
   @override
   String get appUpdate_failureMetadataInvalid =>
@@ -1509,7 +1507,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_failureClientTooOld =>
-      'Эта версия WebLibre не может прочитать текущую информацию об обновлениях. Установите последнюю версию вручную.';
+      'Эта версия Flux не может прочитать текущую информацию об обновлениях. Установите последнюю версию вручную.';
 
   @override
   String get appUpdate_failureMetadataExpired =>
@@ -1517,7 +1515,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_failureMetadataRollback =>
-      'Сервер обновлений прислал более старую информацию, чем уже есть у WebLibre.';
+      'Сервер обновлений прислал более старую информацию, чем уже есть у Flux.';
 
   @override
   String get appUpdate_failureMetadataPredatesBuild =>
@@ -1549,11 +1547,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_failureApkIdentityMismatch =>
-      'Загруженное обновление предназначено для другой сборки WebLibre и было удалено.';
+      'Загруженное обновление предназначено для другой сборки Flux и было удалено.';
 
   @override
   String get appUpdate_failureSignerUntrusted =>
-      'Загруженное обновление не подписано WebLibre и было удалено.';
+      'Загруженное обновление не подписано Flux и было удалено.';
 
   @override
   String get appUpdate_failureAuthorizationStale =>
@@ -1569,7 +1567,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_failureInstallPermissionDenied =>
-      'WebLibre не разрешено устанавливать обновления.';
+      'Flux не разрешено устанавливать обновления.';
 
   @override
   String get appUpdate_failureInstallCancelled => 'Установка отменена.';
@@ -1600,7 +1598,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_failurePlayUnavailable =>
-      'Google Play сейчас не может обновить WebLibre.';
+      'Google Play сейчас не может обновить Flux.';
 
   @override
   String get appUpdate_failurePlayError =>
@@ -1631,12 +1629,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String appUpdate_announcement(String version) {
-    return 'Доступен WebLibre $version';
+    return 'Доступен Flux $version';
   }
 
   @override
-  String get appUpdate_announcementUnknownVersion =>
-      'Доступно обновление WebLibre';
+  String get appUpdate_announcementUnknownVersion => 'Доступно обновление Flux';
 
   @override
   String get appUpdate_announcementView => 'Открыть';
@@ -1658,7 +1655,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_permissionDialogBody =>
-      'Android требует для WebLibre разрешение «Установка неизвестных приложений». Оно используется только для собственных проверенных обновлений WebLibre.';
+      'Android требует для Flux разрешение «Установка неизвестных приложений». Оно используется только для собственных проверенных обновлений Flux.';
 
   @override
   String get appUpdate_permissionDialogOpenSettings => 'Открыть настройки';
@@ -1668,11 +1665,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appUpdate_installDialogBody =>
-      'Android попросит подтвердить обновление. Затем WebLibre закроется, чтобы установить его. После этого откройте приложение снова.';
+      'Android попросит подтвердить обновление. Затем Flux закроется, чтобы установить его. После этого откройте приложение снова.';
 
   @override
   String get appUpdate_installDialogBodyPrivateTabs =>
-      'Android попросит подтвердить обновление. Затем WebLibre закроется, чтобы установить его. После этого откройте приложение снова. Приватные вкладки будут закрыты.';
+      'Android попросит подтвердить обновление. Затем Flux закроется, чтобы установить его. После этого откройте приложение снова. Приватные вкладки будут закрыты.';
 
   @override
   String get bangs_menuTitle => 'Бэнги';
@@ -1790,7 +1787,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Кодировать пробелы как + вместо %20. Некоторым сайтам нужен определённый формат.';
 
   @override
-  String get bangs_tooltipOfficialSearch => 'Официальный поиск WebLibre';
+  String get bangs_tooltipOfficialSearch => 'Официальный поиск Flux';
 
   @override
   String get bangs_tooltipCustomizeAsOwn => 'Настроить как собственный бэнг';
@@ -2362,14 +2359,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get browserActions_moveToBackgroundDescription =>
-      'Отправить WebLibre в фон';
+      'Отправить Flux в фон';
 
   @override
   String get browserActions_quitBrowserTitle => 'Выйти';
 
   @override
   String get browserActions_quitBrowserDescription =>
-      'Закрыть все вкладки и выйти из WebLibre';
+      'Закрыть все вкладки и выйти из Flux';
 
   @override
   String get browserActions_categoryCreate => 'Создать';
@@ -2469,7 +2466,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get browserActions_showAboutTitle => 'О программе';
 
   @override
-  String get browserActions_showAboutDescription => 'О WebLibre';
+  String get browserActions_showAboutDescription => 'О Flux';
 
   @override
   String get browserActions_newContainerTitle => 'Новый контейнер';
@@ -4020,7 +4017,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get browser_resumeFreezeStateUnknown =>
-      'Контейнер не возобновлён, потому что WebLibre не смог проверить, что заморожено. Повторите попытку.';
+      'Контейнер не возобновлён, потому что Flux не смог проверить, что заморожено. Повторите попытку.';
 
   @override
   String get browser_freezeBusy =>
@@ -4205,13 +4202,13 @@ class AppLocalizationsRu extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Запись WebLibre о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности были заморожены все $count контейнера с собственным хранилищем куки. Возобновите каждый из них, когда захотите, чтобы его сайты снова работали.',
+          'Запись Flux о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности были заморожены все $count контейнера с собственным хранилищем куки. Возобновите каждый из них, когда захотите, чтобы его сайты снова работали.',
       many:
-          'Запись WebLibre о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности были заморожены все $count контейнеров с собственным хранилищем куки. Возобновите каждый из них, когда захотите, чтобы его сайты снова работали.',
+          'Запись Flux о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности были заморожены все $count контейнеров с собственным хранилищем куки. Возобновите каждый из них, когда захотите, чтобы его сайты снова работали.',
       few:
-          'Запись WebLibre о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности были заморожены все $count контейнера с собственным хранилищем куки. Возобновите каждый из них, когда захотите, чтобы его сайты снова работали.',
+          'Запись Flux о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности были заморожены все $count контейнера с собственным хранилищем куки. Возобновите каждый из них, когда захотите, чтобы его сайты снова работали.',
       one:
-          'Запись WebLibre о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности был заморожен $count контейнер с собственным хранилищем куки. Возобновите его, когда захотите, чтобы его сайты снова работали.',
+          'Запись Flux о том, какие контейнеры заморожены, была повреждена, поэтому для безопасности был заморожен $count контейнер с собственным хранилищем куки. Возобновите его, когда захотите, чтобы его сайты снова работали.',
     );
     return '$_temp0';
   }
@@ -4221,7 +4218,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get browser_freezeRecoveryFailed =>
-      'WebLibre не удалось восстановить список замороженных контейнеров, поэтому пока все контейнеры остаются замороженными';
+      'Flux не удалось восстановить список замороженных контейнеров, поэтому пока все контейнеры остаются замороженными';
 
   @override
   String browser_containerDeletionNotFinished(String container) {
@@ -6528,11 +6525,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get splitView_frozenToBeSafeDetail =>
-      'Запись WebLibre о замороженных контейнерах была повреждена. Возобновите работу контейнера, чтобы загрузить эту вкладку.';
+      'Запись Flux о замороженных контейнерах была повреждена. Возобновите работу контейнера, чтобы загрузить эту вкладку.';
 
   @override
   String get splitView_frozenRecoveryTitle =>
-      'Заморожено, пока WebLibre не восстановит список замороженных контейнеров';
+      'Заморожено, пока Flux не восстановит список замороженных контейнеров';
 
   @override
   String get splitView_couldNotOpen => 'Не удалось разделить экран';
@@ -6647,11 +6644,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tabs_freezeRecoveryRestoring =>
-      'Запись WebLibre о том, какие контейнеры заморожены, была повреждена. Пока она не восстановлена, каждый контейнер с собственным хранилищем куки остаётся замороженным.';
+      'Запись Flux о том, какие контейнеры заморожены, была повреждена. Пока она не восстановлена, каждый контейнер с собственным хранилищем куки остаётся замороженным.';
 
   @override
   String get tabs_freezeRecoveryFailed =>
-      'Запись WebLibre о том, какие контейнеры заморожены, была повреждена, и восстановление не завершилось. Пока оно не завершится, каждый контейнер с собственным хранилищем куки остаётся замороженным.';
+      'Запись Flux о том, какие контейнеры заморожены, была повреждена, и восстановление не завершилось. Пока оно не завершится, каждый контейнер с собственным хранилищем куки остаётся замороженным.';
 
   @override
   String tabs_deleteContainerLockedTabs(int count) {
@@ -6683,7 +6680,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tabs_deleteContainerFreezeStateUnknown =>
-      'Контейнер не удалён, потому что WebLibre не смог проверить, заморожен ли он. Повторите попытку.';
+      'Контейнер не удалён, потому что Flux не смог проверить, заморожен ли он. Повторите попытку.';
 
   @override
   String get tabs_deleteContainerSiteDataPending =>
@@ -6959,13 +6956,10 @@ class AppLocalizationsRu extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Через $count минуты без использования, считается, пока WebLibre открыт',
-      many:
-          'Через $count минут без использования, считается, пока WebLibre открыт',
-      few:
-          'Через $count минуты без использования, считается, пока WebLibre открыт',
-      one:
-          'Через $count минуту без использования, считается, пока WebLibre открыт',
+          'Через $count минуты без использования, считается, пока Flux открыт',
+      many: 'Через $count минут без использования, считается, пока Flux открыт',
+      few: 'Через $count минуты без использования, считается, пока Flux открыт',
+      one: 'Через $count минуту без использования, считается, пока Flux открыт',
     );
     return '$_temp0';
   }
@@ -6975,21 +6969,17 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other:
-          'Через $count часа без использования, считается, пока WebLibre открыт',
-      many:
-          'Через $count часов без использования, считается, пока WebLibre открыт',
-      few:
-          'Через $count часа без использования, считается, пока WebLibre открыт',
-      one:
-          'Через $count час без использования, считается, пока WebLibre открыт',
+      other: 'Через $count часа без использования, считается, пока Flux открыт',
+      many: 'Через $count часов без использования, считается, пока Flux открыт',
+      few: 'Через $count часа без использования, считается, пока Flux открыт',
+      one: 'Через $count час без использования, считается, пока Flux открыт',
     );
     return '$_temp0';
   }
 
   @override
   String get tabs_autoFreezeExplanation =>
-      'Замораживает этот контейнер, когда ни одна из его вкладок не использовалась в течение выбранного времени. Учитывается только время, пока WebLibre открыт. Заморозка выгружает его вкладки и останавливает всё, что он выполняет в фоне, включая уведомления, пока вы не возобновите его. Заморозка откладывается, пока одна из его вкладок воспроизводит медиа, участвует в звонке, держит загрузку или помечена «Не усыплять». Введённый текст откладывает заморозку, пока контейнер не простоит без использования час; после этого текст может быть потерян.';
+      'Замораживает этот контейнер, когда ни одна из его вкладок не использовалась в течение выбранного времени. Учитывается только время, пока Flux открыт. Заморозка выгружает его вкладки и останавливает всё, что он выполняет в фоне, включая уведомления, пока вы не возобновите его. Заморозка откладывается, пока одна из его вкладок воспроизводит медиа, участвует в звонке, держит загрузку или помечена «Не усыплять». Введённый текст откладывает заморозку, пока контейнер не простоит без использования час; после этого текст может быть потерян.';
 
   @override
   String get tabs_isolatedAppLinkSettings =>
@@ -7431,7 +7421,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Сколько штрихов нарисовать, прежде чем появятся подсказки';
 
   @override
-  String get intentGatekeeper_dialogTitle => 'Открыть ссылку в WebLibre?';
+  String get intentGatekeeper_dialogTitle => 'Открыть ссылку в Flux?';
 
   @override
   String intentGatekeeper_appIsTryingToOpenLink(
@@ -7557,7 +7547,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboarding_welcomeBackTitle => 'С возвращением!';
 
   @override
-  String get onboarding_welcomeTitle => 'Добро пожаловать в WebLibre';
+  String get onboarding_welcomeTitle => 'Добро пожаловать в Flux';
 
   @override
   String get onboarding_modeRestoreTitle => 'Восстановить из резервной копии';
@@ -7607,7 +7597,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboarding_aiWarningPoint1 =>
-      'WebLibre читает заголовки открытых вкладок и подсказывает, в какой контейнер поместить каждую из них и как его назвать.';
+      'Flux читает заголовки открытых вкладок и подсказывает, в какой контейнер поместить каждую из них и как его назвать.';
 
   @override
   String get onboarding_aiWarningPoint2 =>
@@ -7641,7 +7631,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboarding_permissionsNotificationsSubtitle =>
-      'Позволяет WebLibre показывать ход загрузок';
+      'Позволяет Flux показывать ход загрузок';
 
   @override
   String get onboarding_permissionsDefaultBrowserTitle =>
@@ -7649,7 +7639,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboarding_permissionsDefaultBrowserSubtitle =>
-      'Сделать WebLibre браузером по умолчанию';
+      'Сделать Flux браузером по умолчанию';
 
   @override
   String get onboarding_privacyBrowserLanguagesTitle => 'Языки для сайтов';
@@ -7687,7 +7677,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboarding_webEngineHardeningSubtitle =>
-      'Включает все настройки безопасности, рекомендованные WebLibre';
+      'Включает все настройки безопасности, рекомендованные Flux';
 
   @override
   String get onboarding_fingerprintProtectionTitle =>
@@ -7743,7 +7733,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Также скрывает баннеры о куки, кнопки соцсетей и другие раздражители';
 
   @override
-  String get onboarding_presetTitle => 'Сколько всего показывать в WebLibre?';
+  String get onboarding_presetTitle => 'Сколько всего показывать в Flux?';
 
   @override
   String get onboarding_presetAverageTitle => 'Просто сёрфинг';
@@ -7913,15 +7903,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboarding_setupStepFailedUBlock =>
-      'Не удалось установить uBlock Origin. WebLibre попробует ещё раз при следующем запуске.';
+      'Не удалось установить uBlock Origin. Flux попробует ещё раз при следующем запуске.';
 
   @override
   String get onboarding_setupStepFailedFilters =>
-      'Не удалось включить рекомендуемые фильтры uBlock Origin. WebLibre попробует ещё раз при следующем запуске.';
+      'Не удалось включить рекомендуемые фильтры uBlock Origin. Flux попробует ещё раз при следующем запуске.';
 
   @override
   String get onboarding_setupStepFailedHardening =>
-      'Не удалось включить некоторые рекомендуемые настройки безопасности. WebLibre попробует ещё раз при следующем запуске.';
+      'Не удалось включить некоторые рекомендуемые настройки безопасности. Flux попробует ещё раз при следующем запуске.';
 
   @override
   String get onboarding_searchStepTitle => 'Поиск';
@@ -8067,7 +8057,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get proxy_autostartLabel => 'Автозапуск';
 
   @override
-  String get proxy_autostartTooltip => 'Запускается вместе с WebLibre';
+  String get proxy_autostartTooltip => 'Запускается вместе с Flux';
 
   @override
   String proxy_egressIpTooltip(String ip) {
@@ -8212,7 +8202,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String proxy_wireGuardTrademarkDisclaimer(String brand) {
-    return '$brand — зарегистрированный товарный знак Jason A. Donenfeld; все права защищены. WebLibre не одобрен, не спонсируется и не связан с Jason A. Donenfeld.';
+    return '$brand — зарегистрированный товарный знак Jason A. Donenfeld; все права защищены. Flux не одобрен, не спонсируется и не связан с Jason A. Donenfeld.';
   }
 
   @override
@@ -8243,7 +8233,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get proxy_startAutomaticallySubtitle =>
-      'Подключать этот профиль при запуске WebLibre, чтобы использующие его вкладки были готовы без запроса';
+      'Подключать этот профиль при запуске Flux, чтобы использующие его вкладки были готовы без запроса';
 
   @override
   String proxy_dnsOverrideExplanation(String brand) {
@@ -8472,7 +8462,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get proxy_importNoImportableProxy =>
-      'В этой конфигурации sing-box нет прокси, которые WebLibre может импортировать.';
+      'В этой конфигурации sing-box нет прокси, которые Flux может импортировать.';
 
   @override
   String get proxy_importMissingType => 'У outbound sing-box нет «type».';
@@ -8484,12 +8474,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String proxy_importDetourThroughOtherOutbound(String tag) {
-    return 'Этот прокси подключается через «$tag» — другой outbound из своей конфигурации. WebLibre не умеет объединять прокси в цепочки, а прямое подключение раскрыло бы серверу ваш IP-адрес.';
+    return 'Этот прокси подключается через «$tag» — другой outbound из своей конфигурации. Flux не умеет объединять прокси в цепочки, а прямое подключение раскрыло бы серверу ваш IP-адрес.';
   }
 
   @override
   String proxy_importUnresolvedDetour(String tag) {
-    return 'Этот прокси подключается через «$tag», который определён в другом месте конфигурации. Импортируйте конфигурацию целиком, чтобы WebLibre мог проверить, что делает «$tag».';
+    return 'Этот прокси подключается через «$tag», который определён в другом месте конфигурации. Импортируйте конфигурацию целиком, чтобы Flux мог проверить, что делает «$tag».';
   }
 
   @override
@@ -9373,11 +9363,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_mlDownloadsClearDialogContent =>
-      'Будут удалены загруженные модели ИИ и файлы среды выполнения ONNX для этого профиля. При необходимости они будут загружены снова. Перезапустите WebLibre, прежде чем снова использовать функции ML.';
+      'Будут удалены загруженные модели ИИ и файлы среды выполнения ONNX для этого профиля. При необходимости они будут загружены снова. Перезапустите Flux, прежде чем снова использовать функции ML.';
 
   @override
   String get settings_mlDownloadsClearedMessage =>
-      'Загрузки ML очищены. Перезапустите WebLibre перед повторной попыткой.';
+      'Загрузки ML очищены. Перезапустите Flux перед повторной попыткой.';
 
   @override
   String settings_mlDownloadsClearFailedMessage(String error) {
@@ -9526,7 +9516,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_externalLinkHandlingSubtitle =>
-      'Выберите, как внешние ссылки открываются в WebLibre';
+      'Выберите, как внешние ссылки открываются в Flux';
 
   @override
   String get settings_promptOptionLabel => 'Спрашивать';
@@ -10419,11 +10409,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_defaultBrowserTileSubtitleSet =>
-      'WebLibre — ваш браузер по умолчанию';
+      'Flux — ваш браузер по умолчанию';
 
   @override
   String get settings_defaultBrowserTileSubtitleNotSet =>
-      'Сделать WebLibre браузером по умолчанию';
+      'Сделать Flux браузером по умолчанию';
 
   @override
   String get settings_defaultBrowserButtonDefault => 'По умолч.';
@@ -10536,7 +10526,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_appLanguageTranslationsNote =>
-      'Переводы новые и могут быть неполными или неточными, поэтому WebLibre использует английский, пока вы не выберете другой язык. Выберите «Как в системе», чтобы использовать язык устройства.';
+      'Переводы новые и могут быть неполными или неточными, поэтому Flux использует английский, пока вы не выберете другой язык. Выберите «Как в системе», чтобы использовать язык устройства.';
 
   @override
   String get settings_refreshRateTitle => 'Частота обновления';
@@ -10638,7 +10628,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_indexDefaultBrowserSubtitle =>
-      'Сделать WebLibre браузером по умолчанию';
+      'Сделать Flux браузером по умолчанию';
 
   @override
   String get settings_appearanceSectionTitle => 'Внешний вид';
@@ -10656,7 +10646,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_indexAppLanguageSubtitle =>
-      'Выбор языка собственного интерфейса WebLibre';
+      'Выбор языка собственного интерфейса Flux';
 
   @override
   String get settings_indexRefreshRateSubtitle =>
@@ -11115,18 +11105,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_autoDeleteBrowsingDataSubtitle =>
-      'Удалять выбранные данные просмотра при выходе или при каждом запуске WebLibre';
+      'Удалять выбранные данные просмотра при выходе или при каждом запуске Flux';
 
   @override
   String get settings_autoDeleteBrowsingDataQuitOnlySubtitle =>
-      'Удалять выбранные данные просмотра при выходе из WebLibre';
+      'Удалять выбранные данные просмотра при выходе из Flux';
 
   @override
   String get settings_autoDeleteOnStartTitle => 'Удалять также при запуске';
 
   @override
   String get settings_autoDeleteOnStartSubtitle =>
-      'Охватывает сеансы, завершённые без «Выйти» — например, если WebLibre смахнули из списка недавних приложений или Android закрыл его в фоне. Если выключено, их данные сохраняются до следующего выхода.';
+      'Охватывает сеансы, завершённые без «Выйти» — например, если Flux смахнули из списка недавних приложений или Android закрыл его в фоне. Если выключено, их данные сохраняются до следующего выхода.';
 
   @override
   String get settings_confirmBeforeQuitTitle => 'Подтверждать выход';
@@ -11137,7 +11127,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_confirmBeforeQuitSubtitle =>
-      'Спрашивать, прежде чем «Выйти» закроет WebLibre. Долгое нажатие на «Выйти» пропускает вопрос.';
+      'Спрашивать, прежде чем «Выйти» закроет Flux. Долгое нажатие на «Выйти» пропускает вопрос.';
 
   @override
   String get settings_trackingProtectionExceptionsSearchHint =>
@@ -11372,7 +11362,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_uBlockFilterListsTileSubtitle =>
-      'Управление списками фильтров и включение фильтров, рекомендованных WebLibre';
+      'Управление списками фильтров и включение фильтров, рекомендованных Flux';
 
   @override
   String get settings_fissionEnabledTitle => 'Fission (изоляция сайтов)';
@@ -11432,7 +11422,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_blockAppsOpeningBrowserSubtitle =>
-      'Спрашивать перед открытием ссылок, которые другие приложения отправляют в WebLibre.';
+      'Спрашивать перед открытием ссылок, которые другие приложения отправляют в Flux.';
 
   @override
   String get settings_managedAppsSectionHeader => 'Управляемые приложения';
@@ -11565,7 +11555,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_transferExportFolderRefused =>
-      'WebLibre больше не может сохранять в папку экспорта. Выберите её заново и повторите попытку: повторный выбор той же папки обновляет доступ.';
+      'Flux больше не может сохранять в папку экспорта. Выберите её заново и повторите попытку: повторный выбор той же папки обновляет доступ.';
 
   @override
   String get settings_transferExportFolderFull =>
@@ -11595,7 +11585,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_transferImportNothingApplicable =>
-      'В этом экспорте нет ничего, что может применить эта версия WebLibre.';
+      'В этом экспорте нет ничего, что может применить эта версия Flux.';
 
   @override
   String get settings_transferImportedSuccess => 'Настройки импортированы';
@@ -11642,7 +11632,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_importErrorNotSettingsExport =>
-      'Это не экспорт настроек WebLibre.';
+      'Это не экспорт настроек Flux.';
 
   @override
   String get settings_importErrorMissingFormatVersion =>
@@ -11650,7 +11640,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String settings_importErrorNewerFormatVersion(int version, int supported) {
-    return 'Этот экспорт создан более новой версией WebLibre (формат $version, эта версия читает до $supported). Обновите приложение и повторите попытку.';
+    return 'Этот экспорт создан более новой версией Flux (формат $version, эта версия читает до $supported). Обновите приложение и повторите попытку.';
   }
 
   @override
@@ -11668,12 +11658,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String settings_importErrorUnreadablePrefsLine(String section, String line) {
-    return 'В разделе «$section» есть строка, которую WebLibre не может прочитать: «$line». Импорт сбросил бы параметры, а не восстановил их.';
+    return 'В разделе «$section» есть строка, которую Flux не может прочитать: «$line». Импорт сбросил бы параметры, а не восстановил их.';
   }
 
   @override
   String settings_importErrorNotPrefsSnapshot(String section) {
-    return 'Раздел «$section» не является снимком параметров WebLibre.';
+    return 'Раздел «$section» не является снимком параметров Flux.';
   }
 
   @override
@@ -11683,7 +11673,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String settings_importErrorUnreadablePref(String section, String pref) {
-    return 'Раздел «$section» содержит параметр, который WebLibre не смог прочитать обратно: «$pref».';
+    return 'Раздел «$section» содержит параметр, который Flux не смог прочитать обратно: «$pref».';
   }
 
   @override
@@ -11692,7 +11682,7 @@ class AppLocalizationsRu extends AppLocalizations {
     int version,
     int supported,
   ) {
-    return 'Раздел «$section» создан более новой версией WebLibre (схема $version, эта версия читает до $supported). Обновите приложение и повторите попытку.';
+    return 'Раздел «$section» создан более новой версией Flux (схема $version, эта версия читает до $supported). Обновите приложение и повторите попытку.';
   }
 
   @override
@@ -12191,7 +12181,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_ublockApplyHardeningsDialogMessage =>
-      'Будут включены дополнительные списки фильтров, выбранные WebLibre, и добавлен список, который удаляет из ссылок части для отслеживания.';
+      'Будут включены дополнительные списки фильтров, выбранные Flux, и добавлен список, который удаляет из ссылок части для отслеживания.';
 
   @override
   String get settings_ublockInfoBannerMessage =>
@@ -12218,11 +12208,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Включить отобранный набор дополнительных списков фильтров.';
 
   @override
-  String get settings_ublockManageTitle => 'Управлять через WebLibre';
+  String get settings_ublockManageTitle => 'Управлять через Flux';
 
   @override
   String get settings_ublockManageSubtitle =>
-      'WebLibre задаёт включённые списки фильтров uBlock Origin при следующем запуске браузера.';
+      'Flux задаёт включённые списки фильтров uBlock Origin при следующем запуске браузера.';
 
   @override
   String get settings_ublockManageHint =>
@@ -12247,7 +12237,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_ublockExternalListsHint =>
-      'URL-адреса передаются в uBlock Origin как внешние списки. Описания показываются только здесь, в WebLibre.';
+      'URL-адреса передаются в uBlock Origin как внешние списки. Описания показываются только здесь, в Flux.';
 
   @override
   String get settings_ublockNoExternalLists => 'Внешние списки не настроены.';
@@ -12436,7 +12426,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Установка расширений и управление их источниками';
 
   @override
-  String get settings_categoryAccountTitle => 'Аккаунт WebLibre';
+  String get settings_categoryAccountTitle => 'Аккаунт Flux';
 
   @override
   String get settings_categoryAccountKeywords =>
@@ -12557,7 +12547,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_indexAppOpeningProtectionSubtitle =>
-      'Контроль того, какие приложения могут напрямую запускать WebLibre';
+      'Контроль того, какие приложения могут напрямую запускать Flux';
 
   @override
   String get settings_privacySectionDataManagementTitle => 'Управление данными';
@@ -13045,7 +13035,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Показывать значки сайтов вместо миниатюр страниц в списке вкладок';
 
   @override
-  String get settings_previewPageTitle => 'Предпросмотр WebLibre';
+  String get settings_previewPageTitle => 'Предпросмотр Flux';
 
   @override
   String get settings_previewTabNews => 'Новости';
@@ -13182,13 +13172,13 @@ class AppLocalizationsRu extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count раздела этого файла ($sections) не могут быть прочитаны этой версией WebLibre и будут пропущены.',
+          '$count раздела этого файла ($sections) не могут быть прочитаны этой версией Flux и будут пропущены.',
       many:
-          '$count разделов этого файла ($sections) не могут быть прочитаны этой версией WebLibre и будут пропущены.',
+          '$count разделов этого файла ($sections) не могут быть прочитаны этой версией Flux и будут пропущены.',
       few:
-          '$count раздела этого файла ($sections) не могут быть прочитаны этой версией WebLibre и будут пропущены.',
+          '$count раздела этого файла ($sections) не могут быть прочитаны этой версией Flux и будут пропущены.',
       one:
-          '$count раздел этого файла ($sections) не может быть прочитан этой версией WebLibre и будет пропущен.',
+          '$count раздел этого файла ($sections) не может быть прочитан этой версией Flux и будет пропущен.',
     );
     return '$_temp0';
   }
@@ -13380,7 +13370,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_categoryFeatureControlSubtitle =>
-      'Выберите, какие функции показывает WebLibre';
+      'Выберите, какие функции показывает Flux';
 
   @override
   String get settings_categoryFeatureControlKeywords =>
@@ -13388,7 +13378,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_featureControlIntro =>
-      'Скройте функции, которыми не пользуетесь, чтобы WebLibre оставался простым. Пока функция скрыта, её настройки используют значения по умолчанию. Ваши изменения сохраняются и снова начнут действовать, когда вы её покажете. Подключения и всё, что вы создали, продолжают работать.';
+      'Скройте функции, которыми не пользуетесь, чтобы Flux оставался простым. Пока функция скрыта, её настройки используют значения по умолчанию. Ваши изменения сохраняются и снова начнут действовать, когда вы её покажете. Подключения и всё, что вы создали, продолжают работать.';
 
   @override
   String get settings_featureControlHiddenInUse =>
@@ -13444,7 +13434,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settings_autoSleepTabsSubtitle =>
-      'Пока WebLibre открыт, выгружает вкладки, которые вы давно не просматривали. Нажмите «Разбудить» на спящей вкладке, чтобы загрузить её снова.';
+      'Пока Flux открыт, выгружает вкладки, которые вы давно не просматривали. Нажмите «Разбудить» на спящей вкладке, чтобы загрузить её снова.';
 
   @override
   String get settings_autoSleepTabsKeywords =>
@@ -13984,12 +13974,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String tor_startAutomaticallySectionSubtitle(String brand) {
-    return 'Подключать службу $brand при запуске WebLibre';
+    return 'Подключать службу $brand при запуске Flux';
   }
 
   @override
   String tor_startAutomaticallySubtitle(String brand) {
-    return 'Подключать службу $brand при запуске WebLibre, чтобы использующие её вкладки были готовы без запроса';
+    return 'Подключать службу $brand при запуске Flux, чтобы использующие её вкладки были готовы без запроса';
   }
 
   @override
@@ -14101,7 +14091,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String tor_trademarkDisclaimer(String brand) {
-    return '$brand — товарный знак The Tor Project; все права защищены. WebLibre не одобрен, не спонсируется и не связан с Tor Project.';
+    return '$brand — товарный знак The Tor Project; все права защищены. Flux не одобрен, не спонсируется и не связан с Tor Project.';
   }
 
   @override
@@ -14151,7 +14141,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Перезапуск для создания резервной копии';
 
   @override
-  String get user_backupRestartsTitle => 'Для этого WebLibre перезапустится';
+  String get user_backupRestartsTitle => 'Для этого Flux перезапустится';
 
   @override
   String user_backupRestartsSubtitle(String restartClosesCurrentProfile) {
@@ -14163,7 +14153,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_setPasswordNextSubtitle =>
-      'После перезапуска WebLibre запросит пароль файла резервной копии.';
+      'После перезапуска Flux запросит пароль файла резервной копии.';
 
   @override
   String get user_verifyBackupIntegrityTitle => 'Проверять целостность копии';
@@ -14177,12 +14167,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String user_tempDataSkippedSubtitle(String shortcutsNeedPinningAgain) {
-    return 'Файлы кеша и другие данные, которые WebLibre может создать заново, не сохраняются. $shortcutsNeedPinningAgain';
+    return 'Файлы кеша и другие данные, которые Flux может создать заново, не сохраняются. $shortcutsNeedPinningAgain';
   }
 
   @override
-  String get user_accountDataIncludedTitle =>
-      'Данные аккаунта WebLibre включены';
+  String get user_accountDataIncludedTitle => 'Данные аккаунта Flux включены';
 
   @override
   String user_accountDataIncludedSubtitle(String profileSecretDataDescription) {
@@ -14191,7 +14180,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_closingToTakeBackup =>
-      'Закрытие WebLibre для создания резервной копии…';
+      'Закрытие Flux для создания резервной копии…';
 
   @override
   String get user_actionBackup => 'Создать копию';
@@ -14232,7 +14221,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_backupFolderRefusedContent =>
-      'WebLibre больше не может создавать файлы в этой папке, даже если она всё ещё существует. Выберите её заново: повторный выбор той же папки обновляет доступ. Если это не поможет, выберите новую папку, например в «Документах».';
+      'Flux больше не может создавать файлы в этой папке, даже если она всё ещё существует. Выберите её заново: повторный выбор той же папки обновляет доступ. Если это не поможет, выберите новую папку, например в «Документах».';
 
   @override
   String user_backupFolderStillRefused(String folderName) {
@@ -14313,7 +14302,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_lockMethodNoneSubtitle =>
-      'Любой, кто пользуется WebLibre на этом устройстве, может открыть этот профиль';
+      'Любой, кто пользуется Flux на этом устройстве, может открыть этот профиль';
 
   @override
   String get user_lockMethodDeviceTitle => 'Блокировка устройства';
@@ -14338,7 +14327,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_profilePasswordUnrecoverableSubtitle =>
-      'Без пароля этот профиль нельзя открыть, сохранить в резервную копию или удалить. Пароль блокирует WebLibre, но не шифрует данные профиля.';
+      'Без пароля этот профиль нельзя открыть, сохранить в резервную копию или удалить. Пароль блокирует Flux, но не шифрует данные профиля.';
 
   @override
   String get user_setProfilePasswordTitle => 'Задать пароль профиля';
@@ -14362,7 +14351,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_profilePasswordInterrupted =>
-      'Во время проверки вы вышли из WebLibre. Введите пароль ещё раз.';
+      'Во время проверки вы вышли из Flux. Введите пароль ещё раз.';
 
   @override
   String get user_profilePasswordSaveFailed =>
@@ -14440,8 +14429,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get user_lockInBackgroundTitle => 'Блокировать в фоне';
 
   @override
-  String get user_lockInBackgroundSubtitle =>
-      'Как только WebLibre уходит с экрана';
+  String get user_lockInBackgroundSubtitle => 'Как только Flux уходит с экрана';
 
   @override
   String get user_lockAfterTimeoutTitle => 'Блокировать по тайм-ауту';
@@ -14454,7 +14442,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_lockOnStartupSubtitle =>
-      'Разблокировать один раз при запуске и не блокировать, пока WebLibre не будет полностью закрыт';
+      'Разблокировать один раз при запуске и не блокировать, пока Flux не будет полностью закрыт';
 
   @override
   String get user_timeoutFieldTitle => 'Тайм-аут';
@@ -14527,7 +14515,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_newProfileNoSignInTitle =>
-      'Новый профиль начинается без входа в WebLibre';
+      'Новый профиль начинается без входа в Flux';
 
   @override
   String get user_newProfileNoSignInSubtitle =>
@@ -14601,7 +14589,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_accountDataRestoredTitle =>
-      'Данные аккаунта WebLibre восстанавливаются';
+      'Данные аккаунта Flux восстанавливаются';
 
   @override
   String user_accountDataRestoredSubtitle(
@@ -14642,7 +14630,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_closingToRestoreProgress =>
-      'Закрытие WebLibre для восстановления…';
+      'Закрытие Flux для восстановления…';
 
   @override
   String get user_actionRestore => 'Восстановить';
@@ -14654,7 +14642,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String user_switchClosesReopensAs(String profileName) {
-    return 'WebLibre закроется и снова откроется с профилем «$profileName».';
+    return 'Flux закроется и снова откроется с профилем «$profileName».';
   }
 
   @override
@@ -14717,7 +14705,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get user_quitBrowserDontAskAgainSavesQuitAndStart =>
-      'Отмеченные выше данные будут удаляться при каждом выходе и при каждом запуске WebLibre. Оба параметра можно изменить в настройках.';
+      'Отмеченные выше данные будут удаляться при каждом выходе и при каждом запуске Flux. Оба параметра можно изменить в настройках.';
 
   @override
   String get user_quitBrowserDeleteDataTitle => 'Удалить данные просмотра';
@@ -15641,14 +15629,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_haltMaintenanceBody =>
-      'Резервное копирование, восстановление или удаление, начатое при прошлом запуске, не завершилось. WebLibre должен завершить его, прежде чем откроется любой профиль.';
+      'Резервное копирование, восстановление или удаление, начатое при прошлом запуске, не завершилось. Flux должен завершить его, прежде чем откроется любой профиль.';
 
   @override
   String get startup_haltUnavailableTitle => 'Запуск не готов';
 
   @override
   String startup_haltUnavailableBody(String reopenToContinue) {
-    return 'WebLibre нужно перезапустить, прежде чем он сможет выбрать профиль. $reopenToContinue';
+    return 'Flux нужно перезапустить, прежде чем он сможет выбрать профиль. $reopenToContinue';
   }
 
   @override
@@ -15656,14 +15644,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_haltProfileAccessBusyBody =>
-      'Этот профиль ещё использует другая задача WebLibre. Повторите попытку чуть позже.';
+      'Этот профиль ещё использует другая задача Flux. Повторите попытку чуть позже.';
 
   @override
   String get startup_haltNoProfileTitle => 'Нет доступного профиля';
 
   @override
   String get startup_haltNoProfileBody =>
-      'WebLibre не удалось прочитать существующий профиль или создать новый. Возможно, хранилище заполнено или недоступно.';
+      'Flux не удалось прочитать существующий профиль или создать новый. Возможно, хранилище заполнено или недоступно.';
 
   @override
   String get startup_haltArbitrationFailedTitle =>
@@ -15671,7 +15659,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String startup_haltArbitrationFailedBody(String reopenToContinue) {
-    return 'WebLibre не будет гадать, какой профиль использовать. $reopenToContinue';
+    return 'Flux не будет гадать, какой профиль использовать. $reopenToContinue';
   }
 
   @override
@@ -15681,7 +15669,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get startup_tryingAgain => 'Повторная попытка…';
 
   @override
-  String get startup_closeWebLibre => 'Закрыть WebLibre';
+  String get startup_closeWebLibre => 'Закрыть Flux';
 
   @override
   String get startup_technicalDetails => 'Технические подробности';
@@ -15695,7 +15683,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceNotRunnableUnsupported =>
-      'Эта задача создана более новой версией WebLibre и не может быть выполнена здесь.';
+      'Эта задача создана более новой версией Flux и не может быть выполнена здесь.';
 
   @override
   String get startup_maintenanceNotRunnableNoDestination =>
@@ -15707,11 +15695,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceNotRunnableRestoreHere =>
-      'WebLibre не может выполнить восстановление с этого экрана запуска.';
+      'Flux не может выполнить восстановление с этого экрана запуска.';
 
   @override
   String get startup_maintenanceNotRunnableDeleteHere =>
-      'WebLibre не может удалить профиль с этого экрана запуска.';
+      'Flux не может удалить профиль с этого экрана запуска.';
 
   @override
   String get startup_maintenanceRecoveredRestore =>
@@ -15737,7 +15725,7 @@ class AppLocalizationsRu extends AppLocalizations {
     String nothingChanged,
     String reopenToContinue,
   ) {
-    return 'WebLibre больше не может безопасно работать с этим профилем. $nothingChanged $reopenToContinue';
+    return 'Flux больше не может безопасно работать с этим профилем. $nothingChanged $reopenToContinue';
   }
 
   @override
@@ -15751,7 +15739,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceEvidenceDiscardedKept =>
-      'Запись о прерванной операции удалена. WebLibre не смог определить, какому профилю принадлежат сохранённые данные, поэтому оставил их на устройстве, а не удалил.';
+      'Запись о прерванной операции удалена. Flux не смог определить, какому профилю принадлежат сохранённые данные, поэтому оставил их на устройстве, а не удалил.';
 
   @override
   String startup_maintenanceWrongPassword(String nothingChanged) {
@@ -15770,7 +15758,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String startup_maintenanceUnsupportedArchiveVersion(String nothingChanged) {
-    return 'Этот файл резервной копии создан более новой версией WebLibre и не может быть прочитан здесь. $nothingChanged';
+    return 'Этот файл резервной копии создан более новой версией Flux и не может быть прочитан здесь. $nothingChanged';
   }
 
   @override
@@ -15802,7 +15790,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String startup_maintenanceBackupFolderFull(String nothingChanged) {
-    return 'В хранилище, где находится папка резервных копий, не осталось места. Освободите там место и повторите попытку или откройте WebLibre и начните новое резервное копирование в другую папку. $nothingChanged';
+    return 'В хранилище, где находится папка резервных копий, не осталось места. Освободите там место и повторите попытку или откройте Flux и начните новое резервное копирование в другую папку. $nothingChanged';
   }
 
   @override
@@ -15811,22 +15799,22 @@ class AppLocalizationsRu extends AppLocalizations {
     String free,
     String nothingChanged,
   ) {
-    return 'Для резервной копии нужно около $required, но в хранилище, где находится папка резервных копий, свободно только $free. Освободите там место и повторите попытку или откройте WebLibre и начните новое резервное копирование в другую папку. $nothingChanged';
+    return 'Для резервной копии нужно около $required, но в хранилище, где находится папка резервных копий, свободно только $free. Освободите там место и повторите попытку или откройте Flux и начните новое резервное копирование в другую папку. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupFolderUnresponsive(String nothingChanged) {
-    return 'Хранилище папки резервных копий не ответило. Убедитесь, что оно доступно (подключено, а для облачной папки — есть подключение к сети), и повторите попытку или откройте WebLibre и начните новое резервное копирование в другую папку. $nothingChanged';
+    return 'Хранилище папки резервных копий не ответило. Убедитесь, что оно доступно (подключено, а для облачной папки — есть подключение к сети), и повторите попытку или откройте Flux и начните новое резервное копирование в другую папку. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupIncomplete(String nothingChanged) {
-    return 'Папка резервных копий получила резервную копию не полностью, поэтому копия не была сохранена. Повторите попытку. Если это повторится, откройте WebLibre и начните новое резервное копирование в другую папку. $nothingChanged';
+    return 'Папка резервных копий получила резервную копию не полностью, поэтому копия не была сохранена. Повторите попытку. Если это повторится, откройте Flux и начните новое резервное копирование в другую папку. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupWriteFailed(String nothingChanged) {
-    return 'Не удалось записать резервную копию в папку. Папка остаётся выбранной. Повторите попытку, а если ошибка повторится, откройте WebLibre и начните новое резервное копирование в другую папку. $nothingChanged';
+    return 'Не удалось записать резервную копию в папку. Папка остаётся выбранной. Повторите попытку, а если ошибка повторится, откройте Flux и начните новое резервное копирование в другую папку. $nothingChanged';
   }
 
   @override
@@ -15834,12 +15822,12 @@ class AppLocalizationsRu extends AppLocalizations {
     String detail,
     String nothingChanged,
   ) {
-    return 'Не удалось записать резервную копию в папку ($detail). Папка остаётся выбранной. Повторите попытку, а если ошибка повторится, откройте WebLibre и начните новое резервное копирование в другую папку. $nothingChanged';
+    return 'Не удалось записать резервную копию в папку ($detail). Папка остаётся выбранной. Повторите попытку, а если ошибка повторится, откройте Flux и начните новое резервное копирование в другую папку. $nothingChanged';
   }
 
   @override
   String startup_maintenanceBackupArchiveUnreadable(String nothingChanged) {
-    return 'Не удалось прочитать готовую резервную копию из собственного хранилища WebLibre, чтобы скопировать её в папку. Повторите попытку. $nothingChanged';
+    return 'Не удалось прочитать готовую резервную копию из собственного хранилища Flux, чтобы скопировать её в папку. Повторите попытку. $nothingChanged';
   }
 
   @override
@@ -15879,7 +15867,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceMustFinish =>
-      'Эта задача должна завершиться, прежде чем откроется любой профиль. Пока она выполняется, WebLibre держит профиль закрытым.';
+      'Эта задача должна завершиться, прежде чем откроется любой профиль. Пока она выполняется, Flux держит профиль закрытым.';
 
   @override
   String get startup_maintenanceNothingLeft =>
@@ -15887,7 +15875,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceCannotReadRecord =>
-      'WebLibre обнаружил прерванную операцию с профилем, но не может прочитать её запись.';
+      'Flux обнаружил прерванную операцию с профилем, но не может прочитать её запись.';
 
   @override
   String get startup_maintenancePasswordLabel => 'Пароль файла резервной копии';
@@ -15925,14 +15913,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Удалить запись и продолжить';
 
   @override
-  String get startup_maintenanceOpenWebLibreRetry => 'Открыть WebLibre';
+  String get startup_maintenanceOpenWebLibreRetry => 'Открыть Flux';
 
   @override
-  String get startup_maintenanceOpenWebLibre => 'Открыть WebLibre';
+  String get startup_maintenanceOpenWebLibre => 'Открыть Flux';
 
   @override
   String get startup_maintenanceTakesSeveralMinutes =>
-      'Это может занять несколько минут. Не закрывайте WebLibre.';
+      'Это может занять несколько минут. Не закрывайте Flux.';
 
   @override
   String get startup_maintenanceThenAfterThisOne => 'Затем, после этой задачи';
@@ -15950,7 +15938,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceInterruptedUnreadable =>
-      'Эта операция была прервана после начала, и WebLibre не может прочитать, что она делала. Запустить её снова можно только после обработки этой записи.';
+      'Эта операция была прервана после начала, и Flux не может прочитать, что она делала. Запустить её снова можно только после обработки этой записи.';
 
   @override
   String get startup_maintenanceDiscardDialogTitle =>
@@ -15958,7 +15946,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceDiscardDialogContent =>
-      'WebLibre не может прочитать, что делало резервное копирование, восстановление или удаление в момент остановки. Удаление записи позволит браузеру снова открыться, но профиль, который заменялся, возможно, потребуется потом проверить.\n\nЕсли профиль отсутствует, WebLibre восстановит данные, сохранённые перед его заменой. Если профиль на месте, WebLibre удалит эти сохранённые данные. Если WebLibre не может определить, какому профилю принадлежат сохранённые данные, он оставит их, а не удалит.';
+      'Flux не может прочитать, что делало резервное копирование, восстановление или удаление в момент остановки. Удаление записи позволит браузеру снова открыться, но профиль, который заменялся, возможно, потребуется потом проверить.\n\nЕсли профиль отсутствует, Flux восстановит данные, сохранённые перед его заменой. Если профиль на месте, Flux удалит эти сохранённые данные. Если Flux не может определить, какому профилю принадлежат сохранённые данные, он оставит их, а не удалит.';
 
   @override
   String get startup_maintenanceDiscardIt => 'Удалить';
@@ -16084,7 +16072,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceRestoreCloneConsequence =>
-      'Это восстановление создано более новой версией WebLibre и не может быть выполнено здесь.';
+      'Это восстановление создано более новой версией Flux и не может быть выполнено здесь.';
 
   @override
   String startup_maintenanceRestoreCloneActivity(String profileName) {
@@ -16112,7 +16100,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startup_maintenanceUnknownConsequence =>
-      'Эта задача создана более новой версией WebLibre и не может быть выполнена.';
+      'Эта задача создана более новой версией Flux и не может быть выполнена.';
 
   @override
   String get startup_maintenanceUnknownActivity => 'Выполняется…';
