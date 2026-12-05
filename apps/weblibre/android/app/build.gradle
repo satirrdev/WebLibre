@@ -67,6 +67,22 @@ android {
         ]
     }
 
+    // Flux ships a single arm64-v8a APK (owner decision). abiFilters
+    // alone did not stop AGP from merging the other ABIs' GeckoView
+    // libraries into the universal APK (verified: the first arm64
+    // build still contained armeabi-v7a and x86_64 libxul.so), so
+    // split by ABI and build no universal APK at all. The abiCodes
+    // override at the bottom of this file appends the ABI digit to
+    // the split's version code, as upstream intended.
+    splits {
+        abi {
+            enable true
+            reset()
+            include "arm64-v8a"
+            universalApk false
+        }
+    }
+
     // Two dimensions (plans/APP_UPDATER_IMPLEMENTATION_PLAN.md, D1/D3):
     //
     // - distribution: who delivers updates. `github` carries the self-updater
