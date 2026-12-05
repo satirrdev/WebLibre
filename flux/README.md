@@ -99,9 +99,33 @@ styling stays on Flux surfaces), a tabs position separate from the
 address bar (one bar in WebLibre), and the ai-agent/status-bar
 components (Flux surfaces only for now).
 
+## Flux Shield UI (done, fourth pass)
+
+**Settings → Flux Shield** (`/settings/flux_shield`), kept deliberately
+simple per PRD §22:
+
+- Real numbers only: Gecko's content-blocking statistics
+  (`trackerStatisticsProvider`) — total blocked since recording started,
+  the last-7-days total, and per-category counts (tracking content,
+  social trackers, fingerprinting, cross-site cookies, cryptominers,
+  redirect trackers) with the same bucketing WebLibre uses itself.
+- No invented figures: ads are blocked by uBlock Origin, which exposes
+  no counter here, and Safe Browsing has no separate count — the screen
+  says so in plain text instead of showing fake "Ads/Malicious" numbers.
+- Controls are real and two-way: the ETP level (Off / Standard /
+  Strict) writes Gecko's `TrackingProtectionPolicy` through the engine
+  settings save controller *and* patches Flux `privacy.xml` through the
+  agent workflow. Privacy changes are Sensitive (PRD §18): a
+  confirmation dialog always comes first, the patch is committed to
+  history and can be rolled back. The statistics-recording switch maps
+  to Gecko's `useContentBlockingDatabase`, also confirmed.
+- Current `privacy.xml` values are shown as chips so the Flux config
+  and the browser state can be compared at a glance.
+- Per-site controls stay where WebLibre already has them: the tracking
+  protection panel on the address bar while browsing.
+
 ## Not done yet (next steps, in PRD phase order)
 
-1. Shield stats UI and per-site privacy controls on top of Gecko.
-2. Profile import/export zip implementation + UI editor (Phase 4).
-3. Build & sign APK — needs Flutter + Android SDK on the build machine.
+1. Profile import/export zip implementation + UI editor (Phase 4).
+2. Build & sign APK — needs Flutter + Android SDK on the build machine.
    (App code remains format-verified, not yet Flutter-compiled.)

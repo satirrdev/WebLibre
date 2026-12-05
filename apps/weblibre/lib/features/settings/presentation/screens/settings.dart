@@ -249,6 +249,13 @@ _CategoryGroups _buildCategories(
       onTap: (context) => FluxAgentSettingsRoute().push(context),
     ),
     _SettingsCategoryDefinition(
+      title: 'Flux Shield',
+      subtitle: 'What Flux blocked, in one simple summary',
+      icon: Icons.shield_outlined,
+      keywords: settingsKeywords('flux,shield,privacy,tracker,blocked,ads'),
+      onTap: (context) => FluxShieldSettingsRoute().push(context),
+    ),
+    _SettingsCategoryDefinition(
       title: l10n.settings_categoryWebContentTitle,
       subtitle: l10n.settings_categoryWebContentSubtitle,
       icon: MdiIcons.fileDocumentOutline,

@@ -67,6 +67,10 @@ part of 'routes.dart';
       name: 'FluxAgentSettingsRoute',
       path: 'flux_agent',
     ),
+    TypedGoRoute<FluxShieldSettingsRoute>(
+      name: 'FluxShieldSettingsRoute',
+      path: 'flux_shield',
+    ),
     TypedGoRoute<WebContentSettingsRoute>(
       name: 'WebContentSettingsRoute',
       path: 'web_content',
@@ -291,6 +295,14 @@ class FluxAgentSettingsRoute extends GoRouteData with $FluxAgentSettingsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const FluxAgentScreen();
+  }
+}
+
+class FluxShieldSettingsRoute extends GoRouteData
+    with $FluxShieldSettingsRoute {
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FluxShieldScreen();
   }
 }
 

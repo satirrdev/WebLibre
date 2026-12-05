@@ -1724,6 +1724,12 @@ RouteBase get $settingsRoute => GoRouteData.$route(
       factory: $FluxAgentSettingsRoute._fromState,
     ),
     GoRouteData.$route(
+      path: 'flux_shield',
+      name: 'FluxShieldSettingsRoute',
+      hasOverriddenOnExit: false,
+      factory: $FluxShieldSettingsRoute._fromState,
+    ),
+    GoRouteData.$route(
       path: 'web_content',
       name: 'WebContentSettingsRoute',
       hasOverriddenOnExit: false,
@@ -2176,6 +2182,27 @@ mixin $FluxAgentSettingsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings/flux_agent');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $FluxShieldSettingsRoute on GoRouteData {
+  static FluxShieldSettingsRoute _fromState(GoRouterState state) =>
+      FluxShieldSettingsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/settings/flux_shield');
 
   @override
   void go(BuildContext context) => context.go(location);
