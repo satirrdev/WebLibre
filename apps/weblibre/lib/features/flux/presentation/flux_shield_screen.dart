@@ -29,6 +29,7 @@ import 'package:flutter_mozilla_components/flutter_mozilla_components.dart'
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:weblibre/features/flux/domain/flux_shield_controller.dart';
+import 'package:weblibre/features/flux/presentation/flux_glass.dart';
 import 'package:weblibre/features/geckoview/features/browser/domain/entities/blocked_trackers.dart';
 import 'package:weblibre/features/geckoview/features/browser/domain/providers/blocked_trackers.dart';
 import 'package:weblibre/features/user/domain/repositories/engine_settings.dart';
@@ -279,9 +280,8 @@ class _StatsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final numberFormat = NumberFormat.decimalPattern();
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
+    return FluxGlassBackdrop(
+      child: FluxGlassCard(
         child: stats.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, _) => Text('Statistik gagal dimuat: $error'),

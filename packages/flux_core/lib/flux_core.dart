@@ -4,6 +4,7 @@
 library;
 
 export 'src/agent.dart';
+export 'src/ai_brain.dart';
 export 'src/ai_provider.dart';
 export 'src/component_registry.dart';
 export 'src/config_engine.dart';

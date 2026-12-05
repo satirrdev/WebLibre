@@ -29,8 +29,10 @@ import 'package:flux_core/flux_core.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:weblibre/features/flux/data/flux_ai_service.dart';
 import 'package:weblibre/features/flux/data/flux_repository.dart';
 import 'package:weblibre/features/flux/domain/flux_controller.dart';
+import 'package:weblibre/features/flux/presentation/flux_glass.dart';
 
 class FluxAgentScreen extends ConsumerStatefulWidget {
   const FluxAgentScreen({super.key});
@@ -102,11 +104,23 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
             Align(
               alignment: Alignment.centerRight,
               child: FilledButton.icon(
-                onPressed: _propose,
-                icon: const Icon(Icons.preview_outlined),
-                label: const Text('Preview Changes'),
+                onPressed: state.proposing ? null : _propose,
+                icon: state.proposing
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.preview_outlined),
+                label: Text(
+                  state.proposing
+                      ? (state.aiConfigured ? 'AI sedang berpikir…' : 'Memproses…')
+                      : 'Preview Changes',
+                ),
               ),
             ),
+            const SizedBox(height: 12),
+            _AiProviderCard(state: state, onConfigure: _configureAi),
             if (state.lastMessage != null) ...[
               const SizedBox(height: 12),
               Text(state.lastMessage!),
@@ -128,7 +142,19 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
             ],
             if (state.pending != null) ...[
               const SizedBox(height: 16),
-              _ProposalCard(proposal: state.pending!),
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0, end: 1),
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeOutCubic,
+                builder: (context, t, child) => Opacity(
+                  opacity: t,
+                  child: Transform.translate(
+                    offset: Offset(0, 12 * (1 - t)),
+                    child: child,
+                  ),
+                ),
+                child: _ProposalCard(proposal: state.pending!),
+              ),
             ],
             const SizedBox(height: 24),
             Row(
@@ -204,6 +230,31 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
     final text = _inputController.text.trim();
     if (text.isEmpty) return;
     ref.read(fluxControllerProvider.notifier).propose(text);
+  }
+
+  Future<void> _configureAi() async {
+    final repo = await ref.read(fluxRepositoryProvider.future);
+    final service = const FluxAiService();
+    final settings = service.readSettings(repo);
+    final hasKey = await service.hasApiKey();
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => _AiSettingsDialog(
+        initial: settings,
+        hasKey: hasKey,
+        onSave: (type, endpoint, model, apiKey) async {
+          await ref
+              .read(fluxControllerProvider.notifier)
+              .saveAiSettings(
+                type: type,
+                endpoint: endpoint,
+                model: model,
+                apiKey: apiKey,
+              );
+        },
+      ),
+    );
   }
 
   Future<void> _exportProfile() async {
@@ -329,7 +380,9 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
 
 /// Renders the current Flux UI config as a small live browser chrome.
 /// Because it watches the controller state, an applied patch re-renders
-/// it immediately — the visible hot reload (PRD §13).
+/// it immediately — the visible hot reload (PRD §13). The whole panel
+/// is Liquid Glass over a coloured backdrop, and state changes
+/// cross-fade instead of jumping (the previous build snapped).
 class _LiveChromePreview extends StatelessWidget {
   const _LiveChromePreview({required this.state});
 
@@ -343,14 +396,14 @@ class _LiveChromePreview extends StatelessWidget {
         children: [
           const Icon(Icons.lock_outline, size: 16),
           const SizedBox(width: 8),
-          const Expanded(child: Text('weblibre.eu')),
+          const Expanded(child: Text('flux.browser')),
           if (state.agentVisible) const Icon(Icons.auto_awesome, size: 16),
         ],
       ),
     );
-    final navigation = Row(
+    final navigation = const Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: const [
+      children: [
         Icon(Icons.arrow_back, size: 18),
         Icon(Icons.arrow_forward, size: 18),
         Icon(Icons.refresh, size: 18),
@@ -360,17 +413,26 @@ class _LiveChromePreview extends StatelessWidget {
       children: [
         for (var i = 0; i < 3; i++)
           Expanded(
-            child: Container(
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
               margin: const EdgeInsets.symmetric(horizontal: 3),
               padding: const EdgeInsets.symmetric(vertical: 6),
               decoration: BoxDecoration(
-                color: scheme.surfaceContainerHighest.withValues(alpha: 0.7),
+                color: scheme.surface.withValues(alpha: 0.45),
                 borderRadius: BorderRadius.circular(
-                  state.tabsStyle == 'carousel' ? 16 : 8,
+                  state.tabsStyle == 'carousel'
+                      ? 18
+                      : state.tabsStyle == 'grid'
+                      ? 6
+                      : 10,
+                ),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.18),
                 ),
               ),
               child: Text(
-                'Tab ${i + 1}',
+                state.tabsStyle == 'grid' ? '▦' : 'Tab ${i + 1}',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelSmall,
               ),
@@ -395,31 +457,46 @@ class _LiveChromePreview extends StatelessWidget {
     }
     bottom.add(tabs);
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [scheme.primaryContainer, scheme.tertiaryContainer],
+    final content = Column(
+      key: ValueKey(
+        '${state.addressBarPosition}|${state.tabsStyle}|'
+        '${state.navigationVisible}|${state.agentVisible}|${state.themeRef}',
+      ),
+      children: [
+        for (final w in top)
+          Padding(padding: const EdgeInsets.only(bottom: 8), child: w),
+        Container(
+          height: 110,
+          decoration: BoxDecoration(
+            color: scheme.surface.withValues(alpha: 0.75),
+            borderRadius: BorderRadius.circular(16),
           ),
+          child: const Center(child: Text('Web Content')),
         ),
+        const SizedBox(height: 8),
+        for (final w in bottom)
+          Padding(padding: const EdgeInsets.only(bottom: 8), child: w),
+      ],
+    );
+
+    return FluxGlassBackdrop(
+      child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            for (final w in top)
-              Padding(padding: const EdgeInsets.only(bottom: 8), child: w),
-            Container(
-              height: 110,
-              decoration: BoxDecoration(
-                color: scheme.surface.withValues(alpha: 0.85),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: const Center(child: Text('Web Content')),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 350),
+          switchInCurve: Curves.easeOutCubic,
+          switchOutCurve: Curves.easeInCubic,
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: SlideTransition(
+              position: Tween(
+                begin: const Offset(0, 0.03),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
             ),
-            const SizedBox(height: 8),
-            for (final w in bottom)
-              Padding(padding: const EdgeInsets.only(bottom: 8), child: w),
-          ],
+          ),
+          child: content,
         ),
       ),
     );
@@ -433,23 +510,11 @@ class _GlassBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: BoxDecoration(
-            color: scheme.surface.withValues(alpha: 0.55),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(
-              color: scheme.outlineVariant.withValues(alpha: 0.5),
-            ),
-          ),
-          child: child,
-        ),
-      ),
+    return FluxGlassCard(
+      radius: 20,
+      blur: 12,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: child,
     );
   }
 }
@@ -462,10 +527,8 @@ class _ProposalCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(fluxControllerProvider.notifier);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
+    return FluxGlassCard(
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -508,7 +571,188 @@ class _ProposalCard extends ConsumerWidget {
             ),
           ],
         ),
+    );
+  }
+}
+
+/// Shows whether the Agent runs on a real AI provider (PRD §30A) or
+/// on the offline intent parser, and opens the provider setup.
+class _AiProviderCard extends StatelessWidget {
+  const _AiProviderCard({required this.state, required this.onConfigure});
+
+  final FluxUiState state;
+  final VoidCallback onConfigure;
+
+  @override
+  Widget build(BuildContext context) {
+    return FluxGlassCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          Icon(
+            state.aiConfigured ? Icons.smart_toy : Icons.offline_bolt_outlined,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  state.aiConfigured ? 'AI aktif' : 'Mode offline',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                Text(
+                  state.aiConfigured
+                      ? state.aiModelLabel ?? ''
+                      : 'Parser bawaan, tanpa AI. Atur provider untuk '
+                            'memahami perintah bebas.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          TextButton(onPressed: onConfigure, child: const Text('Atur AI')),
+        ],
       ),
+    );
+  }
+}
+
+/// Provider setup (PRD §30A): wire format, endpoint and model are
+/// plain settings; the API key field writes to secure storage only
+/// and is never shown back.
+class _AiSettingsDialog extends StatefulWidget {
+  const _AiSettingsDialog({
+    required this.initial,
+    required this.hasKey,
+    required this.onSave,
+  });
+
+  final FluxAiSettings initial;
+  final bool hasKey;
+  final Future<void> Function(
+    String type,
+    String endpoint,
+    String model,
+    String? apiKey,
+  )
+  onSave;
+
+  @override
+  State<_AiSettingsDialog> createState() => _AiSettingsDialogState();
+}
+
+class _AiSettingsDialogState extends State<_AiSettingsDialog> {
+  late String _type = widget.initial.isAnthropic
+      ? 'anthropic'
+      : widget.initial.type == 'openai'
+      ? 'openai'
+      : 'local';
+  late final _endpoint = TextEditingController(text: widget.initial.endpoint);
+  late final _model = TextEditingController(text: widget.initial.model);
+  final _apiKey = TextEditingController();
+  bool _saving = false;
+
+  @override
+  void dispose() {
+    _endpoint.dispose();
+    _model.dispose();
+    _apiKey.dispose();
+    super.dispose();
+  }
+
+  String get _endpointHint => switch (_type) {
+    'anthropic' => 'https://api.anthropic.com',
+    'openai' => 'https://api.openai.com/v1',
+    _ => 'http://127.0.0.1:11434/v1 (Ollama) atau gateway kamu',
+  };
+
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    await widget.onSave(
+      _type,
+      _endpoint.text.trim(),
+      _model.text.trim(),
+      // null = leave the stored key untouched; text = replace it.
+      _apiKey.text.isEmpty && widget.hasKey ? null : _apiKey.text.trim(),
+    );
+    if (mounted) Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Provider AI'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: _type,
+              decoration: const InputDecoration(
+                labelText: 'Jenis provider',
+                border: OutlineInputBorder(),
+              ),
+              items: const [
+                DropdownMenuItem(
+                  value: 'openai',
+                  child: Text('OpenAI-compatible'),
+                ),
+                DropdownMenuItem(
+                  value: 'anthropic',
+                  child: Text('Anthropic-compatible'),
+                ),
+                DropdownMenuItem(
+                  value: 'local',
+                  child: Text('Lokal / custom (OpenAI-compatible)'),
+                ),
+              ],
+              onChanged: (v) => setState(() => _type = v ?? 'local'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _endpoint,
+              decoration: InputDecoration(
+                labelText: 'Endpoint',
+                hintText: _endpointHint,
+                border: const OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _model,
+              decoration: const InputDecoration(
+                labelText: 'Model',
+                hintText: 'mis. gpt-4o-mini, claude-sonnet-4-5, llama3.1',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _apiKey,
+              obscureText: true,
+              decoration: InputDecoration(
+                labelText: 'API key',
+                hintText: widget.hasKey
+                    ? 'Sudah tersimpan aman. Isi untuk mengganti, '
+                          'kosongkan lalu simpan untuk menghapus.'
+                    : 'Disimpan di penyimpanan aman HP, bukan di config.',
+                border: const OutlineInputBorder(),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: _saving ? null : () => Navigator.pop(context),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: _saving ? null : _save,
+          child: Text(_saving ? 'Menyimpan…' : 'Simpan'),
+        ),
+      ],
     );
   }
 }

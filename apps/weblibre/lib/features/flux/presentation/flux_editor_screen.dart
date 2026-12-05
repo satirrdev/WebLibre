@@ -22,6 +22,7 @@ import 'package:flux_core/flux_core.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:weblibre/features/flux/data/flux_repository.dart';
 import 'package:weblibre/features/flux/domain/flux_controller.dart';
+import 'package:weblibre/features/flux/presentation/flux_glass.dart';
 
 /// Visual editor for the Flux XML configs (PRD Phase 4, editor half).
 ///
@@ -250,13 +251,37 @@ class _FluxEditorScreenState extends ConsumerState<FluxEditorScreen> {
                       ),
                       if (_configName == 'privacy') ...[
                         const SizedBox(height: 12),
-                        const Card(
-                          child: ListTile(
-                            leading: Icon(Icons.lock_outline),
-                            title: Text('Config sensitif'),
-                            subtitle: Text(
-                              'Menerapkan perubahan privasi selalu butuh '
-                              'konfirmasi dan tercatat di riwayat.',
+                        const FluxGlassBackdrop(
+                          radius: 24,
+                          child: FluxGlassCard(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 16,
+                              vertical: 12,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(Icons.lock_outline),
+                                SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Config sensitif',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                      Text(
+                                        'Menerapkan perubahan privasi selalu '
+                                        'butuh konfirmasi dan tercatat di '
+                                        'riwayat.',
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),

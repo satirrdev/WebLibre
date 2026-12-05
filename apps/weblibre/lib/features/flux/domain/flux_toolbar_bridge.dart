@@ -26,29 +26,80 @@ import 'package:weblibre/features/geckoview/features/browser/presentation/contro
 import 'package:weblibre/features/settings/presentation/controllers/save_settings.dart';
 import 'package:weblibre/features/user/data/models/general_settings.dart';
 
+/// The outcome of pushing a Flux ui.xml into the real browser chrome:
+/// the translation [plan] plus any [warnings] from steps that could
+/// not be carried out. A warning never means the config itself failed
+/// — the config commit is the controller's job and happens first.
+class FluxToolbarSyncResult {
+  const FluxToolbarSyncResult({required this.plan, this.warnings = const []});
+
+  final FluxToolbarPlan plan;
+  final List<String> warnings;
+}
+
 /// Applies a Flux `ui.xml` tree to WebLibre's real browser chrome.
 ///
 /// The translation itself is pure and tested in flux_core
 /// ([planFluxToolbar]); this bridge only performs the writes, each
-/// through the same path the settings UI uses, so the browser picks the
-/// change up live (its providers watch the settings) — the hot reload:
+/// through the same path the settings UI uses, so the browser picks
+/// the change up live (its providers watch the settings) — the hot
+/// reload:
 ///
+/// - back/forward/reload visibility: [ToolbarButtonLayout.setVisibility]
+///   on the contextual toolbar, which writes through its repository.
+/// - tab view mode: [TabsViewModeController.set].
 /// - tab bar position + theme mode: one save through
 ///   [SaveGeneralSettingsController], which lands in the profile
 ///   (or the onboarding draft, like any settings edit).
-/// - tab view mode: [TabsViewModeController.set].
-/// - back/forward/reload visibility: [ToolbarButtonLayout.setVisibility]
-///   on the contextual toolbar, which writes through its repository.
 ///
-/// Settings the plan marks unsupported or Flux-only are returned in the
-/// plan untouched; callers surface them instead of pretending.
+/// Steps run in that order on purpose, and each is isolated: the
+/// button-layout provider races its own store (an edit awaited while
+/// a settings save rebuilds the provider dies with "Cannot use the
+/// Ref ... after it has been disposed", seen on device when applying
+/// a theme-only patch). Doing the buttons first, pre-warming their
+/// store, and catching per-step failures keeps a chrome-sync problem
+/// from ever failing — or misreporting — the config apply itself.
+/// Settings the plan marks unsupported stay in the plan untouched;
+/// callers surface them instead of pretending.
 class FluxToolbarBridge {
   FluxToolbarBridge(this.ref);
 
   final Ref ref;
 
-  Future<FluxToolbarPlan> applyUiConfig(XmlNode ui) async {
+  Future<FluxToolbarSyncResult> applyUiConfig(XmlNode ui) async {
     final plan = planFluxToolbar(ui);
+    final warnings = <String>[];
+
+    if (plan.buttonVisibility.isNotEmpty) {
+      try {
+        const location = ToolbarConfigLocation.contextual;
+        // Pre-warm the store so the layout provider's own edit path
+        // finds its data ready instead of awaiting (and racing a
+        // rebuild) in the middle of the edit.
+        await ref.read(toolbarButtonConfigsProvider(location).future);
+        final layout = ref.read(
+          toolbarButtonLayoutProvider(location).notifier,
+        );
+        for (final entry in plan.buttonVisibility.entries) {
+          await layout.setVisibility(entry.key, visible: entry.value);
+        }
+      } catch (e) {
+        warnings.add('visibilitas tombol toolbar: $e');
+      }
+    }
+
+    final tabsMode = switch (plan.tabsViewMode) {
+      'list' => TabsViewMode.list,
+      'grid' => TabsViewMode.grid,
+      _ => null,
+    };
+    if (tabsMode != null) {
+      try {
+        ref.read(tabsViewModeControllerProvider.notifier).set(tabsMode);
+      } catch (e) {
+        warnings.add('mode tampilan tab: $e');
+      }
+    }
 
     final position = switch (plan.tabBarPosition) {
       'top' => TabBarPositionSetting.top,
@@ -63,38 +114,24 @@ class FluxToolbarBridge {
       _ => null,
     };
     if (position != null || themeMode != null) {
-      await ref.read(saveGeneralSettingsControllerProvider.notifier).save((
-        current,
-      ) {
-        var next = current;
-        if (position != null) {
-          next = next.copyWith.tabBarPosition(position);
-        }
-        if (themeMode != null) {
-          next = next.copyWith.themeMode(themeMode);
-        }
-        return next;
-      });
-    }
-
-    final tabsMode = switch (plan.tabsViewMode) {
-      'list' => TabsViewMode.list,
-      'grid' => TabsViewMode.grid,
-      _ => null,
-    };
-    if (tabsMode != null) {
-      ref.read(tabsViewModeControllerProvider.notifier).set(tabsMode);
-    }
-
-    if (plan.buttonVisibility.isNotEmpty) {
-      final layout = ref.read(
-        toolbarButtonLayoutProvider(ToolbarConfigLocation.contextual).notifier,
-      );
-      for (final entry in plan.buttonVisibility.entries) {
-        await layout.setVisibility(entry.key, visible: entry.value);
+      try {
+        await ref.read(saveGeneralSettingsControllerProvider.notifier).save((
+          current,
+        ) {
+          var next = current;
+          if (position != null) {
+            next = next.copyWith.tabBarPosition(position);
+          }
+          if (themeMode != null) {
+            next = next.copyWith.themeMode(themeMode);
+          }
+          return next;
+        });
+      } catch (e) {
+        warnings.add('posisi tab bar/tema: $e');
       }
     }
 
-    return plan;
+    return FluxToolbarSyncResult(plan: plan, warnings: warnings);
   }
 }

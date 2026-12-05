@@ -21,6 +21,7 @@ import 'dart:typed_data';
 
 import 'package:flux_core/flux_core.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:weblibre/features/flux/data/flux_ai_service.dart';
 import 'package:weblibre/features/flux/data/flux_repository.dart';
 import 'package:weblibre/features/flux/domain/flux_toolbar_bridge.dart';
 
@@ -62,6 +63,9 @@ class FluxUiState {
     this.lastMessage,
     this.mappingApplied = const [],
     this.mappingUnsupported = const [],
+    this.proposing = false,
+    this.aiConfigured = false,
+    this.aiModelLabel,
   });
 
   final String addressBarPosition;
@@ -79,11 +83,23 @@ class FluxUiState {
   final List<String> mappingApplied;
   final List<String> mappingUnsupported;
 
+  /// True while a proposal is being prepared (the AI call can take a
+  /// few seconds; the offline parser is instant).
+  final bool proposing;
+
+  /// Whether a real AI provider has been configured (PRD §30A). When
+  /// false, proposals come from the offline intent parser.
+  final bool aiConfigured;
+
+  /// "model @ endpoint" label of the configured provider, for display.
+  final String? aiModelLabel;
+
   FluxUiState copyWith({
     FluxProposal? pending,
     bool clearPending = false,
     String? lastMessage,
     List<HistoryEntry>? history,
+    bool? proposing,
   }) {
     return FluxUiState(
       addressBarPosition: addressBarPosition,
@@ -95,6 +111,11 @@ class FluxUiState {
       history: history ?? this.history,
       pending: clearPending ? null : (pending ?? this.pending),
       lastMessage: lastMessage ?? this.lastMessage,
+      mappingApplied: mappingApplied,
+      mappingUnsupported: mappingUnsupported,
+      proposing: proposing ?? this.proposing,
+      aiConfigured: aiConfigured,
+      aiModelLabel: aiModelLabel,
     );
   }
 }
@@ -109,7 +130,7 @@ class FluxController extends AsyncNotifier<FluxUiState> {
   FluxUiState _readState(
     FluxRepository repo, {
     String? message,
-    FluxToolbarPlan? plan,
+    FluxToolbarSyncResult? sync,
   }) {
     final ui = repo.agent.readConfig('ui');
     final layout = ui.find('layout');
@@ -121,7 +142,12 @@ class FluxController extends AsyncNotifier<FluxUiState> {
           'false' => false,
           _ => fallback,
         };
+    final aiSettings = const FluxAiService().readSettings(repo);
     return FluxUiState(
+      aiConfigured: aiSettings.configured,
+      aiModelLabel: aiSettings.configured
+          ? '${aiSettings.model} @ ${aiSettings.endpoint}'
+          : null,
       addressBarPosition: attr('address-bar', 'position', 'top'),
       addressBarFloating: attrBool('address-bar', 'floating', false),
       tabsStyle: attr('tabs', 'style', 'list'),
@@ -130,60 +156,150 @@ class FluxController extends AsyncNotifier<FluxUiState> {
       themeRef: ui.find('theme')?.attributes['ref'] ?? 'glass',
       history: List.of(repo.history.entries.reversed),
       lastMessage: message,
-      mappingApplied: plan?.applied ?? const [],
-      mappingUnsupported: plan?.unsupported ?? const [],
+      mappingApplied: sync?.plan.applied ?? const [],
+      mappingUnsupported: sync?.plan.unsupported ?? const [],
     );
   }
 
   /// Pushes the current ui.xml into the real browser chrome and returns
-  /// the plan, so callers can show what landed and what did not.
-  Future<FluxToolbarPlan> _syncToolbar(FluxRepository repo) {
+  /// the outcome, so callers can show what landed, what did not, and
+  /// which sync steps reported problems. The bridge isolates its own
+  /// steps, so this never throws for a chrome-sync problem.
+  Future<FluxToolbarSyncResult> _syncToolbar(FluxRepository repo) {
     return FluxToolbarBridge(ref).applyUiConfig(repo.agent.readConfig('ui'));
+  }
+
+  String _syncNote(FluxToolbarSyncResult? sync) {
+    if (sync == null || sync.warnings.isEmpty) return '';
+    return ' Sebagian sinkronisasi toolbar bermasalah: '
+        '${sync.warnings.join('; ')}';
   }
 
   Future<FluxRepository> get _repo => ref.read(fluxRepositoryProvider.future);
 
   /// Intent -> patch -> validation -> preview/diff. Nothing is applied
   /// until [applyPending] is called (PRD §17).
+  ///
+  /// When an AI provider is configured (PRD §30A), the model gets the
+  /// first attempt: it reads the current configs and answers with a
+  /// patch tool call. Any AI problem (unreachable, bad answer, no tool
+  /// call) falls back to the deterministic offline parser, with the
+  /// reason attached to the outcome message — the browser never
+  /// depends on the network to be customizable.
   Future<void> propose(String utterance) async {
     final repo = await _repo;
-    final current = state.value;
+    var current = state.value;
     if (current == null) return;
+    state = AsyncData(current.copyWith(proposing: true));
+    current = state.value ?? current;
+
+    String? aiNote;
+    if (current.aiConfigured) {
+      try {
+        final ai = await const FluxAiService().ask(repo, utterance);
+        if (ai != null) {
+          _proposePatch(repo, current, ai.patch, ai.summary);
+          return;
+        }
+        aiNote = 'AI tidak mengusulkan perubahan.';
+      } on FluxAiException catch (e) {
+        aiNote = e.message;
+      } catch (e) {
+        aiNote = 'AI bermasalah: $e';
+      }
+      current = state.value ?? current;
+    }
+
     final intent = parseFluxIntent(utterance);
     if (intent == null) {
       state = AsyncData(
         current.copyWith(
+          proposing: false,
           clearPending: true,
           lastMessage:
+              aiNote ??
               'Flux belum paham permintaan itu. Coba misalnya: '
-              '"address bar ke bawah, tab jadi carousel, tema gelap".',
+                  '"address bar ke bawah, tab jadi carousel, tema gelap".',
         ),
       );
       return;
     }
+    _proposePatch(
+      repo,
+      current,
+      intent.patch,
+      intent.summary,
+      note: aiNote == null
+          ? null
+          : 'AI tidak dipakai ($aiNote) Hasil parser offline:',
+    );
+  }
+
+  /// Validates [patch] against the live config and stages it as the
+  /// pending proposal (shared by the AI and offline-parser paths).
+  void _proposePatch(
+    FluxRepository repo,
+    FluxUiState current,
+    ConfigPatch patch,
+    String summary, {
+    String? note,
+  }) {
     try {
-      final before = repo.agent.readConfig('ui');
-      final after = applyPatch(before, intent.patch);
+      final before = repo.agent.readConfig(patch.configName);
+      final after = applyPatch(before, patch);
       final issues = validateConfig(after);
       if (issues.isNotEmpty) {
         throw FluxXmlException(issues.join('; '));
       }
       state = AsyncData(
         current.copyWith(
+          proposing: false,
           pending: FluxProposal(
-            patch: intent.patch,
-            summary: intent.summary,
+            patch: patch,
+            summary: summary,
             diff: diffConfigs(before, after),
-            preview: previewUi(after),
+            preview: patch.configName == 'ui'
+                ? previewUi(after)
+                : 'Pratinjau visual hanya untuk config UI.',
           ),
-          lastMessage: null,
+          lastMessage: note,
         ),
       );
     } catch (e) {
       state = AsyncData(
-        current.copyWith(clearPending: true, lastMessage: 'Patch ditolak: $e'),
+        current.copyWith(
+          proposing: false,
+          clearPending: true,
+          lastMessage: 'Patch ditolak: $e',
+        ),
       );
     }
+  }
+
+  /// Stores the AI provider setup (PRD §30A): non-secret fields land
+  /// in ai.xml via the patch workflow, the key in secure storage.
+  Future<void> saveAiSettings({
+    required String type,
+    required String endpoint,
+    required String model,
+    String? apiKey,
+  }) async {
+    final repo = await _repo;
+    await const FluxAiService().saveSettings(
+      repo,
+      type: type,
+      endpoint: endpoint,
+      model: model,
+      apiKey: apiKey,
+    );
+    state = AsyncData(
+      _readState(
+        repo,
+        message:
+            'Provider AI disimpan: $model. Agent sekarang memahami '
+            'perintahmu memakai AI.',
+      ),
+    );
   }
 
   void cancelPending() {
@@ -203,16 +319,18 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     try {
       final result = repo.agent.runPatch(pending.patch);
       // Only ui.xml drives the browser chrome; other configs end here.
-      final plan = pending.patch.configName == 'ui'
+      final sync = pending.patch.configName == 'ui'
           ? await _syncToolbar(repo)
           : null;
       state = AsyncData(
         _readState(
           repo,
-          plan: plan,
-          message: result.hotReload
-              ? 'Diterapkan dan UI dimuat ulang tanpa restart.'
-              : 'Diterapkan. ${result.reloadReason ?? ''}',
+          sync: sync,
+          message:
+              (result.hotReload
+                      ? 'Diterapkan dan UI dimuat ulang tanpa restart.'
+                      : 'Diterapkan. ${result.reloadReason ?? ''}') +
+                  _syncNote(sync),
         ),
       );
     } catch (e) {
@@ -237,18 +355,21 @@ class FluxController extends AsyncNotifier<FluxUiState> {
       patch,
       confirmedSensitive: patch.isSensitive,
     );
-    final plan = patch.configName == 'ui' ? await _syncToolbar(repo) : null;
+    final sync = patch.configName == 'ui' ? await _syncToolbar(repo) : null;
     final message = [
       result.hotReload
           ? 'Diterapkan dan dimuat ulang tanpa restart.'
           : 'Diterapkan. ${result.reloadReason ?? ''}',
-      if (plan != null)
-        'Toolbar: ${plan.applied.length} diterapkan, '
-            '${plan.unsupported.length} belum didukung.',
+      if (sync != null)
+        'Toolbar: ${sync.plan.applied.length} diterapkan, '
+            '${sync.plan.unsupported.length} belum didukung.',
+      if (sync != null && sync.warnings.isNotEmpty)
+        'Sebagian sinkronisasi toolbar bermasalah: '
+            '${sync.warnings.join('; ')}',
     ].join(' ');
     final current = state.value;
     if (current != null) {
-      state = AsyncData(_readState(repo, plan: plan, message: message));
+      state = AsyncData(_readState(repo, sync: sync, message: message));
     }
     return message;
   }
@@ -257,12 +378,14 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     final repo = await _repo;
     try {
       repo.agent.rollback(historyId);
-      final plan = await _syncToolbar(repo);
+      final sync = await _syncToolbar(repo);
       state = AsyncData(
         _readState(
           repo,
-          plan: plan,
-          message: 'Rollback ke #$historyId selesai, toolbar mengikuti.',
+          sync: sync,
+          message:
+              'Rollback ke #$historyId selesai, toolbar mengikuti.' +
+              _syncNote(sync),
         ),
       );
     } catch (e) {
@@ -276,12 +399,14 @@ class FluxController extends AsyncNotifier<FluxUiState> {
   Future<void> resetToDefaults() async {
     final repo = await _repo;
     await repo.resetUiToDefaults();
-    final plan = await _syncToolbar(repo);
+    final sync = await _syncToolbar(repo);
     state = AsyncData(
       _readState(
         repo,
-        plan: plan,
-        message: 'UI dikembalikan ke bawaan Flux, toolbar mengikuti.',
+        sync: sync,
+        message:
+            'UI dikembalikan ke bawaan Flux, toolbar mengikuti.' +
+            _syncNote(sync),
       ),
     );
   }
@@ -312,13 +437,13 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     final current = state.value;
     try {
       repo.applyImportedProfile(preview);
-      final plan = preview.profile.configs.containsKey('ui')
+      final sync = preview.profile.configs.containsKey('ui')
           ? await _syncToolbar(repo)
           : null;
       state = AsyncData(
         _readState(
           repo,
-          plan: plan,
+          sync: sync,
           message:
               'Profil "${preview.profile.manifest.name}" diterapkan. '
               'Setiap konfigurasi masuk riwayat dan bisa di-rollback.',
