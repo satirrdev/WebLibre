@@ -130,6 +130,20 @@ jobs:
           IPTPROXY_SOURCE: ${{ runner.temp }}/IPtProxy
         run: melos run build-go-runtime --no-select
 
+      # GitHub-hosted runners share egress IPs and Maven Central answers
+      # 429 (Too Many Requests) often enough that the first run of this
+      # workflow died resolving the Kotlin Gradle plugin. Raise Gradle's
+      # repository retry budget so the build rides out the rate limiting.
+      - name: Raise Gradle repository retries (Maven Central 429s)
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cat >> "$HOME/.gradle/gradle.properties" <<'EOF'
+          systemProp.org.gradle.internal.repository.max.retries=12
+          systemProp.org.gradle.internal.repository.initial.backoff=3000
+          systemProp.org.gradle.internal.http.socketTimeout=180000
+          systemProp.org.gradle.internal.http.connectionTimeout=60000
+          EOF
+
       - name: Build APK (githubAlpha, arm64)
         working-directory: apps/weblibre
         run: flutter build apk --release --flavor githubAlpha --target-platform android-arm64 --no-tree-shake-icons
