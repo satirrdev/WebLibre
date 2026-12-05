@@ -37,7 +37,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "eu.weblibre.gecko"
+        applicationId = "id.satirr.flux"
         // https://api.flutter.dev/flutter/widgets/AndroidView-class.html
         minSdkVersion = 26
         targetSdk = 37
@@ -88,29 +88,27 @@ android {
 
         stable {
             dimension "track"
-            manifestPlaceholders = [appName: "WebLibre", enableImpeller: "false"]
+            manifestPlaceholders = [appName: "Flux", enableImpeller: "false"]
             buildConfigField "String", "TRACK", '"stable"'
             buildConfigField "String", "RENDERER", '"skia"'
         }
         stableImpeller {
             dimension "track"
-            manifestPlaceholders = [appName: "WebLibre (Impeller)", enableImpeller: "true"]
+            manifestPlaceholders = [appName: "Flux (Impeller)", enableImpeller: "true"]
             buildConfigField "String", "TRACK", '"stable"'
             buildConfigField "String", "RENDERER", '"impeller"'
         }
         alpha {
             dimension "track"
-            applicationIdSuffix ".alpha"
             versionNameSuffix "-alpha"
-            manifestPlaceholders = [appName: "WebLibre Alpha", enableImpeller: "false"]
+            manifestPlaceholders = [appName: "Flux", enableImpeller: "false"]
             buildConfigField "String", "TRACK", '"alpha"'
             buildConfigField "String", "RENDERER", '"skia"'
         }
         alphaImpeller {
             dimension "track"
-            applicationIdSuffix ".alpha"
             versionNameSuffix "-alpha"
-            manifestPlaceholders = [appName: "WebLibre Alpha (Impeller)", enableImpeller: "true"]
+            manifestPlaceholders = [appName: "Flux (Impeller)", enableImpeller: "true"]
             buildConfigField "String", "TRACK", '"alpha"'
             buildConfigField "String", "RENDERER", '"impeller"'
         }
