@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tabs version="1">
+  <layout style="list" position="bottom" animation="true"/>
+  <behaviour close-on-swipe="true" restore-on-startup="true"/>
+</tabs>

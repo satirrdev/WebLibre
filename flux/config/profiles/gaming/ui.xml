@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<browser-ui version="1">
+  <layout type="stack">
+    <address-bar position="bottom" floating="true" style="glass" visible="true"/>
+    <navigation position="bottom" back="true" forward="true" reload="true" visible="true"/>
+    <web-content visible="true"/>
+    <tabs style="grid" position="bottom" animation="true" visible="true"/>
+    <ai-agent position="bottom-right" style="glass" visible="true"/>
+  </layout>
+  <theme ref="glass"/>
+</browser-ui>

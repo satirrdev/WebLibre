@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flux UI config v1. Declarative only: no code, no scripts (PRD §10, §29). -->
+<browser-ui version="1">
+  <layout type="stack">
+    <address-bar position="top" floating="false" style="glass" visible="true"/>
+    <navigation position="top" back="true" forward="true" reload="true" visible="true"/>
+    <web-content visible="true"/>
+    <tabs style="list" position="bottom" animation="true" visible="true"/>
+    <ai-agent position="bottom-right" style="glass" visible="true"/>
+    <status-bar visible="false"/>
+  </layout>
+  <theme ref="glass"/>
+  <animation duration="180ms" easing="ease-out"/>
+</browser-ui>

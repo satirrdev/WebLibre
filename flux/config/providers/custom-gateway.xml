@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<provider name="custom-gateway" type="openai-compatible" endpoint="https://gateway.example.com/v1" api-key-ref="flux_secret_gateway" model="coding-model" timeout="60" temperature="0.2"/>

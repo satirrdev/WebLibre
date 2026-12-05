@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme name="light" version="1">
+  <colors><background>#F5F7FA</background><surface>#FFFFFF</surface><accent>#3355CC</accent></colors>
+  <surface blur="medium" opacity="0.78" radius="24dp" elevation="8dp"/>
+  <effects><blur amount="8"/></effects>
+  <animation duration="180ms" easing="ease-out"/>
+</theme>

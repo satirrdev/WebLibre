@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<provider name="custom-anthropic" type="anthropic-compatible" endpoint="https://example.com" api-key-ref="flux_secret_anthropic" model="my-model" timeout="60" temperature="0.2"/>

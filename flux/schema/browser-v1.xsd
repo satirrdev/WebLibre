@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:simpleType name="bool"><xs:restriction base="xs:string"><xs:enumeration value="true"/><xs:enumeration value="false"/></xs:restriction></xs:simpleType>
+<xs:element name="browser"><xs:complexType><xs:sequence>
+ <xs:element name="startup"><xs:complexType><xs:attribute name="page" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="homepage"><xs:complexType><xs:attribute name="url" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="search"><xs:complexType><xs:attribute name="default-engine" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="tabs"><xs:complexType><xs:attribute name="open-links-in-new-tab" type="bool"/><xs:attribute name="close-on-swipe" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="downloads"><xs:complexType><xs:attribute name="directory" type="xs:string"/><xs:attribute name="ask-before-download" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="reader-mode"><xs:complexType><xs:attribute name="preferred" type="xs:string"/></xs:complexType></xs:element>
+</xs:sequence><xs:attribute name="version" use="required" type="xs:string"/></xs:complexType></xs:element>
+</xs:schema>

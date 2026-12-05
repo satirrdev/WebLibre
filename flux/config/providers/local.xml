@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<provider name="local" type="local" endpoint="http://127.0.0.1:8080/v1" model="local-model" timeout="60" temperature="0.2"/>

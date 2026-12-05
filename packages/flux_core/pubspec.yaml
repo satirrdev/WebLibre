@@ -1,0 +1,15 @@
+name: flux_core
+description: >-
+  Flux Browser core engine (PRD: Flux Browser, base WebLibre).
+  Declarative XML configuration, component registry, validation,
+  patch/diff/preview/rollback, agent tools with a permission layer,
+  and a provider-agnostic AI abstraction. Pure Dart, no Flutter deps,
+  so the engine can be unit-tested on any host.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+
+dev_dependencies:
+  test: ^1.25.0

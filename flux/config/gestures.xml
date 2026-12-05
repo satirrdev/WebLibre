@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gestures version="1">
+  <gesture action="back" trigger="swipe-right-edge"/>
+  <gesture action="forward" trigger="swipe-left-edge"/>
+  <gesture action="reload" trigger="pull-down"/>
+  <gesture action="open-agent" trigger="long-press-address-bar"/>
+</gestures>

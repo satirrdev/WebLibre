@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<browser version="1">
+  <startup page="homepage"/>
+  <homepage url="about:home"/>
+  <search default-engine="duckduckgo"/>
+  <tabs open-links-in-new-tab="false" close-on-swipe="true"/>
+  <downloads directory="Downloads" ask-before-download="true"/>
+  <reader-mode preferred="ask"/>
+</browser>

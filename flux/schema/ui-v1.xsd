@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:simpleType name="bool"><xs:restriction base="xs:string"><xs:enumeration value="true"/><xs:enumeration value="false"/></xs:restriction></xs:simpleType><xs:simpleType name="position"><xs:restriction base="xs:string"><xs:enumeration value="top"/><xs:enumeration value="bottom"/><xs:enumeration value="bottom-right"/><xs:enumeration value="bottom-left"/><xs:enumeration value="left"/><xs:enumeration value="right"/></xs:restriction></xs:simpleType>
+<xs:element name="browser-ui">
+ <xs:complexType><xs:sequence>
+  <xs:element name="layout"><xs:complexType><xs:sequence>
+   <xs:element name="address-bar" minOccurs="0"><xs:complexType>
+     <xs:attribute name="position" type="position"/><xs:attribute name="floating" type="bool"/>
+     <xs:attribute name="style" type="xs:string"/><xs:attribute name="visible" type="bool"/></xs:complexType></xs:element>
+   <xs:element name="navigation" minOccurs="0"><xs:complexType>
+     <xs:attribute name="position" type="position"/><xs:attribute name="back" type="bool"/><xs:attribute name="forward" type="bool"/><xs:attribute name="reload" type="bool"/><xs:attribute name="visible" type="bool"/></xs:complexType></xs:element>
+   <xs:element name="web-content" minOccurs="0"><xs:complexType><xs:attribute name="visible" type="bool"/></xs:complexType></xs:element>
+   <xs:element name="tabs" minOccurs="0"><xs:complexType>
+     <xs:attribute name="style"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="list"/><xs:enumeration value="grid"/><xs:enumeration value="carousel"/></xs:restriction></xs:simpleType></xs:attribute>
+     <xs:attribute name="position" type="position"/><xs:attribute name="animation" type="bool"/><xs:attribute name="visible" type="bool"/></xs:complexType></xs:element>
+   <xs:element name="ai-agent" minOccurs="0"><xs:complexType><xs:attribute name="position" type="position"/><xs:attribute name="style" type="xs:string"/><xs:attribute name="visible" type="bool"/></xs:complexType></xs:element>
+   <xs:element name="status-bar" minOccurs="0"><xs:complexType><xs:attribute name="visible" type="bool"/></xs:complexType></xs:element>
+  </xs:sequence><xs:attribute name="type" use="required"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="stack"/></xs:restriction></xs:simpleType></xs:attribute></xs:complexType></xs:element>
+  <xs:element name="theme" minOccurs="0"><xs:complexType><xs:attribute name="ref" use="required" type="xs:string"/></xs:complexType></xs:element>
+  <xs:element name="animation" minOccurs="0"><xs:complexType><xs:attribute name="duration" type="xs:string"/><xs:attribute name="easing" type="xs:string"/></xs:complexType></xs:element>
+ </xs:sequence><xs:attribute name="version" use="required"><xs:simpleType><xs:restriction base="xs:string"><xs:enumeration value="1"/></xs:restriction></xs:simpleType></xs:attribute></xs:complexType>
+</xs:element>
+<!-- Theme files (config/themes/*.xml) -->
+<xs:element name="theme"><xs:complexType><xs:sequence>
+  <xs:element name="colors"><xs:complexType><xs:sequence>
+    <xs:element name="background" type="xs:string"/><xs:element name="surface" type="xs:string"/><xs:element name="accent" type="xs:string"/>
+  </xs:sequence></xs:complexType></xs:element>
+  <xs:element name="surface"><xs:complexType><xs:attribute name="blur" type="xs:string"/><xs:attribute name="opacity" type="xs:string"/><xs:attribute name="radius" type="xs:string"/><xs:attribute name="elevation" type="xs:string"/></xs:complexType></xs:element>
+  <xs:element name="effects" minOccurs="0"><xs:complexType><xs:sequence><xs:element name="blur"><xs:complexType><xs:attribute name="amount" type="xs:string"/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+  <xs:element name="animation" minOccurs="0"><xs:complexType><xs:attribute name="duration" type="xs:string"/><xs:attribute name="easing" type="xs:string"/></xs:complexType></xs:element>
+ </xs:sequence><xs:attribute name="name" type="xs:string"/><xs:attribute name="version" type="xs:string"/></xs:complexType></xs:element>
+</xs:schema>

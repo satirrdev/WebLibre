@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:simpleType name="bool"><xs:restriction base="xs:string"><xs:enumeration value="true"/><xs:enumeration value="false"/></xs:restriction></xs:simpleType>
+<xs:element name="privacy"><xs:complexType><xs:sequence>
+ <xs:element name="shield"><xs:complexType><xs:attribute name="enabled" type="bool"/><xs:attribute name="level" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="trackers"><xs:complexType><xs:attribute name="block" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="ads"><xs:complexType><xs:attribute name="block" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="malicious-domains"><xs:complexType><xs:attribute name="block" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="fingerprinting"><xs:complexType><xs:attribute name="protection" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="third-party-requests"><xs:complexType><xs:attribute name="mode" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="cookies"><xs:complexType><xs:attribute name="mode" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="telemetry"><xs:complexType><xs:attribute name="enabled" type="bool"/></xs:complexType></xs:element>
+ <xs:element name="filter-lists"><xs:complexType><xs:sequence><xs:element name="list" maxOccurs="unbounded"><xs:complexType><xs:attribute name="name" type="xs:string"/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+</xs:sequence><xs:attribute name="version" use="required" type="xs:string"/></xs:complexType></xs:element>
+</xs:schema>

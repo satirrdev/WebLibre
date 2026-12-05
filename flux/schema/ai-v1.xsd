@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+<xs:element name="ai"><xs:complexType><xs:sequence>
+ <xs:element name="agent"><xs:complexType><xs:sequence>
+   <xs:element name="models"><xs:complexType><xs:sequence>
+     <xs:element name="primary"><xs:complexType><xs:attribute name="provider" type="xs:string"/><xs:attribute name="model" type="xs:string"/></xs:complexType></xs:element>
+     <xs:element name="fast" minOccurs="0"><xs:complexType><xs:attribute name="provider" type="xs:string"/><xs:attribute name="model" type="xs:string"/></xs:complexType></xs:element>
+     <xs:element name="reasoning" minOccurs="0"><xs:complexType><xs:attribute name="provider" type="xs:string"/><xs:attribute name="model" type="xs:string"/></xs:complexType></xs:element>
+     <xs:element name="fallback" minOccurs="0"><xs:complexType><xs:attribute name="provider" type="xs:string"/><xs:attribute name="model" type="xs:string"/></xs:complexType></xs:element>
+   </xs:sequence></xs:complexType></xs:element>
+   <xs:element name="allowed-tools"><xs:complexType><xs:sequence><xs:element name="tool" maxOccurs="unbounded"><xs:complexType><xs:attribute name="name" type="xs:string"/></xs:complexType></xs:element></xs:sequence></xs:complexType></xs:element>
+ </xs:sequence>
+ <xs:attribute name="enabled" type="xs:string"/><xs:attribute name="trigger" type="xs:string"/><xs:attribute name="confirmation-policy" type="xs:string"/><xs:attribute name="personality" type="xs:string"/></xs:complexType></xs:element>
+ <xs:element name="providers"><xs:complexType><xs:sequence><xs:element name="provider" maxOccurs="unbounded" type="providerType"/></xs:sequence></xs:complexType></xs:element>
+</xs:sequence><xs:attribute name="version" use="required" type="xs:string"/></xs:complexType></xs:element>
+<xs:complexType name="providerType">
+ <xs:attribute name="name" type="xs:string"/><xs:attribute name="type" type="xs:string"/><xs:attribute name="endpoint" type="xs:string"/>
+ <xs:attribute name="api-key-ref" type="xs:string"/><xs:attribute name="model" type="xs:string"/>
+ <xs:attribute name="timeout" type="xs:string"/><xs:attribute name="temperature" type="xs:string"/>
+</xs:complexType>
+<xs:element name="provider" type="providerType"/>
+</xs:schema>
