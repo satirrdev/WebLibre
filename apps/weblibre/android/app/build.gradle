@@ -67,18 +67,20 @@ android {
         ]
     }
 
-    // Flux ships a single arm64-v8a APK (owner decision). abiFilters
-    // alone did not stop AGP from merging the other ABIs' GeckoView
-    // libraries into the universal APK (verified: the first arm64
-    // build still contained armeabi-v7a and x86_64 libxul.so), so
-    // split by ABI and build no universal APK at all. The abiCodes
-    // override at the bottom of this file appends the ABI digit to
-    // the split's version code, as upstream intended.
+    // Flux ships one APK per ABI, never a universal APK (owner
+    // decision). abiFilters alone did not stop AGP from merging the
+    // other ABIs' GeckoView libraries into the universal APK
+    // (verified: the first filtered build still contained armeabi-v7a
+    // and x86_64 libxul.so, 386 MB in total, which the package
+    // installer on the owner's phone could not even stage). Splitting
+    // by ABI keeps each APK small; the abiCodes override at the
+    // bottom of this file appends the ABI digit to each split's
+    // version code, as upstream intended.
     splits {
         abi {
             enable true
             reset()
-            include "arm64-v8a"
+            include "arm64-v8a", "armeabi-v7a", "x86_64"
             universalApk false
         }
     }
