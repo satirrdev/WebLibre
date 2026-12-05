@@ -46,6 +46,8 @@ dependencies:
   flutter_svg: ^2.3.0
   flutter_tor:
     path: ../../packages/flutter_tor
+  flux_core:
+    path: ../../packages/flux_core
   go_router: ^18.1.1
   google_fonts: ^9.0.0
   graphview: ^1.5.1
@@ -158,6 +160,14 @@ flutter:
     - assets/sites/
     - assets/small_web/
     - assets/ublock/
+    - assets/flux/config/
+    - assets/flux/config/themes/
+    - assets/flux/docs/
+    - assets/flux/docs/ui/
+    - assets/flux/docs/ai/
+    - assets/flux/docs/privacy/
+    - assets/flux/docs/configuration/
+    - assets/flux/docs/development/
   fonts:
     - family: TorIcons
       fonts:

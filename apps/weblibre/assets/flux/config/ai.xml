@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Secrets are NEVER stored here. api-key-ref points to Android Keystore (PRD §30A.9). -->
+<ai version="1">
+  <agent enabled="true" trigger="manual" confirmation-policy="sensitive" personality="default">
+    <models>
+      <primary provider="local" model="local-model"/>
+      <fast provider="local" model="local-model"/>
+    </models>
+    <allowed-tools>
+      <tool name="read_documentation"/><tool name="search_documentation"/>
+      <tool name="get_xml_schema"/><tool name="validate_xml"/>
+      <tool name="read_config"/><tool name="create_config_patch"/>
+      <tool name="apply_config_patch"/><tool name="rollback_config"/>
+      <tool name="inspect_ui"/><tool name="preview_ui"/>
+      <tool name="apply_ui_config"/><tool name="reload_ui"/>
+      <tool name="inspect_browser_state"/><tool name="get_tab_state"/>
+      <tool name="get_browser_settings"/>
+    </allowed-tools>
+  </agent>
+  <providers>
+    <provider name="local" type="local" endpoint="http://127.0.0.1:8080/v1" model="local-model"/>
+  </providers>
+</ai>

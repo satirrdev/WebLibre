@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sensitive file: changes require user confirmation (PRD §18). -->
+<privacy version="1">
+  <shield enabled="true" level="standard"/>
+  <trackers block="true"/>
+  <ads block="true"/>
+  <malicious-domains block="true"/>
+  <fingerprinting protection="true"/>
+  <third-party-requests mode="allow"/>
+  <cookies mode="allow-all"/>
+  <telemetry enabled="false"/>
+  <filter-lists>
+    <list name="default-ads"/>
+    <list name="default-trackers"/>
+  </filter-lists>
+</privacy>

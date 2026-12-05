@@ -63,6 +63,10 @@ part of 'routes.dart';
       name: 'ToolbarLayoutSettingsRoute',
       path: 'toolbar_layout',
     ),
+    TypedGoRoute<FluxAgentSettingsRoute>(
+      name: 'FluxAgentSettingsRoute',
+      path: 'flux_agent',
+    ),
     TypedGoRoute<WebContentSettingsRoute>(
       name: 'WebContentSettingsRoute',
       path: 'web_content',
@@ -280,6 +284,13 @@ class ToolbarLayoutSettingsRoute extends GoRouteData
   @override
   Widget build(BuildContext context, GoRouterState state) {
     return const ToolbarLayoutSettingsScreen();
+  }
+}
+
+class FluxAgentSettingsRoute extends GoRouteData with $FluxAgentSettingsRoute {
+  @override
+  Widget build(BuildContext context, GoRouterState state) {
+    return const FluxAgentScreen();
   }
 }
 

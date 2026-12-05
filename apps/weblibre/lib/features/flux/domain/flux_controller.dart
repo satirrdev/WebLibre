@@ -1,0 +1,226 @@
+/*
+ * Copyright (c) 2024-2026 Fabian Freund.
+ *
+ * This file is part of WebLibre
+ * (see https://weblibre.eu).
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as
+ * published by the Free Software Foundation, either version 3 of the
+ * License, or (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+import 'package:flux_core/flux_core.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:weblibre/features/flux/data/flux_repository.dart';
+
+final fluxRepositoryProvider = FutureProvider<FluxRepository>(
+  (ref) => FluxRepository.load(),
+);
+
+/// A patch the agent has prepared but not applied yet (PRD §14, §17):
+/// the user sees the diff and preview first, then decides.
+class FluxProposal {
+  const FluxProposal({
+    required this.patch,
+    required this.summary,
+    required this.diff,
+    required this.preview,
+  });
+
+  final ConfigPatch patch;
+  final String summary;
+  final List<String> diff;
+  final String preview;
+
+  String get risk => patch.risk;
+}
+
+/// The live, parsed Flux UI configuration. Widgets that watch
+/// [fluxControllerProvider] rebuild when a patch is applied — that
+/// rebuild *is* the hot reload for Flux-driven UI (PRD §13).
+class FluxUiState {
+  const FluxUiState({
+    required this.addressBarPosition,
+    required this.addressBarFloating,
+    required this.tabsStyle,
+    required this.navigationVisible,
+    required this.agentVisible,
+    required this.themeRef,
+    required this.history,
+    this.pending,
+    this.lastMessage,
+  });
+
+  final String addressBarPosition;
+  final bool addressBarFloating;
+  final String tabsStyle;
+  final bool navigationVisible;
+  final bool agentVisible;
+  final String themeRef;
+  final List<HistoryEntry> history;
+  final FluxProposal? pending;
+  final String? lastMessage;
+
+  FluxUiState copyWith({
+    FluxProposal? pending,
+    bool clearPending = false,
+    String? lastMessage,
+    List<HistoryEntry>? history,
+  }) {
+    return FluxUiState(
+      addressBarPosition: addressBarPosition,
+      addressBarFloating: addressBarFloating,
+      tabsStyle: tabsStyle,
+      navigationVisible: navigationVisible,
+      agentVisible: agentVisible,
+      themeRef: themeRef,
+      history: history ?? this.history,
+      pending: clearPending ? null : (pending ?? this.pending),
+      lastMessage: lastMessage ?? this.lastMessage,
+    );
+  }
+}
+
+class FluxController extends AsyncNotifier<FluxUiState> {
+  @override
+  Future<FluxUiState> build() async {
+    final repo = await ref.watch(fluxRepositoryProvider.future);
+    return _readState(repo);
+  }
+
+  FluxUiState _readState(FluxRepository repo, {String? message}) {
+    final ui = repo.agent.readConfig('ui');
+    final layout = ui.find('layout');
+    String attr(String component, String name, String fallback) =>
+        layout?.find(component)?.attributes[name] ?? fallback;
+    bool attrBool(String component, String name, bool fallback) =>
+        switch (attr(component, name, fallback.toString())) {
+          'true' => true,
+          'false' => false,
+          _ => fallback,
+        };
+    return FluxUiState(
+      addressBarPosition: attr('address-bar', 'position', 'top'),
+      addressBarFloating: attrBool('address-bar', 'floating', false),
+      tabsStyle: attr('tabs', 'style', 'list'),
+      navigationVisible: attrBool('navigation', 'visible', true),
+      agentVisible: attrBool('ai-agent', 'visible', true),
+      themeRef: ui.find('theme')?.attributes['ref'] ?? 'glass',
+      history: List.of(repo.history.entries.reversed),
+      lastMessage: message,
+    );
+  }
+
+  Future<FluxRepository> get _repo => ref.read(fluxRepositoryProvider.future);
+
+  /// Intent -> patch -> validation -> preview/diff. Nothing is applied
+  /// until [applyPending] is called (PRD §17).
+  Future<void> propose(String utterance) async {
+    final repo = await _repo;
+    final current = state.value;
+    if (current == null) return;
+    final intent = parseFluxIntent(utterance);
+    if (intent == null) {
+      state = AsyncData(
+        current.copyWith(
+          clearPending: true,
+          lastMessage:
+              'Flux belum paham permintaan itu. Coba misalnya: '
+              '"address bar ke bawah, tab jadi carousel, tema gelap".',
+        ),
+      );
+      return;
+    }
+    try {
+      final before = repo.agent.readConfig('ui');
+      final after = applyPatch(before, intent.patch);
+      final issues = validateConfig(after);
+      if (issues.isNotEmpty) {
+        throw FluxXmlException(issues.join('; '));
+      }
+      state = AsyncData(
+        current.copyWith(
+          pending: FluxProposal(
+            patch: intent.patch,
+            summary: intent.summary,
+            diff: diffConfigs(before, after),
+            preview: previewUi(after),
+          ),
+          lastMessage: null,
+        ),
+      );
+    } catch (e) {
+      state = AsyncData(
+        current.copyWith(clearPending: true, lastMessage: 'Patch ditolak: $e'),
+      );
+    }
+  }
+
+  void cancelPending() {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncData(current.copyWith(clearPending: true));
+  }
+
+  /// Applies the pending patch through the full agent workflow
+  /// (apply -> verification -> commit). On failure the engine has
+  /// already rolled back, and the error is surfaced here.
+  Future<void> applyPending() async {
+    final repo = await _repo;
+    final current = state.value;
+    final pending = current?.pending;
+    if (current == null || pending == null) return;
+    try {
+      final result = repo.agent.runPatch(pending.patch);
+      state = AsyncData(
+        _readState(
+          repo,
+          message: result.hotReload
+              ? 'Diterapkan dan UI dimuat ulang tanpa restart.'
+              : 'Diterapkan. ${result.reloadReason ?? ''}',
+        ),
+      );
+    } catch (e) {
+      state = AsyncData(
+        current.copyWith(
+          clearPending: true,
+          lastMessage: 'Gagal menerapkan: $e',
+        ),
+      );
+    }
+  }
+
+  Future<void> rollback(int historyId) async {
+    final repo = await _repo;
+    try {
+      repo.agent.rollback(historyId);
+      state = AsyncData(
+        _readState(repo, message: 'Rollback ke #$historyId selesai.'),
+      );
+    } catch (e) {
+      final current = state.value;
+      if (current != null) {
+        state = AsyncData(current.copyWith(lastMessage: 'Rollback gagal: $e'));
+      }
+    }
+  }
+
+  Future<void> resetToDefaults() async {
+    final repo = await _repo;
+    await repo.resetUiToDefaults();
+    state = AsyncData(
+      _readState(repo, message: 'UI dikembalikan ke bawaan Flux.'),
+    );
+  }
+}
+
+final fluxControllerProvider =
+    AsyncNotifierProvider<FluxController, FluxUiState>(FluxController.new);

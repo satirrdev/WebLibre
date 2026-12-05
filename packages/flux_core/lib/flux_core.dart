@@ -8,5 +8,6 @@ export 'src/ai_provider.dart';
 export 'src/component_registry.dart';
 export 'src/config_engine.dart';
 export 'src/history.dart';
+export 'src/intent.dart';
 export 'src/security.dart';
 export 'src/xml_node.dart';

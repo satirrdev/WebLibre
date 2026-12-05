@@ -41,10 +41,42 @@ python3 flux/scripts/validate_configs.py   # 29 configs vs XSD + security rules
 cd packages/flux_core && dart test         # engine unit tests (needs Dart SDK)
 ```
 
+## App wiring (done, second pass)
+
+`flux_core` is wired into `apps/weblibre`:
+
+- `flux_core` is a path dependency of the app; the default configs and
+  docs are bundled as assets under `apps/weblibre/assets/flux/`.
+- `lib/features/flux/data/flux_repository.dart` seeds the bundled
+  configs into the app support directory (`flux/*.xml`, atomic writes)
+  and loads the bundled docs for the agent's documentation search.
+- `lib/features/flux/domain/flux_controller.dart` is a Riverpod
+  `AsyncNotifier`: propose (intent → patch → validate → diff/preview)
+  and apply (agent workflow → commit) plus rollback and reset. Widgets
+  watching it rebuild on apply — that rebuild is the hot reload.
+- `lib/features/flux/presentation/flux_agent_screen.dart` is the agent
+  panel (PRD §23): live Liquid Glass chrome preview, intent input,
+  preview/diff/risk card with Apply, config history with rollback.
+- Reachable in the app at **Settings → Flux Agent**
+  (`/settings/flux_agent`, route hand-registered in `routes.g.dart`
+  following the generated pattern; the source declaration in
+  `routes.settings.dart` makes the next codegen reproduce it).
+- A deterministic Indonesian/English intent parser lives in flux_core
+  (`parseFluxIntent`, tested) so the panel works fully offline; an LLM
+  provider's patch would flow through the same validate/preview/apply
+  path.
+
+Verified here: flux_core `dart analyze` clean, 14/14 tests pass, all
+app files pass `dart format` parsing. **Not** verified: a full Flutter
+compile of the app (no Flutter/Android SDK on this machine), and the
+browser's own toolbar does not consume the Flux UI config yet —
+WebLibre's toolbar has its own layout-editor system, so mapping Flux
+positions onto it is a separate design pass, not a fake bridge.
+
 ## Not done yet (next steps, in PRD phase order)
 
-1. Wire `flux_core` into `apps/weblibre` (Riverpod providers + agent panel
-   UI + hot-reload bridge to the live widget tree).
+1. Map the Flux UI config onto WebLibre's toolbar layout system so the
+   real browser chrome follows `ui.xml`.
 2. Shield stats UI and per-site privacy controls on top of Gecko.
 3. Profile import/export zip implementation + UI editor (Phase 4).
 4. Build & sign APK — needs Flutter + Android SDK on the build machine.

@@ -239,6 +239,15 @@ _CategoryGroups _buildCategories(
       ],
       onTap: (context) => ToolbarLayoutSettingsRoute().push(context),
     ),
+    // Flux Agent (PRD §23): strings stay literal until the feature's
+    // ARB entries land, matching the screen itself.
+    _SettingsCategoryDefinition(
+      title: 'Flux Agent',
+      subtitle: 'Customize the browser by describing what you want changed',
+      icon: Icons.auto_awesome,
+      keywords: settingsKeywords('flux,agent,ai,xml,customize,theme,layout'),
+      onTap: (context) => FluxAgentSettingsRoute().push(context),
+    ),
     _SettingsCategoryDefinition(
       title: l10n.settings_categoryWebContentTitle,
       subtitle: l10n.settings_categoryWebContentSubtitle,
