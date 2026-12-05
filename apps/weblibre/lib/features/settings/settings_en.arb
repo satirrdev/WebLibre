@@ -100,13 +100,13 @@
   "@settings_mlDownloadsClearDialogTitle": {
     "description": "Title of the confirmation dialog before deleting downloaded AI model files."
   },
-  "settings_mlDownloadsClearDialogContent": "This clears downloaded AI models and ONNX runtime files for this profile. They will be downloaded again when needed. Restart WebLibre before retrying ML features.",
+  "settings_mlDownloadsClearDialogContent": "This clears downloaded AI models and ONNX runtime files for this profile. They will be downloaded again when needed. Restart Flux before retrying ML features.",
   "@settings_mlDownloadsClearDialogContent": {
-    "description": "Body of that dialog. ONNX is a technical name; WebLibre is the app name."
+    "description": "Body of that dialog. ONNX is a technical name; Flux is the app name."
   },
-  "settings_mlDownloadsClearedMessage": "ML downloads cleared. Restart WebLibre before retrying.",
+  "settings_mlDownloadsClearedMessage": "ML downloads cleared. Restart Flux before retrying.",
   "@settings_mlDownloadsClearedMessage": {
-    "description": "Confirmation after deleting downloaded AI model files. WebLibre is the app name."
+    "description": "Confirmation after deleting downloaded AI model files. Flux is the app name."
   },
   "settings_mlDownloadsClearFailedMessage": "Failed to clear ML downloads: {error}",
   "@settings_mlDownloadsClearFailedMessage": {
@@ -285,9 +285,9 @@
   "@settings_externalLinkHandlingKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_externalLinkHandlingSubtitle": "Choose how external links open in WebLibre",
+  "settings_externalLinkHandlingSubtitle": "Choose how external links open in Flux",
   "@settings_externalLinkHandlingSubtitle": {
-    "description": "Explanation under that setting. WebLibre is the app name."
+    "description": "Explanation under that setting. Flux is the app name."
   },
   "settings_promptOptionLabel": "Prompt",
   "@settings_promptOptionLabel": {
@@ -1280,27 +1280,27 @@
   },
   "settings_defaultBrowserTileTitle": "Default Browser",
   "@settings_defaultBrowserTileTitle": {
-    "description": "Row showing whether WebLibre is the device's default browser, with a button to change it."
+    "description": "Row showing whether Flux is the device's default browser, with a button to change it."
   },
   "settings_defaultBrowserTileKeywords": "system browser",
   "@settings_defaultBrowserTileKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_defaultBrowserTileSubtitleSet": "WebLibre is your default browser",
+  "settings_defaultBrowserTileSubtitleSet": "Flux is your default browser",
   "@settings_defaultBrowserTileSubtitleSet": {
-    "description": "Line under that row when WebLibre is the default browser."
+    "description": "Line under that row when Flux is the default browser."
   },
-  "settings_defaultBrowserTileSubtitleNotSet": "Set WebLibre as your default browser",
+  "settings_defaultBrowserTileSubtitleNotSet": "Set Flux as your default browser",
   "@settings_defaultBrowserTileSubtitleNotSet": {
     "description": "Line under that row when it is not."
   },
   "settings_defaultBrowserButtonDefault": "Default",
   "@settings_defaultBrowserButtonDefault": {
-    "description": "Label of the disabled button when WebLibre is already the default browser. Keep it short."
+    "description": "Label of the disabled button when Flux is already the default browser. Keep it short."
   },
   "settings_defaultBrowserButtonSet": "Set",
   "@settings_defaultBrowserButtonSet": {
-    "description": "Button that asks Android to make WebLibre the default browser. Keep it short."
+    "description": "Button that asks Android to make Flux the default browser. Keep it short."
   },
   "settings_backupProfileTitle": "Back up this profile",
   "@settings_backupProfileTitle": {
@@ -1421,14 +1421,14 @@
   },
   "settings_appLanguageCurrentlyLabel": "Currently: {language}",
   "@settings_appLanguageCurrentlyLabel": {
-    "description": "Line under the \"System default\" app language option. language is the name of the language the device settings currently select, written in that language itself, e.g. \"English\" or \"Deutsch\". Differs from the device language when WebLibre is not translated into it.",
+    "description": "Line under the \"System default\" app language option. language is the name of the language the device settings currently select, written in that language itself, e.g. \"English\" or \"Deutsch\". Differs from the device language when Flux is not translated into it.",
     "placeholders": {
       "language": {
         "type": "String"
       }
     }
   },
-  "settings_appLanguageTranslationsNote": "Translations are new and may be incomplete or inaccurate, so WebLibre uses English until you choose another language. Pick \"System default\" to follow your device's language.",
+  "settings_appLanguageTranslationsNote": "Translations are new and may be incomplete or inaccurate, so Flux uses English until you choose another language. Pick \"System default\" to follow your device's language.",
   "@settings_appLanguageTranslationsNote": {
     "description": "Note above the app language list. Explains that the translations are still new and that the app stays in English until the user picks a language. \"System default\" is the option label settings_appLanguageSystemDefault; keep it identical to your translation of that label."
   },
@@ -1487,7 +1487,7 @@
   },
   "settings_externalDownloadManagerTitle": "Use external download manager",
   "@settings_externalDownloadManagerTitle": {
-    "description": "Switch: hand downloads to another app instead of downloading in WebLibre."
+    "description": "Switch: hand downloads to another app instead of downloading in Flux."
   },
   "settings_externalDownloadManagerKeywords": "downloads",
   "@settings_externalDownloadManagerKeywords": {
@@ -1529,11 +1529,11 @@
   },
   "settings_preferredDownloadManagerSubtitleExternalOff": "Not set — only used with an external download manager",
   "@settings_preferredDownloadManagerSubtitleExternalOff": {
-    "description": "Line under that row when no app is remembered and the external download manager switch is off, so WebLibre downloads everything itself and no chooser appears."
+    "description": "Line under that row when no app is remembered and the external download manager switch is off, so Flux downloads everything itself and no chooser appears."
   },
   "settings_preferredDownloadManagerSubtitleInactive": "{appName} — not used while the external download manager is off",
   "@settings_preferredDownloadManagerSubtitleInactive": {
-    "description": "Line under that row when an app is remembered but the external download manager switch is off, so WebLibre downloads everything itself. appName is the remembered app's name, or its Android package id when it is no longer installed.",
+    "description": "Line under that row when an app is remembered but the external download manager switch is off, so Flux downloads everything itself. appName is the remembered app's name, or its Android package id when it is no longer installed.",
     "placeholders": {
       "appName": {
         "type": "String"
@@ -1552,7 +1552,7 @@
   "@settings_defaultBrowserSectionKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_indexDefaultBrowserSubtitle": "Set WebLibre as your default browser",
+  "settings_indexDefaultBrowserSubtitle": "Set Flux as your default browser",
   "@settings_indexDefaultBrowserSubtitle": {
     "description": "Summary of the default browser setting, shown as a settings search result."
   },
@@ -1566,13 +1566,13 @@
   },
   "settings_indexAppLanguageTitle": "App Language",
   "@settings_indexAppLanguageTitle": {
-    "description": "Title of the app language setting (the language of WebLibre's own interface)."
+    "description": "Title of the app language setting (the language of Flux's own interface)."
   },
   "settings_indexAppLanguageKeywords": "locale, translation, ui language",
   "@settings_indexAppLanguageKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_indexAppLanguageSubtitle": "Choose the language WebLibre's own interface uses",
+  "settings_indexAppLanguageSubtitle": "Choose the language Flux's own interface uses",
   "@settings_indexAppLanguageSubtitle": {
     "description": "Summary of the app language setting."
   },
@@ -1606,7 +1606,7 @@
   },
   "settings_confirmationsSectionTitle": "Confirmations",
   "@settings_confirmationsSectionTitle": {
-    "description": "Section heading on the general settings screen, title of the tile under it and of the screen it opens. That screen lists the questions WebLibre asks before an action, which the user can answer once with \"Don't ask again\" and change back there."
+    "description": "Section heading on the general settings screen, title of the tile under it and of the screen it opens. That screen lists the questions Flux asks before an action, which the user can answer once with \"Don't ask again\" and change back there."
   },
   "settings_confirmationsSubtitle": "Choose what is asked before closing tabs or starting a proxy",
   "@settings_confirmationsSubtitle": {
@@ -2089,19 +2089,19 @@
   "@settings_autoDeleteBrowsingDataKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_autoDeleteBrowsingDataSubtitle": "Delete selected browsing data when you quit or every time WebLibre starts",
+  "settings_autoDeleteBrowsingDataSubtitle": "Delete selected browsing data when you quit or every time Flux starts",
   "@settings_autoDeleteBrowsingDataSubtitle": {
     "description": "Explanation under \"Delete Browsing Data Automatically\"."
   },
-  "settings_autoDeleteBrowsingDataQuitOnlySubtitle": "Delete selected browsing data when you quit WebLibre",
+  "settings_autoDeleteBrowsingDataQuitOnlySubtitle": "Delete selected browsing data when you quit Flux",
   "@settings_autoDeleteBrowsingDataQuitOnlySubtitle": {
     "description": "Replaces the explanation under \"Delete Browsing Data Automatically\" while \"Also Delete on Start\" is off: the data is deleted only when the user taps Quit."
   },
   "settings_autoDeleteOnStartTitle": "Also Delete on Start",
   "@settings_autoDeleteOnStartTitle": {
-    "description": "Switch under \"Delete Browsing Data Automatically\", shown while it is on. On (the default), the chosen data is also deleted every time WebLibre starts; off, only when the user taps Quit."
+    "description": "Switch under \"Delete Browsing Data Automatically\", shown while it is on. On (the default), the chosen data is also deleted every time Flux starts; off, only when the user taps Quit."
   },
-  "settings_autoDeleteOnStartSubtitle": "Covers sessions that ended without Quit, such as WebLibre being swiped away or closed by Android in the background. When off, their data stays until you next quit.",
+  "settings_autoDeleteOnStartSubtitle": "Covers sessions that ended without Quit, such as Flux being swiped away or closed by Android in the background. When off, their data stays until you next quit.",
   "@settings_autoDeleteOnStartSubtitle": {
     "description": "Explanation under \"Also Delete on Start\". \"Quit\" is the Quit button / menu entry. Android may end an app it has kept in the background at any time."
   },
@@ -2113,7 +2113,7 @@
   "@settings_confirmBeforeQuitKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_confirmBeforeQuitSubtitle": "Ask before Quit closes WebLibre. Long press Quit to skip the question.",
+  "settings_confirmBeforeQuitSubtitle": "Ask before Quit closes Flux. Long press Quit to skip the question.",
   "@settings_confirmBeforeQuitSubtitle": {
     "description": "Explanation under \"Confirm Before Quitting\". \"Quit\" is the Quit button / menu entry."
   },
@@ -2379,9 +2379,9 @@
   "@settings_uBlockFilterListsTileKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_uBlockFilterListsTileSubtitle": "Manage filter lists and turn on WebLibre's recommended filters",
+  "settings_uBlockFilterListsTileSubtitle": "Manage filter lists and turn on Flux's recommended filters",
   "@settings_uBlockFilterListsTileSubtitle": {
-    "description": "Explanation under that row. WebLibre is the app name."
+    "description": "Explanation under that row. Flux is the app name."
   },
   "settings_fissionEnabledTitle": "Fission (Site Isolation)",
   "@settings_fissionEnabledTitle": {
@@ -2433,7 +2433,7 @@
   },
   "settings_appOpeningProtectionSectionHeader": "App-Opening Protection",
   "@settings_appOpeningProtectionSectionHeader": {
-    "description": "Heading of the settings that control which other apps may open links in WebLibre."
+    "description": "Heading of the settings that control which other apps may open links in Flux."
   },
   "settings_blockAppsOpeningBrowserTitle": "Block apps from opening your browser",
   "@settings_blockAppsOpeningBrowserTitle": {
@@ -2443,9 +2443,9 @@
   "@settings_blockAppsOpeningBrowserKeywords": {
     "description": "Comma-separated search terms for this setting. Not displayed; include synonyms users might type."
   },
-  "settings_blockAppsOpeningBrowserSubtitle": "Ask before opening links that other apps send to WebLibre.",
+  "settings_blockAppsOpeningBrowserSubtitle": "Ask before opening links that other apps send to Flux.",
   "@settings_blockAppsOpeningBrowserSubtitle": {
-    "description": "Explanation under that switch. WebLibre is the app name."
+    "description": "Explanation under that switch. Flux is the app name."
   },
   "settings_managedAppsSectionHeader": "Managed apps",
   "@settings_managedAppsSectionHeader": {
@@ -2597,7 +2597,7 @@
   "@settings_transferExportFolderGone": {
     "description": "Error when the chosen export folder can no longer be accessed."
   },
-  "settings_transferExportFolderRefused": "WebLibre can no longer save to the export folder. Choose it again and retry: picking the same folder renews the access.",
+  "settings_transferExportFolderRefused": "Flux can no longer save to the export folder. Choose it again and retry: picking the same folder renews the access.",
   "@settings_transferExportFolderRefused": {
     "description": "Error when the export folder is still there but no longer accepts new files, or its access was revoked. The next export opens the folder picker."
   },
@@ -2635,9 +2635,9 @@
       }
     }
   },
-  "settings_transferImportNothingApplicable": "This export holds nothing this version of WebLibre can apply.",
+  "settings_transferImportNothingApplicable": "This export holds nothing this version of Flux can apply.",
   "@settings_transferImportNothingApplicable": {
-    "description": "Error when the export contains no settings this app version understands. WebLibre is the app name."
+    "description": "Error when the export contains no settings this app version understands. Flux is the app name."
   },
   "settings_transferImportedSuccess": "Settings imported",
   "@settings_transferImportedSuccess": {
@@ -2680,7 +2680,7 @@
   },
   "settings_transferSectionAppSettingsTitle": "App settings",
   "@settings_transferSectionAppSettingsTitle": {
-    "description": "Name of the export section holding WebLibre's own settings, shown as a checkbox on the export screen and in the import dialog."
+    "description": "Name of the export section holding Flux's own settings, shown as a checkbox on the export screen and in the import dialog."
   },
   "settings_transferSectionAppSettingsDescription": "Appearance, browsing, tabs, privacy, {torBrand} and web engine settings",
   "@settings_transferSectionAppSettingsDescription": {
@@ -2703,15 +2703,15 @@
   "@settings_importErrorNotJson": {
     "description": "Error when importing settings: the chosen file or clipboard text is not JSON at all."
   },
-  "settings_importErrorNotSettingsExport": "This is not a WebLibre settings export.",
+  "settings_importErrorNotSettingsExport": "This is not a Flux settings export.",
   "@settings_importErrorNotSettingsExport": {
-    "description": "Error when importing settings: the JSON is not a WebLibre settings export. WebLibre is the app name."
+    "description": "Error when importing settings: the JSON is not a Flux settings export. Flux is the app name."
   },
   "settings_importErrorMissingFormatVersion": "The export does not say which format version it is.",
   "@settings_importErrorMissingFormatVersion": {
     "description": "Error when importing settings: the file lacks its format version number."
   },
-  "settings_importErrorNewerFormatVersion": "This export was written by a newer version of WebLibre (format {version}, this version reads up to {supported}). Update the app and try again.",
+  "settings_importErrorNewerFormatVersion": "This export was written by a newer version of Flux (format {version}, this version reads up to {supported}). Update the app and try again.",
   "@settings_importErrorNewerFormatVersion": {
     "description": "Error when importing settings from a newer app version. version is the file's format number; supported is the highest this app reads.",
     "placeholders": {
@@ -2745,7 +2745,7 @@
       }
     }
   },
-  "settings_importErrorUnreadablePrefsLine": "The \"{section}\" section has a line WebLibre cannot read: \"{line}\". Importing it would reset preferences rather than restore them.",
+  "settings_importErrorUnreadablePrefsLine": "The \"{section}\" section has a line Flux cannot read: \"{line}\". Importing it would reset preferences rather than restore them.",
   "@settings_importErrorUnreadablePrefsLine": {
     "description": "Error when importing engine preferences: one line of the section is not in the expected format. section is the name of an export section as shown in the export and import lists (such as \"App settings\"), or the raw key a file used for a section this version does not know. line is that line from the file, possibly shortened.",
     "placeholders": {
@@ -2757,9 +2757,9 @@
       }
     }
   },
-  "settings_importErrorNotPrefsSnapshot": "The \"{section}\" section is not a WebLibre preferences snapshot.",
+  "settings_importErrorNotPrefsSnapshot": "The \"{section}\" section is not a Flux preferences snapshot.",
   "@settings_importErrorNotPrefsSnapshot": {
-    "description": "Error when importing engine preferences: the section lacks the marker WebLibre writes. section is the name of an export section as shown in the export and import lists (such as \"App settings\"), or the raw key a file used for a section this version does not know.",
+    "description": "Error when importing engine preferences: the section lacks the marker Flux writes. section is the name of an export section as shown in the export and import lists (such as \"App settings\"), or the raw key a file used for a section this version does not know.",
     "placeholders": {
       "section": {
         "type": "String"
@@ -2775,7 +2775,7 @@
       }
     }
   },
-  "settings_importErrorUnreadablePref": "The \"{section}\" section holds a preference WebLibre could not read back: \"{pref}\".",
+  "settings_importErrorUnreadablePref": "The \"{section}\" section holds a preference Flux could not read back: \"{pref}\".",
   "@settings_importErrorUnreadablePref": {
     "description": "Error when importing engine preferences: one preference would be lost on import. section is the name of an export section as shown in the export and import lists (such as \"App settings\"), or the raw key a file used for a section this version does not know. pref is the preference name.",
     "placeholders": {
@@ -2787,7 +2787,7 @@
       }
     }
   },
-  "settings_importErrorNewerSectionSchema": "The \"{section}\" section was written by a newer version of WebLibre (schema {version}, this version reads up to {supported}). Update the app and try again.",
+  "settings_importErrorNewerSectionSchema": "The \"{section}\" section was written by a newer version of Flux (schema {version}, this version reads up to {supported}). Update the app and try again.",
   "@settings_importErrorNewerSectionSchema": {
     "description": "Error when importing settings: one section comes from a newer app version. section is the name of an export section as shown in the export and import lists (such as \"App settings\"), or the raw key a file used for a section this version does not know. version is its schema number; supported is the highest this app reads.",
     "placeholders": {
@@ -3324,7 +3324,7 @@
   },
   "settings_ublockSectionManagement": "Management",
   "@settings_ublockSectionManagement": {
-    "description": "Section heading for whether WebLibre manages uBlock Origin's lists."
+    "description": "Section heading for whether Flux manages uBlock Origin's lists."
   },
   "settings_ublockSectionQuickActions": "Quick Actions",
   "@settings_ublockSectionQuickActions": {
@@ -3352,9 +3352,9 @@
   },
   "settings_ublockApplyHardeningsDialogTitle": "Turn On Recommended Filters?",
   "@settings_ublockApplyHardeningsDialogTitle": {
-    "description": "Title of the confirmation dialog before enabling WebLibre's recommended extra filter lists. WebLibre is the app name."
+    "description": "Title of the confirmation dialog before enabling Flux's recommended extra filter lists. Flux is the app name."
   },
-  "settings_ublockApplyHardeningsDialogMessage": "This turns on extra filter lists chosen by WebLibre and adds a list that removes tracking parts from links.",
+  "settings_ublockApplyHardeningsDialogMessage": "This turns on extra filter lists chosen by Flux and adds a list that removes tracking parts from links.",
   "@settings_ublockApplyHardeningsDialogMessage": {
     "description": "Body of that dialog."
   },
@@ -3381,17 +3381,17 @@
   },
   "settings_ublockQuickApplyHardeningsTitle": "Turn On Recommended Filters",
   "@settings_ublockQuickApplyHardeningsTitle": {
-    "description": "Row that enables WebLibre's recommended extra filter lists (asks for confirmation)."
+    "description": "Row that enables Flux's recommended extra filter lists (asks for confirmation)."
   },
   "settings_ublockQuickApplyHardeningsSubtitle": "Enable a curated set of additional filter lists.",
   "@settings_ublockQuickApplyHardeningsSubtitle": {
     "description": "Explanation under that row."
   },
-  "settings_ublockManageTitle": "Manage with WebLibre",
+  "settings_ublockManageTitle": "Manage with Flux",
   "@settings_ublockManageTitle": {
-    "description": "Switch: let WebLibre control which filter lists uBlock Origin uses."
+    "description": "Switch: let Flux control which filter lists uBlock Origin uses."
   },
-  "settings_ublockManageSubtitle": "WebLibre controls uBlock Origin's enabled filter lists at the next browser start.",
+  "settings_ublockManageSubtitle": "Flux controls uBlock Origin's enabled filter lists at the next browser start.",
   "@settings_ublockManageSubtitle": {
     "description": "Explanation under that switch."
   },
@@ -3419,7 +3419,7 @@
   "@settings_ublockVisitSupportTooltip": {
     "description": "Tooltip of the button that opens a filter list's support website."
   },
-  "settings_ublockExternalListsHint": "Raw URLs are forwarded to uBlock Origin as external lists. Descriptions are only shown here in WebLibre.",
+  "settings_ublockExternalListsHint": "Raw URLs are forwarded to uBlock Origin as external lists. Descriptions are only shown here in Flux.",
   "@settings_ublockExternalListsHint": {
     "description": "Explanation above the external filter lists."
   },
@@ -3636,9 +3636,9 @@
   "@settings_categoryExtensionsSubtitle": {
     "description": "Summary under the \"Extensions\" category."
   },
-  "settings_categoryAccountTitle": "WebLibre Account",
+  "settings_categoryAccountTitle": "Flux Account",
   "@settings_categoryAccountTitle": {
-    "description": "Category on the main settings screen for the app's own account. WebLibre is the app name."
+    "description": "Category on the main settings screen for the app's own account. Flux is the app name."
   },
   "settings_categoryAccountKeywords": "account, subscription",
   "@settings_categoryAccountKeywords": {
@@ -3764,9 +3764,9 @@
   "@settings_privacySectionAppOpeningProtectionTitle": {
     "description": "Section heading on the privacy & security screen."
   },
-  "settings_indexAppOpeningProtectionSubtitle": "Control which apps may launch WebLibre directly",
+  "settings_indexAppOpeningProtectionSubtitle": "Control which apps may launch Flux directly",
   "@settings_indexAppOpeningProtectionSubtitle": {
-    "description": "Summary of the app-opening protection setting, shown as a settings search result. WebLibre is the app name."
+    "description": "Summary of the app-opening protection setting, shown as a settings search result. Flux is the app name."
   },
   "settings_privacySectionDataManagementTitle": "Data Management",
   "@settings_privacySectionDataManagementTitle": {
@@ -4326,9 +4326,9 @@
   "@settings_showFaviconsSubtitle": {
     "description": "Explanation under that switch."
   },
-  "settings_previewPageTitle": "WebLibre Preview",
+  "settings_previewPageTitle": "Flux Preview",
   "@settings_previewPageTitle": {
-    "description": "Title of the sample page shown in the toolbar preview. WebLibre is the app name."
+    "description": "Title of the sample page shown in the toolbar preview. Flux is the app name."
   },
   "settings_previewTabNews": "News",
   "@settings_previewTabNews": {
@@ -4484,9 +4484,9 @@
   "@settings_importSettingsDescription": {
     "description": "Explanation at the top of that dialog."
   },
-  "settings_unreadableSections": "{count, plural, =1{1 section in this file ({sections}) can't be read by this version of WebLibre and will be skipped.} other{{count} sections in this file ({sections}) can't be read by this version of WebLibre and will be skipped.}}",
+  "settings_unreadableSections": "{count, plural, =1{1 section in this file ({sections}) can't be read by this version of Flux and will be skipped.} other{{count} sections in this file ({sections}) can't be read by this version of Flux and will be skipped.}}",
   "@settings_unreadableSections": {
-    "description": "Note in the import dialog when the export contains sections from a newer app version. count is the number of those sections; sections is their keys as written in the file, quoted and comma-separated (they have no translatable name). WebLibre is the app name.",
+    "description": "Note in the import dialog when the export contains sections from a newer app version. count is the number of those sections; sections is their keys as written in the file, quoted and comma-separated (they have no translatable name). Flux is the app name.",
     "placeholders": {
       "count": {
         "type": "int"
@@ -4687,9 +4687,9 @@
   },
   "settings_categoryFeatureControlTitle": "Feature Control",
   "@settings_categoryFeatureControlTitle": {
-    "description": "Settings category and screen title. Lists the features WebLibre can show or hide (each with a switch) and the presets that set them all at once; the same switches as Customize in the first-run setup."
+    "description": "Settings category and screen title. Lists the features Flux can show or hide (each with a switch) and the presets that set them all at once; the same switches as Customize in the first-run setup."
   },
-  "settings_categoryFeatureControlSubtitle": "Choose which features WebLibre shows",
+  "settings_categoryFeatureControlSubtitle": "Choose which features Flux shows",
   "@settings_categoryFeatureControlSubtitle": {
     "description": "Subtitle of the Feature Control settings category."
   },
@@ -4697,7 +4697,7 @@
   "@settings_categoryFeatureControlKeywords": {
     "description": "Comma-separated search terms for the Feature Control settings category. Never displayed."
   },
-  "settings_featureControlIntro": "Hide features you don't use to keep WebLibre simple. While a feature is hidden, its settings use their defaults. Your changes are kept and apply again when you show it. Connections and anything you created keep working.",
+  "settings_featureControlIntro": "Hide features you don't use to keep Flux simple. While a feature is hidden, its settings use their defaults. Your changes are kept and apply again when you show it. Connections and anything you created keep working.",
   "@settings_featureControlIntro": {
     "description": "Intro at the top of Settings > Feature Control: why to hide features, and what hiding one does and does not do."
   },
@@ -4767,7 +4767,7 @@
   "@settings_autoSleepTabsTitle": {
     "description": "Switch: unload tabs the user has not looked at for a while, to free memory."
   },
-  "settings_autoSleepTabsSubtitle": "While WebLibre is open, unloads tabs you have not looked at for a while. Tap Wake on a sleeping tab to load it again.",
+  "settings_autoSleepTabsSubtitle": "While Flux is open, unloads tabs you have not looked at for a while. Tap Wake on a sleeping tab to load it again.",
   "@settings_autoSleepTabsSubtitle": {
     "description": "Explains automatic tab sleep under its switch, in about one line: what it does, and how a sleeping tab loads again. \"Wake\" is the button on a sleeping tab's page (browser_wakeTabShort)."
   },

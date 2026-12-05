@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "onboarding_actionPrevious": "Previous",
   "@onboarding_actionPrevious": {
     "description": "Button at the bottom of the first-run setup that goes back to the previous page."
@@ -13,14 +12,13 @@
   "@onboarding_restoreTargetUnreadable": {
     "description": "Error message when restoring a backup during first-run setup fails because the current profile's data could not be read."
   },
-
   "onboarding_welcomeBackTitle": "Welcome back!",
   "@onboarding_welcomeBackTitle": {
-    "description": "Heading of the first-run welcome page when the user has used WebLibre before (e.g. after a major update)."
+    "description": "Heading of the first-run welcome page when the user has used Flux before (e.g. after a major update)."
   },
-  "onboarding_welcomeTitle": "Welcome to WebLibre",
+  "onboarding_welcomeTitle": "Welcome to Flux",
   "@onboarding_welcomeTitle": {
-    "description": "Heading of the first-run welcome page for a new user. WebLibre is the app name."
+    "description": "Heading of the first-run welcome page for a new user. Flux is the app name."
   },
   "onboarding_modeRestoreTitle": "Restore from backup",
   "@onboarding_modeRestoreTitle": {
@@ -60,7 +58,7 @@
   },
   "onboarding_aiFeaturesTitle": "AI features",
   "@onboarding_aiFeaturesTitle": {
-    "description": "Heading of the page shown once after an update to people who set WebLibre up before the on-device AI features existed. The page only offers to turn those features on."
+    "description": "Heading of the page shown once after an update to people who set Flux up before the on-device AI features existed. The page only offers to turn those features on."
   },
   "onboarding_aiUseOnDeviceTitle": "Use on-device AI",
   "@onboarding_aiUseOnDeviceTitle": {
@@ -74,7 +72,7 @@
   "@onboarding_aiWarningTitle": {
     "description": "Heading of the notice box listing things to know about the AI features."
   },
-  "onboarding_aiWarningPoint1": "WebLibre reads the titles of your open tabs and suggests which container each one belongs in and what to call it.",
+  "onboarding_aiWarningPoint1": "Flux reads the titles of your open tabs and suggests which container each one belongs in and what to call it.",
   "@onboarding_aiWarningPoint1": {
     "description": "Bullet point in the AI notice box."
   },
@@ -102,12 +100,10 @@
   "@onboarding_searchLoadFailedTitle": {
     "description": "Error heading when the list of search engines could not be loaded."
   },
-
   "onboarding_dohTitle": "Secure DNS",
   "@onboarding_dohTitle": {
     "description": "Title of the setup row that opens the secure DNS (DNS over HTTPS) options, and of the page it opens. Use the plain term people know from their phone or other browsers."
   },
-
   "onboarding_permissionsTitle": "Permissions",
   "@onboarding_permissionsTitle": {
     "description": "Heading of the first-run setup page for Android permissions."
@@ -116,17 +112,17 @@
   "@onboarding_permissionsNotificationsTitle": {
     "description": "Switch that asks Android for permission to show notifications."
   },
-  "onboarding_permissionsNotificationsSubtitle": "Lets WebLibre show the progress of downloads",
+  "onboarding_permissionsNotificationsSubtitle": "Lets Flux show the progress of downloads",
   "@onboarding_permissionsNotificationsSubtitle": {
     "description": "Explanation under the notifications permission switch: lets the browser show the progress of downloads. Not required; do not say it is."
   },
   "onboarding_permissionsDefaultBrowserTitle": "Default browser",
   "@onboarding_permissionsDefaultBrowserTitle": {
-    "description": "Switch that makes WebLibre the device's default browser."
+    "description": "Switch that makes Flux the device's default browser."
   },
-  "onboarding_permissionsDefaultBrowserSubtitle": "Set WebLibre as your default browser",
+  "onboarding_permissionsDefaultBrowserSubtitle": "Set Flux as your default browser",
   "@onboarding_permissionsDefaultBrowserSubtitle": {
-    "description": "Explanation under the default browser switch. WebLibre is the app name."
+    "description": "Explanation under the default browser switch. Flux is the app name."
   },
   "onboarding_privacyBrowserLanguagesTitle": "Website languages",
   "@onboarding_privacyBrowserLanguagesTitle": {
@@ -144,8 +140,12 @@
   "@onboarding_multipleLanguagesWarning": {
     "description": "Warning body. count is the number of configured languages; locales is a comma-separated list of language names in the UI language, such as \"English (United States), German (Germany)\". Avoid the technical term \"fingerprinting\": say plainly that websites can recognize the user.",
     "placeholders": {
-      "count": { "type": "int" },
-      "locales": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "locales": {
+        "type": "String"
+      }
     }
   },
   "onboarding_multipleLanguagesSuggestion": "Keeping only one language makes you harder to tell apart.",
@@ -158,9 +158,9 @@
   },
   "onboarding_webEngineHardeningTitle": "Recommended security settings",
   "@onboarding_webEngineHardeningTitle": {
-    "description": "Switch that applies WebLibre's recommended security settings to the browser engine (Gecko). Name the settings by who recommends them, not by comparison (\"stricter\" than what?)."
+    "description": "Switch that applies Flux's recommended security settings to the browser engine (Gecko). Name the settings by who recommends them, not by comparison (\"stricter\" than what?)."
   },
-  "onboarding_webEngineHardeningSubtitle": "Turns on every security setting WebLibre recommends",
+  "onboarding_webEngineHardeningSubtitle": "Turns on every security setting Flux recommends",
   "@onboarding_webEngineHardeningSubtitle": {
     "description": "Explanation under the web engine hardening switch."
   },
@@ -192,12 +192,10 @@
   "@onboarding_blockAllLocalNetworkSubtitle": {
     "description": "Explanation under the switch that requires permission for local connections: apps on this device (localhost) and devices on the local network such as routers."
   },
-
   "onboarding_toolbarLayoutTitle": "Toolbar & layout",
   "@onboarding_toolbarLayoutTitle": {
     "description": "Row in the Layout & input group of the onboarding's Customize step that opens the arrangement of the browser toolbar and screen layout, and the title of the page it opens."
   },
-
   "onboarding_ublockTitle": "uBlock Origin",
   "@onboarding_ublockTitle": {
     "description": "Heading of the first-run setup page offering the uBlock Origin ad blocker. Product name; do not translate."
@@ -216,13 +214,13 @@
   },
   "onboarding_ublockApplyDefaultsTitle": "Use recommended filters",
   "@onboarding_ublockApplyDefaultsTitle": {
-    "description": "Switch, available once uBlock Origin is being installed: apply WebLibre's recommended uBlock Origin settings."
+    "description": "Switch, available once uBlock Origin is being installed: apply Flux's recommended uBlock Origin settings."
   },
   "onboarding_ublockApplyDefaultsSubtitle": "Also hides cookie banners, social media buttons and other annoyances",
   "@onboarding_ublockApplyDefaultsSubtitle": {
-    "description": "Explanation under \"Use recommended filters\": the extra uBlock Origin filter lists WebLibre recommends also hide cookie notices, social media widgets and other annoyances."
+    "description": "Explanation under \"Use recommended filters\": the extra uBlock Origin filter lists Flux recommends also hide cookie notices, social media widgets and other annoyances."
   },
-  "onboarding_presetTitle": "How much should WebLibre show?",
+  "onboarding_presetTitle": "How much should Flux show?",
   "@onboarding_presetTitle": {
     "description": "Title of the onboarding step where the user picks a setup preset (Just browsing, Tinkerer, Expert)."
   },
@@ -403,15 +401,15 @@
   "@onboarding_restoreRequiresEula": {
     "description": "Hint shown under the \"Restore from backup\" button while the terms have not been accepted."
   },
-  "onboarding_setupStepFailedUBlock": "uBlock Origin could not be installed. WebLibre tries again on the next start.",
+  "onboarding_setupStepFailedUBlock": "uBlock Origin could not be installed. Flux tries again on the next start.",
   "@onboarding_setupStepFailedUBlock": {
     "description": "Message after setup when installing the uBlock Origin extension failed."
   },
-  "onboarding_setupStepFailedFilters": "The recommended uBlock Origin filters could not be turned on. WebLibre tries again on the next start.",
+  "onboarding_setupStepFailedFilters": "The recommended uBlock Origin filters could not be turned on. Flux tries again on the next start.",
   "@onboarding_setupStepFailedFilters": {
     "description": "Message after setup when applying the optimized uBlock Origin filter lists failed."
   },
-  "onboarding_setupStepFailedHardening": "Some of the recommended security settings could not be turned on. WebLibre tries again on the next start.",
+  "onboarding_setupStepFailedHardening": "Some of the recommended security settings could not be turned on. Flux tries again on the next start.",
   "@onboarding_setupStepFailedHardening": {
     "description": "Message after setup when the browser engine refused some of the recommended security settings chosen during setup (the \"Recommended security settings\" option, onboarding_webEngineHardeningTitle). The setup still finished; the settings are retried on each start until they apply."
   },

@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "tabs_actionSelect": "Select",
   "@tabs_actionSelect": {
     "description": "Button that picks an item: a container in the container list, or the chosen color in the color picker."
@@ -9,7 +8,6 @@
   "@tabs_actionUnselect": {
     "description": "Button in the container list that deselects the currently selected container."
   },
-
   "tabs_unsavedChangesTitle": "Unsaved Changes",
   "@tabs_unsavedChangesTitle": {
     "description": "Title of the dialog shown when leaving the container editor with unsaved changes."
@@ -18,7 +16,6 @@
   "@tabs_unsavedChangesConfirm": {
     "description": "Body of the unsaved-changes dialog in the container editor; its buttons are Cancel, Discard and Save."
   },
-
   "tabs_deleteContainerTitle": "Delete Container",
   "@tabs_deleteContainerTitle": {
     "description": "Title of the confirmation dialog before deleting a container (a separate browsing identity with its own tabs and cookies)."
@@ -71,7 +68,7 @@
   },
   "tabs_siteDataPendingOrphaned": "Container no longer exists",
   "@tabs_siteDataPendingOrphaned": {
-    "description": "Entry of the list \"Site data waiting to be deleted\": data whose container is gone, found when WebLibre checked its records. It is deleted only when the user taps Delete data."
+    "description": "Entry of the list \"Site data waiting to be deleted\": data whose container is gone, found when Flux checked its records. It is deleted only when the user taps Delete data."
   },
   "tabs_siteDataPendingDelete": "Delete data",
   "@tabs_siteDataPendingDelete": {
@@ -92,24 +89,32 @@
   "tabs_siteDataPendingCount": "{count, plural, =1{1 storage area} other{{count} storage areas}}",
   "@tabs_siteDataPendingCount": {
     "description": "Line under an entry of the list \"Site data waiting to be deleted\": how many separate cookie storages (the container's own and those of its isolated tabs) are waiting.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "tabs_freezeRecoveryTitle": "Restoring frozen containers",
   "@tabs_freezeRecoveryTitle": {
-    "description": "Heading of a section at the top of the containers screen while WebLibre restores which containers are frozen, after its record of them was found damaged."
+    "description": "Heading of a section at the top of the containers screen while Flux restores which containers are frozen, after its record of them was found damaged."
   },
-  "tabs_freezeRecoveryRestoring": "WebLibre's record of which containers are frozen was damaged. Until it is restored, every container with its own cookie storage stays frozen.",
+  "tabs_freezeRecoveryRestoring": "Flux's record of which containers are frozen was damaged. Until it is restored, every container with its own cookie storage stays frozen.",
   "@tabs_freezeRecoveryRestoring": {
     "description": "Text of the section \"Restoring frozen containers\" while restoring is under way."
   },
-  "tabs_freezeRecoveryFailed": "WebLibre's record of which containers are frozen was damaged, and restoring it did not finish. Until it does, every container with its own cookie storage stays frozen.",
+  "tabs_freezeRecoveryFailed": "Flux's record of which containers are frozen was damaged, and restoring it did not finish. Until it does, every container with its own cookie storage stays frozen.",
   "@tabs_freezeRecoveryFailed": {
     "description": "Text of the section \"Restoring frozen containers\" after an attempt to restore did not finish. A Retry button follows."
   },
   "tabs_deleteContainerLockedTabs": "{count, plural, =1{1 locked tab is in this container. Unlock it before deleting this container.} other{{count} locked tabs are in this container. Unlock these tabs before deleting this container.}}",
   "@tabs_deleteContainerLockedTabs": {
     "description": "Body of the dialog shown instead of deleting a container that holds locked tabs (tabs locked with \"Lock tab\" cannot be closed until unlocked). Nothing was deleted. count is the number of locked tabs.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "tabs_deleteContainerShowTabs": "Show tabs",
   "@tabs_deleteContainerShowTabs": {
@@ -123,9 +128,9 @@
   "@tabs_deleteContainerNotPersisted": {
     "description": "Short message at the bottom of the screen when deleting a frozen container stopped before anything was deleted, because the app could not save that the deletion had started (for example, the storage is full). A frozen container's background activity is stopped until it is resumed. The container is still there; deleting it again tries again."
   },
-  "tabs_deleteContainerFreezeStateUnknown": "The container was not deleted because WebLibre could not check whether it is frozen. Try again.",
+  "tabs_deleteContainerFreezeStateUnknown": "The container was not deleted because Flux could not check whether it is frozen. Try again.",
   "@tabs_deleteContainerFreezeStateUnknown": {
-    "description": "Short message at the bottom of the screen when deleting a container stopped before anything was closed or deleted, because WebLibre could not read its record of which containers are frozen (\"Freeze\" stops a container's background activity until it is resumed). Without it, the app does not know which site data belongs to the container. The container is still there; deleting it again tries again."
+    "description": "Short message at the bottom of the screen when deleting a container stopped before anything was closed or deleted, because Flux could not read its record of which containers are frozen (\"Freeze\" stops a container's background activity until it is resumed). Without it, the app does not know which site data belongs to the container. The container is still there; deleting it again tries again."
   },
   "tabs_deleteContainerSiteDataPending": "Container deleted; site-data cleanup pending",
   "@tabs_deleteContainerSiteDataPending": {
@@ -133,11 +138,11 @@
   },
   "tabs_deleteContainerOpenInWebApp": "Close this container's web apps and custom tabs first",
   "@tabs_deleteContainerOpenInWebApp": {
-    "description": "Short message at the bottom of the screen when deleting a container was refused because a web app (an installed site opened in its own window) or a custom tab (a link from another app opened in a WebLibre window) still runs in the container. Nothing was closed or deleted; the user closes those windows and deletes the container again."
+    "description": "Short message at the bottom of the screen when deleting a container was refused because a web app (an installed site opened in its own window) or a custom tab (a link from another app opened in a Flux window) still runs in the container. Nothing was closed or deleted; the user closes those windows and deletes the container again."
   },
   "tabs_deleteContainerSharedStorage": "An isolated tab of another container uses this frozen container's storage. Resume the container before deleting it.",
   "@tabs_deleteContainerSharedStorage": {
-    "description": "Short message at the bottom of the screen when deleting a frozen container was refused (\"Freeze\" stops a container's background activity until it is resumed). After WebLibre found its record of frozen containers damaged, storage that isolated tabs of two containers share was put under this container only; deleting it would delete that storage's site data while the other container's tab still uses it. Nothing was closed or deleted; once the container is resumed, deleting it leaves that storage to the other tab."
+    "description": "Short message at the bottom of the screen when deleting a frozen container was refused (\"Freeze\" stops a container's background activity until it is resumed). After Flux found its record of frozen containers damaged, storage that isolated tabs of two containers share was put under this container only; deleting it would delete that storage's site data while the other container's tab still uses it. Nothing was closed or deleted; once the container is resumed, deleting it leaves that storage to the other tab."
   },
   "tabs_deleteContainerBusy": "This container is still being changed. Try again in a moment.",
   "@tabs_deleteContainerBusy": {
@@ -145,7 +150,7 @@
   },
   "tabs_deleteContainerRecoveryPending": "No container can be deleted while frozen containers are being restored",
   "@tabs_deleteContainerRecoveryPending": {
-    "description": "Short message at the bottom of the screen when deleting a container was refused because WebLibre found its record of frozen containers damaged and is still restoring which containers are frozen. Until then every container is treated as frozen, and its site data could not be deleted reliably. Nothing was deleted; the Containers screen shows how restoring goes."
+    "description": "Short message at the bottom of the screen when deleting a container was refused because Flux found its record of frozen containers damaged and is still restoring which containers are frozen. Until then every container is treated as frozen, and its site data could not be deleted reliably. Nothing was deleted; the Containers screen shows how restoring goes."
   },
   "tabs_deleteContainerHistoryFailed": "The container was deleted, but its history could not be deleted",
   "@tabs_deleteContainerHistoryFailed": {
@@ -155,7 +160,6 @@
   "@tabs_deleteContainerButton": {
     "description": "Button at the bottom of the container editor that deletes the container (asks for confirmation)."
   },
-
   "tabs_containersTitle": "Containers",
   "@tabs_containersTitle": {
     "description": "Title of the screen listing all containers. A container is a separate browsing identity with its own tabs, cookies and settings."
@@ -180,11 +184,14 @@
   "@tabs_emptyContainerLabel": {
     "description": "Fallback label of a container that has no name and no tabs."
   },
-
   "tabs_tabCountChip": "{count, plural, =1{1 tab} other{{count} tabs}}",
   "@tabs_tabCountChip": {
     "description": "Small label on a container card. count is the number of tabs in it.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "tabs_chipPinned": "Pinned",
   "@tabs_chipPinned": {
@@ -206,7 +213,6 @@
   "@tabs_chipActive": {
     "description": "Small label on the currently selected container."
   },
-
   "tabs_selectContainerTitle": "Select Container",
   "@tabs_selectContainerTitle": {
     "description": "Title of the screen for choosing which container to switch to."
@@ -219,7 +225,6 @@
   "@tabs_unassignedSubtitle": {
     "description": "Explanation under \"Unassigned\" in the container picker."
   },
-
   "tabs_draftContainersTitle": "Suggested Containers",
   "@tabs_draftContainersTitle": {
     "description": "Title of the screen where on-device AI suggests grouping open tabs into new containers."
@@ -228,7 +233,6 @@
   "@tabs_suggestionsFailedTitle": {
     "description": "Error heading when AI container suggestions could not be created."
   },
-
   "tabs_siteAssignmentsTitle": "Site Assignments",
   "@tabs_siteAssignmentsTitle": {
     "description": "Title of the screen listing websites that always open in this container."
@@ -265,16 +269,23 @@
   "@tabs_siteAlreadyAssignedToNamedContainer": {
     "description": "Error message when the site is already assigned to a different container. site is the domain; containerName is that container's name.",
     "placeholders": {
-      "site": { "type": "String" },
-      "containerName": { "type": "String" }
+      "site": {
+        "type": "String"
+      },
+      "containerName": {
+        "type": "String"
+      }
     }
   },
   "tabs_siteAlreadyAssignedToAnotherContainer": "{site} is already assigned to another container",
   "@tabs_siteAlreadyAssignedToAnotherContainer": {
     "description": "Error message when the site is already assigned to a different, unnamed container. site is the domain.",
-    "placeholders": { "site": { "type": "String" } }
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
   },
-
   "tabs_newContainerTitle": "New Container",
   "@tabs_newContainerTitle": {
     "description": "Title of the container editor when creating a container."
@@ -295,7 +306,6 @@
   "@tabs_changeIcon": {
     "description": "Item in the container appearance menu that opens the icon picker."
   },
-
   "tabs_sectionDisplay": "Display",
   "@tabs_sectionDisplay": {
     "description": "Section heading in the container editor for appearance settings."
@@ -324,7 +334,6 @@
   "@tabs_wallpaperEmptyDescription": {
     "description": "Shown in the container's wallpaper editor while no image is chosen."
   },
-
   "tabs_sectionPrivacySecurity": "Privacy & Security",
   "@tabs_sectionPrivacySecurity": {
     "description": "Section heading in the container editor for privacy and security settings."
@@ -397,7 +406,6 @@
   "@tabs_excludeFromHistorySubtitle": {
     "description": "Explanation under \"Exclude from History\"."
   },
-
   "tabs_sectionAssignments": "Assignments",
   "@tabs_sectionAssignments": {
     "description": "Section heading in the container editor for rules that send websites into this container."
@@ -409,7 +417,11 @@
   "tabs_assignedSitesCount": "{count, plural, =1{1 rule configured} other{{count} rules configured}}",
   "@tabs_assignedSitesCount": {
     "description": "Line under \"Assigned Sites\". count is the number of site rules.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "tabs_assignedSitesEmptySubtitle": "Route matching origins into this container",
   "@tabs_assignedSitesEmptySubtitle": {
@@ -435,29 +447,28 @@
   "@tabs_autoFreezeOff": {
     "description": "Value of 'Freeze Automatically' in the container editor, and its first choice: the container is never frozen automatically."
   },
-  "tabs_autoFreezeAfterMinutes": "{count, plural, =1{After 1 minute unused, counted while WebLibre is open} other{After {count} minutes unused, counted while WebLibre is open}}",
+  "tabs_autoFreezeAfterMinutes": "{count, plural, =1{After 1 minute unused, counted while Flux is open} other{After {count} minutes unused, counted while Flux is open}}",
   "@tabs_autoFreezeAfterMinutes": {
-    "description": "Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many minutes. Only time while WebLibre is open counts.",
+    "description": "Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many minutes. Only time while Flux is open counts.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "tabs_autoFreezeAfterHours": "{count, plural, =1{After 1 hour unused, counted while WebLibre is open} other{After {count} hours unused, counted while WebLibre is open}}",
+  "tabs_autoFreezeAfterHours": "{count, plural, =1{After 1 hour unused, counted while Flux is open} other{After {count} hours unused, counted while Flux is open}}",
   "@tabs_autoFreezeAfterHours": {
-    "description": "Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many hours. Only time while WebLibre is open counts.",
+    "description": "Value of 'Freeze Automatically' in the container editor: the container freezes once none of its tabs has been used for this many hours. Only time while Flux is open counts.",
     "placeholders": {
       "count": {
         "type": "int"
       }
     }
   },
-  "tabs_autoFreezeExplanation": "Freezes this container once none of its tabs has been used for the time you choose. Only time while WebLibre is open counts. Freezing unloads its tabs and stops what it runs in the background, notifications included, until you resume it. It waits while one of its tabs plays media, is in a call, holds a download, or is set to \"Keep awake\". Typed text keeps it waiting until it has been unused for an hour; the text may then be lost.",
+  "tabs_autoFreezeExplanation": "Freezes this container once none of its tabs has been used for the time you choose. Only time while Flux is open counts. Freezing unloads its tabs and stops what it runs in the background, notifications included, until you resume it. It waits while one of its tabs plays media, is in a call, holds a download, or is set to \"Keep awake\". Typed text keeps it waiting until it has been unused for an hour; the text may then be lost.",
   "@tabs_autoFreezeExplanation": {
-    "description": "Text at the top of the 'Freeze Automatically' dialog: what the choice does, that only time while WebLibre is open counts, what freezing stops, what keeps the container from freezing, and that typed form text only delays it (for an hour of no use, or the chosen time if longer) and may then be lost. \"Keep awake\" is the tab menu action of the same name."
+    "description": "Text at the top of the 'Freeze Automatically' dialog: what the choice does, that only time while Flux is open counts, what freezing stops, what keeps the container from freezing, and that typed form text only delays it (for an hour of no use, or the chosen time if longer) and may then be lost. \"Keep awake\" is the tab menu action of the same name."
   },
-
   "tabs_isolatedAppLinkSettings": "Isolated App Link Settings",
   "@tabs_isolatedAppLinkSettings": {
     "description": "Switch in the container editor: use separate open-in-app settings for this container."
@@ -474,7 +485,6 @@
   "@tabs_appLinkBehaviorSubtitle": {
     "description": "Explanation under \"App Link Behavior\"."
   },
-
   "tabs_selectColorTitle": "Select Color",
   "@tabs_selectColorTitle": {
     "description": "Title of the color picker dialog for a container."
@@ -499,7 +509,6 @@
   "@tabs_lightnessLabel": {
     "description": "Label of the slider for the color's lightness."
   },
-
   "tabs_chooseIconTitle": "Choose Icon",
   "@tabs_chooseIconTitle": {
     "description": "Title of the sheet for choosing a container icon."
@@ -507,7 +516,11 @@
   "tabs_iconCountLabel": "{count, plural, =1{1 MDI icon} other{{count} MDI icons}}",
   "@tabs_iconCountLabel": {
     "description": "Number of icons shown in the icon picker. count is the number of icons. \"MDI\" is the name of the icon set (Material Design Icons); keep it.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "tabs_searchIconsHint": "Search MDI icons",
   "@tabs_searchIconsHint": {

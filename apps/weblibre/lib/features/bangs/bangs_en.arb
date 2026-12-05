@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "bangs_menuTitle": "Bangs",
   "@bangs_menuTitle": {
     "description": "Title of the bangs screen. A \"bang\" is a shortcut such as \"!w\" typed before a search to search a specific website directly (a DuckDuckGo convention); keep the term unless your language has an established equivalent."
@@ -17,7 +16,6 @@
   "@bangs_menuBrowseCategories": {
     "description": "Row on the bangs screen that opens the list of bang categories (e.g. News, Shopping)."
   },
-
   "bangs_categoriesTitle": "Bang Categories",
   "@bangs_categoriesTitle": {
     "description": "Title of the screen listing the categories bangs are grouped in."
@@ -30,7 +28,6 @@
   "@bangs_loadBangsFailedTitle": {
     "description": "Error heading when a list of bangs could not be loaded."
   },
-
   "bangs_searchHint": "Search",
   "@bangs_searchHint": {
     "description": "Placeholder of the search field on the bang search screen."
@@ -39,12 +36,10 @@
   "@bangs_searchFailedTitle": {
     "description": "Error heading when searching the list of bangs failed."
   },
-
   "bangs_userBangsTitle": "User Bangs",
   "@bangs_userBangsTitle": {
     "description": "Title of the screen listing bangs the user created or customized."
   },
-
   "bangs_deleteBangTitle": "Delete Bang",
   "@bangs_deleteBangTitle": {
     "description": "Title of the confirmation dialog before deleting a user-created bang."
@@ -53,7 +48,6 @@
   "@bangs_deleteBangConfirm": {
     "description": "Body of the confirmation dialog before deleting a user-created bang."
   },
-
   "bangs_editTitleCustomize": "Customize Bang",
   "@bangs_editTitleCustomize": {
     "description": "Title of the bang editor when making an editable personal copy of a built-in bang."
@@ -69,9 +63,12 @@
   "bangs_triggerAlreadyExists": "A bang with the trigger \"{trigger}\" already exists",
   "@bangs_triggerAlreadyExists": {
     "description": "Error message when saving a bang whose trigger word is already used by another bang. trigger is that word, without the \"!\".",
-    "placeholders": { "trigger": { "type": "String" } }
+    "placeholders": {
+      "trigger": {
+        "type": "String"
+      }
+    }
   },
-
   "bangs_fieldNameLabel": "Name",
   "@bangs_fieldNameLabel": {
     "description": "Label of the field for the bang's display name."
@@ -103,12 +100,20 @@
   "bangs_fieldUrlHelper": "The URL template to use when the bang is invoked, where `{token}` is replaced by the user's query.",
   "@bangs_fieldUrlHelper": {
     "description": "Help text under the bang URL field. token is the literal marker {{{s}}} that must appear in the address and is replaced by the search terms. Keep the backticks around it.",
-    "placeholders": { "token": { "type": "String" } }
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
   },
   "bangs_fieldUrlMissingPlaceholder": "Must contain the query placeholder {token}",
   "@bangs_fieldUrlMissingPlaceholder": {
     "description": "Validation error under the bang URL field when the address lacks the search-terms marker. token is the literal marker {{{s}}}.",
-    "placeholders": { "token": { "type": "String" } }
+    "placeholders": {
+      "token": {
+        "type": "String"
+      }
+    }
   },
   "bangs_fieldCategoryLabel": "Category",
   "@bangs_fieldCategoryLabel": {
@@ -118,7 +123,6 @@
   "@bangs_fieldSubCategoryLabel": {
     "description": "Label of the drop-down for the bang's subcategory within its category."
   },
-
   "bangs_flagsLabel": "Flags",
   "@bangs_flagsLabel": {
     "description": "Heading above the checkboxes for technical options of a bang."
@@ -147,10 +151,9 @@
   "@bangs_flagUrlEncodeSpaceToPlusSubtitle": {
     "description": "Explanation under \"URL Encode Space to Plus\". \"+\" and \"%20\" are literal characters and must stay unchanged."
   },
-
-  "bangs_tooltipOfficialSearch": "Official WebLibre search",
+  "bangs_tooltipOfficialSearch": "Official Flux search",
   "@bangs_tooltipOfficialSearch": {
-    "description": "Tooltip of the crown icon marking a bang provided by WebLibre itself."
+    "description": "Tooltip of the crown icon marking a bang provided by Flux itself."
   },
   "bangs_tooltipCustomizeAsOwn": "Customize as your own bang",
   "@bangs_tooltipCustomizeAsOwn": {
@@ -167,6 +170,10 @@
   "bangs_tooltipTriggers": "Triggers: {triggers}",
   "@bangs_tooltipTriggers": {
     "description": "Tooltip listing all words that invoke a bang. triggers is a comma-separated list such as \"w, !wiki\".",
-    "placeholders": { "triggers": { "type": "String" } }
+    "placeholders": {
+      "triggers": {
+        "type": "String"
+      }
+    }
   }
 }

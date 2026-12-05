@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "intentGatekeeper_dialogTitle": "Link in WebLibre öffnen?",
+  "intentGatekeeper_dialogTitle": "Link in Flux öffnen?",
   "intentGatekeeper_appIsTryingToOpenLink": "{appName} möchte einen Link in {browserName} öffnen.",
   "intentGatekeeper_alwaysAllow": "Immer erlauben",
   "intentGatekeeper_allowOnce": "Einmal erlauben",

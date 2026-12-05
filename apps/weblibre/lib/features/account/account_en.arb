@@ -1,30 +1,28 @@
 {
   "@@locale": "en",
-
-  "account_screenTitle": "WebLibre Account",
+  "account_screenTitle": "Flux Account",
   "@account_screenTitle": {
-    "description": "Title of the settings screen for the WebLibre Account (the app's own optional online account for the supporter subscription, search credits and encrypted settings sync). WebLibre is the app name."
+    "description": "Title of the settings screen for the Flux Account (the app's own optional online account for the supporter subscription, search credits and encrypted settings sync). Flux is the app name."
   },
   "account_searchHint": "Search account settings",
   "@account_searchHint": {
-    "description": "Placeholder of the search field on the WebLibre Account screen."
+    "description": "Placeholder of the search field on the Flux Account screen."
   },
   "account_loadFailed": "Failed to load account",
   "@account_loadFailed": {
     "description": "Error shown in place of the account screen content when the account state could not be loaded."
   },
-
   "account_sectionAccount": "Account",
   "@account_sectionAccount": {
-    "description": "Section heading on the WebLibre Account screen for sign-in status."
+    "description": "Section heading on the Flux Account screen for sign-in status."
   },
   "account_sectionSubscription": "Subscription",
   "@account_sectionSubscription": {
-    "description": "Section heading on the WebLibre Account screen for the supporter subscription."
+    "description": "Section heading on the Flux Account screen for the supporter subscription."
   },
   "account_sectionSearchCredits": "Search Credits",
   "@account_sectionSearchCredits": {
-    "description": "Section heading on the WebLibre Account screen for prepaid search credits."
+    "description": "Section heading on the Flux Account screen for prepaid search credits."
   },
   "account_sectionSettingsSnapshots": "Settings Snapshots",
   "@account_sectionSettingsSnapshots": {
@@ -38,10 +36,9 @@
   "@account_sectionEncryptedSync": {
     "description": "Section heading for setting up end-to-end encrypted sync of settings."
   },
-
-  "account_signInTitle": "Sign in to WebLibre Account",
+  "account_signInTitle": "Sign in to Flux Account",
   "@account_signInTitle": {
-    "description": "Row that starts signing in to the WebLibre Account; also the title of the account section while signed out."
+    "description": "Row that starts signing in to the Flux Account; also the title of the account section while signed out."
   },
   "account_signInKeywords": "sign in, account, authentication",
   "@account_signInKeywords": {
@@ -75,7 +72,6 @@
   "@account_signedInFallback": {
     "description": "Shown in place of the user's name or email when signed in but neither is known."
   },
-
   "account_entrySupporterSubscriptionTitle": "Supporter subscription",
   "@account_entrySupporterSubscriptionTitle": {
     "description": "Title of the supporter subscription entry, shown as a settings search result."
@@ -160,7 +156,6 @@
   "@account_actionEnableSync": {
     "description": "Button that sets up encrypted sync with the entered password."
   },
-
   "account_adoptTitleUsable": "An older sign-in is still on this device",
   "@account_adoptTitleUsable": {
     "description": "Heading of a card about an account sign-in left over from an older app version, before each profile had its own account."
@@ -169,12 +164,16 @@
   "@account_adoptTitleUnusable": {
     "description": "Heading of the same card when the leftover sign-in is damaged."
   },
-  "account_adoptBodyUsable": "WebLibre kept a sign-in for {name} from before profiles had separate accounts. It is not from a backup, and nothing on this device records which profile it belonged to, so WebLibre will not guess.",
+  "account_adoptBodyUsable": "Flux kept a sign-in for {name} from before profiles had separate accounts. It is not from a backup, and nothing on this device records which profile it belonged to, so Flux will not guess.",
   "@account_adoptBodyUsable": {
     "description": "Body of the leftover sign-in card. name is the account's email or name, or \"a previous sign-in\".",
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
-  "account_adoptBodyUnusable": "WebLibre kept a sign-in from before profiles had separate accounts, but the saved data is damaged and cannot be used to sign in. Signing in again is the only way back; removing it clears this message.",
+  "account_adoptBodyUnusable": "Flux kept a sign-in from before profiles had separate accounts, but the saved data is damaged and cannot be used to sign in. Signing in again is the only way back; removing it clears this message.",
   "@account_adoptBodyUnusable": {
     "description": "Body of the card when the leftover sign-in is damaged and can only be removed."
   },
@@ -201,7 +200,11 @@
   "account_forgetSignInContent": "The saved session for {name} is deleted from this device. If it belonged to another profile, you have to sign in again there.",
   "@account_forgetSignInContent": {
     "description": "Body of that dialog. name is the account's email or name, or \"a previous sign-in\".",
-    "placeholders": { "name": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "account_actionForgetIt": "Forget it",
   "@account_actionForgetIt": {
@@ -211,11 +214,14 @@
   "@account_previousSignInFallback": {
     "description": "Fallback phrase for a leftover sign-in with no known email or name, inserted into sentences such as \"…a sign-in for {name}…\". Lowercase."
   },
-
   "account_signInAgainAs": "Sign in again as {account}",
   "@account_signInAgainAs": {
     "description": "Row and heading prompting to sign in again with a known account. account is the email address.",
-    "placeholders": { "account": { "type": "String" } }
+    "placeholders": {
+      "account": {
+        "type": "String"
+      }
+    }
   },
   "account_signInExpiredSubtitle": "This profile's saved sign-in expired. Your sync key is kept.",
   "@account_signInExpiredSubtitle": {
@@ -225,9 +231,9 @@
   "@account_signingInEllipsis": {
     "description": "Progress text while sign-in is in progress."
   },
-  "account_completeSignInInApp": "Complete sign-in in WebLibre",
+  "account_completeSignInInApp": "Complete sign-in in Flux",
   "@account_completeSignInInApp": {
-    "description": "Instruction under the sign-in progress: finish signing in on the web page opened in WebLibre."
+    "description": "Instruction under the sign-in progress: finish signing in on the web page opened in Flux."
   },
   "account_tooltipSignOut": "Sign Out",
   "@account_tooltipSignOut": {
@@ -237,11 +243,10 @@
   "@account_signOutConfirmTitle": {
     "description": "Title of the sign-out confirmation dialog."
   },
-  "account_signOutConfirmContent": "Are you sure you want to sign out of your WebLibre Account?",
+  "account_signOutConfirmContent": "Are you sure you want to sign out of your Flux Account?",
   "@account_signOutConfirmContent": {
-    "description": "Body of the sign-out confirmation dialog. \"WebLibre Account\" is the account's name."
+    "description": "Body of the sign-out confirmation dialog. \"Flux Account\" is the account's name."
   },
-
   "account_resetSyncKeyTitle": "Reset Sync Key",
   "@account_resetSyncKeyTitle": {
     "description": "Row, and dialog title, for resetting the encryption key used for sync; the account password must be entered again."
@@ -254,7 +259,6 @@
   "@account_resetSyncKeyConfirmContent": {
     "description": "Body of the reset sync key dialog: snapshots encrypted with an old password become unreadable."
   },
-
   "account_subscriptionLoadFailed": "Could not load subscription",
   "@account_subscriptionLoadFailed": {
     "description": "Error heading when the subscription status could not be loaded."
@@ -278,7 +282,11 @@
   "account_untilDate": "Until {date}",
   "@account_untilDate": {
     "description": "Line on the subscription card. date is the formatted end date of the paid period.",
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "account_actionManageSubscription": "Manage Subscription",
   "@account_actionManageSubscription": {
@@ -335,10 +343,12 @@
   "account_subscriptionEndsOn": "Your subscription will end on {date}",
   "@account_subscriptionEndsOn": {
     "description": "Warning on the subscription card after canceling. date is the formatted end date.",
-    "placeholders": { "date": { "type": "String" } }
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
-
-
   "account_syncSetupEnterPassword": "Please enter your password",
   "@account_syncSetupEnterPassword": {
     "description": "Error under the password field when setting up encrypted sync without a password."
@@ -354,7 +364,11 @@
   "account_syncSetupFailed": "Failed to set up sync: {error}",
   "@account_syncSetupFailed": {
     "description": "Error message when setting up encrypted sync failed. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "account_syncSetupTitle": "Set Up Encrypted Sync",
   "@account_syncSetupTitle": {
@@ -372,21 +386,32 @@
   "@account_fieldConfirmPassword": {
     "description": "Label of the field for typing the password a second time."
   },
-
   "account_failedLoadSnapshots": "Failed to load snapshots: {error}",
   "@account_failedLoadSnapshots": {
     "description": "Error message when the list of stored snapshots could not be loaded. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "account_syncKindStored": "{kind, select, weblibreSettings{Settings stored} geckoUserJs{Gecko Prefs stored} other{Snapshot stored}}",
   "@account_syncKindStored": {
-    "description": "Confirmation after uploading a snapshot. kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.",
-    "placeholders": { "kind": { "type": "String" } }
+    "description": "Confirmation after uploading a snapshot. kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   },
   "account_syncKindSnapshotsTitle": "{kind, select, weblibreSettings{Settings Snapshots} geckoUserJs{Gecko Prefs Snapshots} other{Snapshots}}",
   "@account_syncKindSnapshotsTitle": {
-    "description": "Heading of a list of stored snapshots. kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences (Gecko is the engine's name). Translate each case; keep the case names unchanged.",
-    "placeholders": { "kind": { "type": "String" } }
+    "description": "Heading of a list of stored snapshots. kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences (Gecko is the engine's name). Translate each case; keep the case names unchanged.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   },
   "account_storeCurrentTitle": "Store Current",
   "@account_storeCurrentTitle": {
@@ -394,8 +419,12 @@
   },
   "account_storeCurrentSubtitle": "{kind, select, weblibreSettings{Encrypt and upload the current settings} geckoUserJs{Encrypt and upload the current Gecko prefs} other{Encrypt and upload the current data}}",
   "@account_storeCurrentSubtitle": {
-    "description": "Line under \"Store Current\". kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.",
-    "placeholders": { "kind": { "type": "String" } }
+    "description": "Line under \"Store Current\". kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   },
   "account_noSnapshotsYet": "No snapshots stored yet",
   "@account_noSnapshotsYet": {
@@ -404,12 +433,20 @@
   "account_failedToStore": "Failed to store: {error}",
   "@account_failedToStore": {
     "description": "Error message when uploading a snapshot failed. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "account_syncKindRestored": "{kind, select, weblibreSettings{Settings restored} geckoUserJs{Gecko Prefs restored} other{Snapshot restored}}",
   "@account_syncKindRestored": {
-    "description": "Confirmation after restoring a snapshot. kind selects the kind of data: weblibreSettings is WebLibre's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.",
-    "placeholders": { "kind": { "type": "String" } }
+    "description": "Confirmation after restoring a snapshot. kind selects the kind of data: weblibreSettings is Flux's own settings, geckoUserJs the browser engine preferences. Translate each case; keep the case names unchanged.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
   },
   "account_snapshotNotFound": "Snapshot not found",
   "@account_snapshotNotFound": {
@@ -422,12 +459,20 @@
   "account_failedToRestore": "Failed to restore: {error}",
   "@account_failedToRestore": {
     "description": "Error message when restoring a snapshot failed. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "account_failedUpdateLabel": "Failed to update label: {error}",
   "@account_failedUpdateLabel": {
     "description": "Error message when renaming a snapshot failed. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "account_snapshotDeleted": "Snapshot deleted",
   "@account_snapshotDeleted": {
@@ -436,13 +481,16 @@
   "account_failedToDelete": "Failed to delete: {error}",
   "@account_failedToDelete": {
     "description": "Error message when deleting a stored snapshot failed. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "account_untitledSnapshot": "Untitled",
   "@account_untitledSnapshot": {
     "description": "Fallback name of a snapshot without a label."
   },
-
   "account_metaLabel": "Label",
   "@account_metaLabel": {
     "description": "Label of a snapshot detail row showing its name."
@@ -494,9 +542,12 @@
   "account_deleteSnapshotConfirm": "Are you sure you want to delete {label}?",
   "@account_deleteSnapshotConfirm": {
     "description": "Body of that dialog. label is the snapshot's name in quotes, or \"this snapshot\".",
-    "placeholders": { "label": { "type": "String" } }
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
   },
-
   "account_authNetworkError": "Network error. Please check your connection and try again.",
   "@account_authNetworkError": {
     "description": "Account sign-in error: no network connection."

@@ -12,7 +12,7 @@
   "@appUpdate_appUpdates": {
     "description": "Name of the App updates screen: its title, and the rows in Settings and in the About dialog that open it."
   },
-  "appUpdate_settingsTileSubtitle": "Check for and install new versions of WebLibre",
+  "appUpdate_settingsTileSubtitle": "Check for and install new versions of Flux",
   "@appUpdate_settingsTileSubtitle": {
     "description": "Subtitle of the App updates settings row."
   },
@@ -42,7 +42,7 @@
   "@appUpdate_statusIdle": {
     "description": "Status on the App updates screen when no check for updates has succeeded yet."
   },
-  "appUpdate_statusUpToDate": "WebLibre is up to date",
+  "appUpdate_statusUpToDate": "Flux is up to date",
   "@appUpdate_statusUpToDate": {
     "description": "Status on the App updates screen when the installed version is the newest."
   },
@@ -58,7 +58,7 @@
   },
   "appUpdate_statusChecking": "Checking for updates…",
   "@appUpdate_statusChecking": {
-    "description": "Status while WebLibre checks for a new version."
+    "description": "Status while Flux checks for a new version."
   },
   "appUpdate_statusAvailable": "Version {version} is available",
   "@appUpdate_statusAvailable": {
@@ -140,7 +140,7 @@
   "@appUpdate_statusReadyUnknownVersion": {
     "description": "Status when an update whose version isn't known is ready to install (Google Play)."
   },
-  "appUpdate_statusAwaitingPermission": "Allow WebLibre to install updates",
+  "appUpdate_statusAwaitingPermission": "Allow Flux to install updates",
   "@appUpdate_statusAwaitingPermission": {
     "description": "Status when the update is ready but Android's permission to install apps is missing."
   },
@@ -194,7 +194,7 @@
   },
   "appUpdate_actionAllow": "Allow…",
   "@appUpdate_actionAllow": {
-    "description": "Button that opens Android's settings to allow WebLibre to install updates."
+    "description": "Button that opens Android's settings to allow Flux to install updates."
   },
   "appUpdate_actionContinue": "Continue",
   "@appUpdate_actionContinue": {
@@ -206,7 +206,7 @@
   },
   "appUpdate_actionRestart": "Restart",
   "@appUpdate_actionRestart": {
-    "description": "Button (Google Play builds) that restarts WebLibre to finish installing a downloaded update."
+    "description": "Button (Google Play builds) that restarts Flux to finish installing a downloaded update."
   },
   "appUpdate_actionResetTrust": "Reset and check again",
   "@appUpdate_actionResetTrust": {
@@ -288,7 +288,7 @@
   "@appUpdate_automaticChecksSubtitle": {
     "description": "Explanation under the automatic-check switch."
   },
-  "appUpdate_installedByOther": "This version was installed by {app}. If {app} keeps WebLibre up to date, automatic checks can be turned off here.",
+  "appUpdate_installedByOther": "This version was installed by {app}. If {app} keeps Flux up to date, automatic checks can be turned off here.",
   "@appUpdate_installedByOther": {
     "description": "Informational line on the App updates screen when another app (for example an update manager) installed the current version. {app} is that app's name.",
     "placeholders": {
@@ -318,15 +318,15 @@
   "@appUpdate_failureNetwork": {
     "description": "Error on the App updates screen."
   },
-  "appUpdate_failureRoutingUnavailable": "The connection WebLibre is set to use isn't available, so updates can't be checked.",
+  "appUpdate_failureRoutingUnavailable": "The connection Flux is set to use isn't available, so updates can't be checked.",
   "@appUpdate_failureRoutingUnavailable": {
-    "description": "Error when the configured proxy or Tor connection is not available. WebLibre never falls back to a direct connection."
+    "description": "Error when the configured proxy or Tor connection is not available. Flux never falls back to a direct connection."
   },
   "appUpdate_failureMetadataInvalid": "The update information couldn't be verified.",
   "@appUpdate_failureMetadataInvalid": {
     "description": "Error when the signed update information is invalid."
   },
-  "appUpdate_failureClientTooOld": "This version of WebLibre can't read the current update information. Install the newest version manually.",
+  "appUpdate_failureClientTooOld": "This version of Flux can't read the current update information. Install the newest version manually.",
   "@appUpdate_failureClientTooOld": {
     "description": "Error when the update information uses a newer format than this version understands."
   },
@@ -334,7 +334,7 @@
   "@appUpdate_failureMetadataExpired": {
     "description": "Error when the update information looks expired, usually because the device clock is wrong."
   },
-  "appUpdate_failureMetadataRollback": "The update server sent older information than WebLibre already has.",
+  "appUpdate_failureMetadataRollback": "The update server sent older information than Flux already has.",
   "@appUpdate_failureMetadataRollback": {
     "description": "Error when the update information is older than information accepted before."
   },
@@ -366,13 +366,13 @@
   "@appUpdate_failureApkInvalid": {
     "description": "Error when the downloaded app package fails verification."
   },
-  "appUpdate_failureApkIdentityMismatch": "The downloaded update is for a different build of WebLibre and was deleted.",
+  "appUpdate_failureApkIdentityMismatch": "The downloaded update is for a different build of Flux and was deleted.",
   "@appUpdate_failureApkIdentityMismatch": {
     "description": "Error when the downloaded package is for another build (track, renderer, device type)."
   },
-  "appUpdate_failureSignerUntrusted": "The downloaded update isn't signed by WebLibre and was deleted.",
+  "appUpdate_failureSignerUntrusted": "The downloaded update isn't signed by Flux and was deleted.",
   "@appUpdate_failureSignerUntrusted": {
-    "description": "Error when the downloaded package's signature isn't WebLibre's."
+    "description": "Error when the downloaded package's signature isn't Flux's."
   },
   "appUpdate_failureAuthorizationStale": "The update information has expired. Connect to the internet so it can be checked again before installing.",
   "@appUpdate_failureAuthorizationStale": {
@@ -386,7 +386,7 @@
   "@appUpdate_failureStateCorrupt": {
     "description": "Error when the stored update verification data is damaged. A reset button follows."
   },
-  "appUpdate_failureInstallPermissionDenied": "WebLibre isn't allowed to install updates.",
+  "appUpdate_failureInstallPermissionDenied": "Flux isn't allowed to install updates.",
   "@appUpdate_failureInstallPermissionDenied": {
     "description": "Error when Android's permission to install apps is missing."
   },
@@ -418,7 +418,7 @@
   "@appUpdate_failurePlayNotOwned": {
     "description": "Error on Google Play builds. Google Play is a brand name."
   },
-  "appUpdate_failurePlayUnavailable": "Google Play can't update WebLibre right now.",
+  "appUpdate_failurePlayUnavailable": "Google Play can't update Flux right now.",
   "@appUpdate_failurePlayUnavailable": {
     "description": "Error on Google Play builds."
   },
@@ -454,7 +454,7 @@
   "@appUpdate_menuDotLabel": {
     "description": "Accessibility label of the dot on the browser menu button that marks a pending update."
   },
-  "appUpdate_announcement": "WebLibre {version} is available",
+  "appUpdate_announcement": "Flux {version} is available",
   "@appUpdate_announcement": {
     "description": "Snackbar shown once per version when a new version is found. {version} is a version number.",
     "placeholders": {
@@ -464,7 +464,7 @@
       }
     }
   },
-  "appUpdate_announcementUnknownVersion": "A WebLibre update is available",
+  "appUpdate_announcementUnknownVersion": "A Flux update is available",
   "@appUpdate_announcementUnknownVersion": {
     "description": "Snackbar shown once when an update with unknown version number is found."
   },
@@ -474,7 +474,7 @@
   },
   "appUpdate_updatedTo": "Updated to {version}",
   "@appUpdate_updatedTo": {
-    "description": "Snackbar shown once after WebLibre updated itself. {version} is a version number.",
+    "description": "Snackbar shown once after Flux updated itself. {version} is a version number.",
     "placeholders": {
       "version": {
         "type": "String",
@@ -494,7 +494,7 @@
   "@appUpdate_permissionDialogTitle": {
     "description": "Title of the dialog shown before opening Android's 'Install unknown apps' screen."
   },
-  "appUpdate_permissionDialogBody": "Android needs the “Install unknown apps” permission for WebLibre. It is used only for WebLibre's own verified updates.",
+  "appUpdate_permissionDialogBody": "Android needs the “Install unknown apps” permission for Flux. It is used only for Flux's own verified updates.",
   "@appUpdate_permissionDialogBody": {
     "description": "Body of the permission dialog. 'Install unknown apps' is the name of Android's setting; use the name Android shows in your language."
   },
@@ -506,12 +506,12 @@
   "@appUpdate_installDialogTitle": {
     "description": "Title of the confirmation before installing."
   },
-  "appUpdate_installDialogBody": "Android asks you to confirm the update. WebLibre then closes to install it. Open it again afterwards.",
+  "appUpdate_installDialogBody": "Android asks you to confirm the update. Flux then closes to install it. Open it again afterwards.",
   "@appUpdate_installDialogBody": {
-    "description": "Body of WebLibre's install confirmation when no private tabs are open. Android shows its own confirmation after it."
+    "description": "Body of Flux's install confirmation when no private tabs are open. Android shows its own confirmation after it."
   },
-  "appUpdate_installDialogBodyPrivateTabs": "Android asks you to confirm the update. WebLibre then closes to install it. Open it again afterwards. Private tabs will be closed.",
+  "appUpdate_installDialogBodyPrivateTabs": "Android asks you to confirm the update. Flux then closes to install it. Open it again afterwards. Private tabs will be closed.",
   "@appUpdate_installDialogBodyPrivateTabs": {
-    "description": "Body of WebLibre's install confirmation when private tabs are open: they are lost when the app closes. Android shows its own confirmation after it."
+    "description": "Body of Flux's install confirmation when private tabs are open: they are lost when the app closes. Android shows its own confirmation after it."
   }
 }

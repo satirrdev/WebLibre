@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "rememberedPrompt_dontAskAgain": "Don't ask again",
   "@rememberedPrompt_dontAskAgain": {
     "description": "Checkbox in confirmation dialogs (keep tab, close isolated tabs, close all tabs, start Tor, start a proxy connection). When ticked, the button the user taps next is remembered and the dialog is not shown again."
@@ -9,7 +8,6 @@
   "@rememberedPrompt_dontAskAgainHint": {
     "description": "Small text under the \"Don't ask again\" checkbox, pointing to the Confirmations section in the general settings."
   },
-
   "rememberedPrompt_answerAsk": "Ask",
   "@rememberedPrompt_answerAsk": {
     "description": "Option in the Confirmations settings: show the dialog every time instead of using a remembered answer."
@@ -18,10 +16,9 @@
   "@rememberedPrompt_answerKeep": {
     "description": "Option in the Confirmations settings for a tab opened by another app: keep the tab when going back leaves the app."
   },
-
   "rememberedPrompt_keepExternalTabLabel": "Leaving a tab opened by another app",
   "@rememberedPrompt_keepExternalTabLabel": {
-    "description": "Settings row title. Back on a tab another app opened, once the tab has no earlier page, leaves WebLibre; this sets whether that asks, keeps the tab or discards it."
+    "description": "Settings row title. Back on a tab another app opened, once the tab has no earlier page, leaves Flux; this sets whether that asks, keeps the tab or discards it."
   },
   "rememberedPrompt_keepExternalTabDescription": "When back returns you to the other app, keep the tab, discard it, or ask each time",
   "@rememberedPrompt_keepExternalTabDescription": {
@@ -31,7 +28,6 @@
   "@rememberedPrompt_keepExternalTabKeywords": {
     "description": "Comma-separated search keywords for the settings row about leaving a tab another app opened. Never displayed."
   },
-
   "rememberedPrompt_closeIsolatedTabsLabel": "Ask before closing isolated tabs",
   "@rememberedPrompt_closeIsolatedTabsLabel": {
     "description": "Switch in the Confirmations settings: ask before closing the last tab of an isolated group, which deletes its site data."
@@ -44,7 +40,6 @@
   "@rememberedPrompt_closeIsolatedTabsKeywords": {
     "description": "Comma-separated search keywords for the switch for asking before closing isolated tabs. Never displayed."
   },
-
   "rememberedPrompt_closeAllTabsLabel": "Ask before closing all tabs",
   "@rememberedPrompt_closeAllTabsLabel": {
     "description": "Switch in the Confirmations settings: ask before \"Close all tabs\" in the container menu closes them."
@@ -57,7 +52,6 @@
   "@rememberedPrompt_closeAllTabsKeywords": {
     "description": "Comma-separated search keywords for the switch for asking before closing all tabs. Never displayed."
   },
-
   "rememberedPrompt_startTorLabel": "Ask before starting {torBrand}",
   "@rememberedPrompt_startTorLabel": {
     "description": "Switch in the Confirmations settings: ask before starting Tor when a tab needs it and it is not running. Off, it starts without asking.",
@@ -82,7 +76,6 @@
   "@rememberedPrompt_startTorKeywords": {
     "description": "Comma-separated search keywords for the switch for asking before starting Tor. Never displayed."
   },
-
   "rememberedPrompt_startProxyConnectionLabel": "Ask before starting a proxy connection",
   "@rememberedPrompt_startProxyConnectionLabel": {
     "description": "Switch in the Confirmations settings: ask before starting a container's proxy connection when a tab needs it and it is not running. Off, it starts without asking."
@@ -95,7 +88,6 @@
   "@rememberedPrompt_startProxyConnectionKeywords": {
     "description": "Comma-separated search keywords for the switch for asking before starting a proxy connection. Never displayed."
   },
-
   "rememberedPrompt_sleepTabsLabel": "Ask before putting tabs to sleep",
   "@rememberedPrompt_sleepTabsLabel": {
     "description": "Switch in the Confirmations settings: explain what putting a tab to sleep does, and ask, before doing it. Off, tabs go to sleep without that question; questions about playing media or form results are still asked."

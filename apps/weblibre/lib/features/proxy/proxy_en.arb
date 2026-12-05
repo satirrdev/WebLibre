@@ -93,9 +93,9 @@
   "@proxy_autostartLabel": {
     "description": "Small chip on a proxy that starts automatically with the app. Keep it short."
   },
-  "proxy_autostartTooltip": "Starts with WebLibre",
+  "proxy_autostartTooltip": "Starts with Flux",
   "@proxy_autostartTooltip": {
-    "description": "Tooltip of the autostart chip. WebLibre is the app name."
+    "description": "Tooltip of the autostart chip. Flux is the app name."
   },
   "proxy_egressIpTooltip": "Egress IP {ip}",
   "@proxy_egressIpTooltip": {
@@ -135,7 +135,9 @@
   "@proxy_latencyHttpStatusTooltip": {
     "description": "Tooltip of the connection test result. Explains that the number is the time a web request took to reach host (the test site) through the proxy and come back — longer than the latency of the proxy tunnel itself. statusCode is the HTTP status number (e.g. 200); ms is milliseconds.",
     "placeholders": {
-      "host": { "type": "String" },
+      "host": {
+        "type": "String"
+      },
       "statusCode": {
         "type": "int"
       },
@@ -159,7 +161,14 @@
   "proxy_sharedPrivateKeyWarning": "Saved. {count, plural, =1{{names} uses the same private key.} other{{names} use the same private key.}} A WireGuard server treats profiles sharing a key as one client, so running them at the same time makes them cut each other off.",
   "@proxy_sharedPrivateKeyWarning": {
     "description": "Warning after saving a WireGuard profile whose private key another profile also uses. names is a comma-separated list of those profiles' names, count how many there are. The profile is saved anyway.",
-    "placeholders": { "count": { "type": "int" }, "names": { "type": "String" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "proxy_connectionStarting": "Starting…",
   "@proxy_connectionStarting": {
@@ -177,12 +186,26 @@
   "proxy_profileCouldNotStart": "{name} could not start: {reason}",
   "@proxy_profileCouldNotStart": {
     "description": "Error when starting proxies failed because of one profile. name is the profile's name, reason sing-box's technical explanation, usually English (for example \"resolve endpoint domain for peer[0]: lookup vpn.example.com: no such host\").",
-    "placeholders": { "name": { "type": "String" }, "reason": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "proxy_profileRejected": "{name} cannot be used: {reason}",
   "@proxy_profileRejected": {
     "description": "Error when a proxy profile was left out of a start because sing-box refuses its configuration. name is the profile's name, reason sing-box's technical explanation, usually English (for example \"decode private key: illegal base64 data\"). One line per refused profile.",
-    "placeholders": { "name": { "type": "String" }, "reason": { "type": "String" } }
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
   },
   "proxy_stopProxyFailed": "Failed to stop proxy: {error}",
   "@proxy_stopProxyFailed": {
@@ -306,9 +329,9 @@
   "@proxy_addMenuTip": {
     "description": "Tip at the bottom of the new-profile editor pointing to other ways to add a profile."
   },
-  "proxy_wireGuardTrademarkDisclaimer": "{brand} is a registered trademark of Jason A. Donenfeld; all rights reserved. WebLibre is not endorsed or sponsored by, or affiliated with, Jason A. Donenfeld.",
+  "proxy_wireGuardTrademarkDisclaimer": "{brand} is a registered trademark of Jason A. Donenfeld; all rights reserved. Flux is not endorsed or sponsored by, or affiliated with, Jason A. Donenfeld.",
   "@proxy_wireGuardTrademarkDisclaimer": {
-    "description": "Legal trademark notice. brand is \"WireGuard®\"; Jason A. Donenfeld is a person's name; WebLibre is the app name. Keep the legal meaning exact.",
+    "description": "Legal trademark notice. brand is \"WireGuard®\"; Jason A. Donenfeld is a person's name; Flux is the app name. Keep the legal meaning exact.",
     "placeholders": {
       "brand": {
         "type": "String"
@@ -353,9 +376,9 @@
   "@proxy_startAutomaticallyTitle": {
     "description": "Switch in the proxy editor: connect this proxy when the app starts."
   },
-  "proxy_startAutomaticallySubtitle": "Connect this profile when WebLibre starts, so tabs using it are ready without a prompt",
+  "proxy_startAutomaticallySubtitle": "Connect this profile when Flux starts, so tabs using it are ready without a prompt",
   "@proxy_startAutomaticallySubtitle": {
-    "description": "Explanation under that switch. WebLibre is the app name."
+    "description": "Explanation under that switch. Flux is the app name."
   },
   "proxy_dnsOverrideExplanation": "Resolve names through a DNS server reachable over this connection (e.g., an internal DoH server behind a corporate {brand} tunnel). Leave this off to use automatic DNS handling.",
   "@proxy_dnsOverrideExplanation": {
@@ -578,22 +601,41 @@
   "proxy_importedProfilesSkipped": "{count, plural, =1{Imported 1 profile.} other{Imported {count} profiles.}} {skipped, plural, =1{1 proxy in the config could not be used.} other{{skipped} proxies in the config could not be used.}}",
   "@proxy_importedProfilesSkipped": {
     "description": "Confirmation after importing a sing-box config holding several proxies, some of which were invalid and left out. count is the number imported, skipped the number left out.",
-    "placeholders": { "count": { "type": "int" }, "skipped": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
   },
   "proxy_importNoUsableProfiles": "{count, plural, =1{The proxy in this config could not be used.} other{None of the {count} proxies in this config could be used.}}",
   "@proxy_importNoUsableProfiles": {
     "description": "Error after importing a sing-box config in which no proxy was valid. count is how many proxies it held.",
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "proxy_importFileUnreadable": "The file could not be read: {error}",
   "@proxy_importFileUnreadable": {
     "description": "Error when a proxy import file could not be read. error is technical error text, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importInvalidJson": "This is not valid JSON: {error}",
   "@proxy_importInvalidJson": {
     "description": "Error when pasted text or a file meant as sing-box JSON is not JSON at all. error is the parser's technical message, usually English.",
-    "placeholders": { "error": { "type": "String" } }
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importNotJsonObject": "Expected a sing-box JSON object.",
   "@proxy_importNotJsonObject": {
@@ -606,9 +648,13 @@
   "proxy_importNotAList": "\"{key}\" in a sing-box config must be a list.",
   "@proxy_importNotAList": {
     "description": "Error when a sing-box config key that must hold a list holds something else. key is the sing-box config key (\"outbounds\" or \"endpoints\"), untranslated.",
-    "placeholders": { "key": { "type": "String" } }
+    "placeholders": {
+      "key": {
+        "type": "String"
+      }
+    }
   },
-  "proxy_importNoImportableProxy": "This sing-box config has no proxy WebLibre can import.",
+  "proxy_importNoImportableProxy": "This sing-box config has no proxy Flux can import.",
   "@proxy_importNoImportableProxy": {
     "description": "Error when an imported sing-box config contains only entries that are not proxies (direct, block, DNS and the like)."
   },
@@ -619,77 +665,149 @@
   "proxy_importUnsupportedType": "Outbound type \"{type}\" has no form. Use Custom Outbound JSON instead.",
   "@proxy_importUnsupportedType": {
     "description": "Error when an imported sing-box outbound is of a type the proxy editor has no form for. type is the sing-box outbound type, untranslated. \"Custom Outbound JSON\" names the profile type for raw JSON in the editor.",
-    "placeholders": { "type": { "type": "String" } }
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
   },
-  "proxy_importDetourThroughOtherOutbound": "This proxy connects through \"{tag}\", another outbound of its config. WebLibre cannot chain proxies, and connecting to it directly would show it your IP address.",
+  "proxy_importDetourThroughOtherOutbound": "This proxy connects through \"{tag}\", another outbound of its config. Flux cannot chain proxies, and connecting to it directly would show it your IP address.",
   "@proxy_importDetourThroughOtherOutbound": {
     "description": "Error when an imported sing-box outbound dials through another outbound of the same config (its \"detour\"). tag is that outbound's tag from the config, untranslated. Explains why it is not imported without the chain: the server would see the device's real IP address.",
-    "placeholders": { "tag": { "type": "String" } }
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
   },
-  "proxy_importUnresolvedDetour": "This proxy connects through \"{tag}\", which is defined elsewhere in its config. Import the whole config so WebLibre can check what \"{tag}\" does.",
+  "proxy_importUnresolvedDetour": "This proxy connects through \"{tag}\", which is defined elsewhere in its config. Import the whole config so Flux can check what \"{tag}\" does.",
   "@proxy_importUnresolvedDetour": {
     "description": "Error when a single sing-box outbound is imported on its own and dials through another outbound (its \"detour\") that is not part of what was imported. tag is that outbound's tag, untranslated. Asks for the whole config instead, since only that says whether the detour is safe to drop.",
-    "placeholders": { "tag": { "type": "String" } }
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importEndpointWithoutPeers": "The {brand} endpoint has no peers.",
   "@proxy_importEndpointWithoutPeers": {
     "description": "Error when an imported sing-box WireGuard endpoint lists no peer to connect to. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importEndpointWithSeveralPeers": "{count, plural, other{The {brand} endpoint has {count} peers. A profile connects to one peer; import each peer as its own profile.}}",
   "@proxy_importEndpointWithSeveralPeers": {
     "description": "Error when an imported sing-box WireGuard endpoint lists several peers. count is how many (always 2 or more). brand is \"WireGuard\", untranslated.",
-    "placeholders": { "count": { "type": "int" }, "brand": { "type": "String" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importPeerNotObject": "A {brand} peer in this config is not a JSON object.",
   "@proxy_importPeerNotObject": {
     "description": "Error when a peer of an imported sing-box WireGuard endpoint is malformed. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardMissingSections": "A {brand} config needs an [Interface] and a [Peer] section.",
   "@proxy_importWireguardMissingSections": {
     "description": "Error when an imported WireGuard config file lacks one of its two sections. [Interface] and [Peer] are WireGuard config syntax and stay untranslated. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardSeveralInterfaces": "This {brand} config has more than one [Interface] section.",
   "@proxy_importWireguardSeveralInterfaces": {
     "description": "Error when an imported WireGuard config file has several [Interface] sections. [Interface] is WireGuard config syntax, untranslated. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardSeveralPeers": "{count, plural, other{This {brand} config has {count} [Peer] sections. A profile connects to one peer; split the config into one file per peer.}}",
   "@proxy_importWireguardSeveralPeers": {
     "description": "Error when an imported WireGuard config file has several [Peer] sections. count is how many (always 2 or more). [Peer] is WireGuard config syntax, untranslated. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "count": { "type": "int" }, "brand": { "type": "String" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardEmptySection": "This {brand} config has a section without a name.",
   "@proxy_importWireguardEmptySection": {
     "description": "Error when an imported WireGuard config file has an empty section header \"[]\". brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardEntryOutsideSection": "Every line of a {brand} config has to be inside a section.",
   "@proxy_importWireguardEntryOutsideSection": {
     "description": "Error when an imported WireGuard config file has a setting before its first section header. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardInvalidLine": "This line of the {brand} config is not valid: {line}",
   "@proxy_importWireguardInvalidLine": {
     "description": "Error when a line of an imported WireGuard config file is not a \"Key = Value\" setting. line is the offending line as written. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" }, "line": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      },
+      "line": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importWireguardInvalidEndpoint": "The {brand} endpoint has to be host:port.",
   "@proxy_importWireguardInvalidEndpoint": {
     "description": "Error when the Endpoint of an imported WireGuard config is not a host and port. \"host:port\" is technical notation, untranslated. brand is \"WireGuard\", untranslated.",
-    "placeholders": { "brand": { "type": "String" } }
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importNoteExtraDnsServers": "This connection resolves names through {used}. Also in the config, but not used: {dropped}.",
   "@proxy_importNoteExtraDnsServers": {
     "description": "Note shown above the editor after importing a WireGuard config that lists several DNS servers, and under the proxy's name after importing several proxies at once; a profile uses only the first. used is that server, dropped a comma-separated list of the others.",
-    "placeholders": { "used": { "type": "String" }, "dropped": { "type": "String" } }
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "dropped": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importNoteSplitTunnel": "Only these addresses go through this tunnel: {ranges}. Other sites cannot be reached through this connection.",
   "@proxy_importNoteSplitTunnel": {
     "description": "Note shown above the editor after importing a WireGuard config whose AllowedIPs cover only part of the internet, and under the proxy's name after importing several proxies at once. ranges is a comma-separated list of address ranges.",
-    "placeholders": { "ranges": { "type": "String" } }
+    "placeholders": {
+      "ranges": {
+        "type": "String"
+      }
+    }
   },
   "proxy_importProfilesCount": "{count, plural, =1{Import 1 profile} other{Import {count} profiles}}",
   "@proxy_importProfilesCount": {
@@ -1342,7 +1460,11 @@
   "proxy_fieldErrorWireguardKey": "{field} is not a WireGuard key. It should be 44 characters ending in \"=\".",
   "@proxy_fieldErrorWireguardKey": {
     "description": "Validation error for a WireGuard key field (private, public or pre-shared key) whose value is not a valid key. field is the field name.",
-    "placeholders": { "field": { "type": "String" } }
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
   },
   "proxy_fieldErrorNotBoolean": "{field} must be true or false.",
   "@proxy_fieldErrorNotBoolean": {
@@ -1410,7 +1532,11 @@
   "proxy_tabNotRoutedByContainer": "Not routed by container \"{container}\"",
   "@proxy_tabNotRoutedByContainer": {
     "description": "Summary line when this tab's storage differs from its container's, so the container's route does not apply. container is the container's name. Shown in the browser menu's connection group and in the site information sheet.",
-    "placeholders": { "container": { "type": "String" } }
+    "placeholders": {
+      "container": {
+        "type": "String"
+      }
+    }
   },
   "proxy_tabNotRoutedByTabContainer": "Not routed by this tab's container",
   "@proxy_tabNotRoutedByTabContainer": {
@@ -1427,12 +1553,20 @@
   "proxy_tabRoutingBlockedNotRunning": "Blocked — {proxyTitle} is not running",
   "@proxy_tabRoutingBlockedNotRunning": {
     "description": "Summary line when the tab's traffic is blocked because its proxy is off. proxyTitle is the proxy's name. Shown in the browser menu's connection group and in the site information sheet.",
-    "placeholders": { "proxyTitle": { "type": "String" } }
+    "placeholders": {
+      "proxyTitle": {
+        "type": "String"
+      }
+    }
   },
   "proxy_tabRoutingVia": "This tab: {proxyTitle}",
   "@proxy_tabRoutingVia": {
     "description": "Summary line: this tab's traffic goes through a proxy. proxyTitle is the proxy's name. Shown in the browser menu's connection group and in the site information sheet.",
-    "placeholders": { "proxyTitle": { "type": "String" } }
+    "placeholders": {
+      "proxyTitle": {
+        "type": "String"
+      }
+    }
   },
   "proxy_tabRoutingDirect": "This tab: direct connection",
   "@proxy_tabRoutingDirect": {

@@ -1,6 +1,5 @@
 {
   "@@locale": "en",
-
   "browserActions_categoryNavigation": "Navigation",
   "@browserActions_categoryNavigation": {
     "description": "Heading of a group of browser actions (moving between pages) in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions."
@@ -25,7 +24,6 @@
   "@browserActions_categoryApp": {
     "description": "Heading of a group of browser actions (app-level actions such as quitting) in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions."
   },
-
   "browserActions_focusAddressBarTitle": "Address Bar",
   "@browserActions_focusAddressBarTitle": {
     "description": "Name of the browser action that puts the cursor in the address field to type a web address or search, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
@@ -82,7 +80,6 @@
   "@browserActions_hardReloadDescription": {
     "description": "Explanation under that browser action's name in the action lists: it reloads the page ignoring cached copies."
   },
-
   "browserActions_scrollTopTitle": "Scroll to Top",
   "@browserActions_scrollTopTitle": {
     "description": "Name of the browser action that scrolls to the top of the page, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
@@ -115,7 +112,6 @@
   "@browserActions_pageDownDescription": {
     "description": "Explanation under that browser action's name in the action lists: it scrolls down by one screen height."
   },
-
   "browserActions_newTabTitle": "New Tab",
   "@browserActions_newTabTitle": {
     "description": "Name of the browser action that opens a new tab, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
@@ -372,7 +368,6 @@
   "@browserActions_previousContainerDescription": {
     "description": "Explanation under that browser action's name in the action lists: it switches to the previous container (a separate browsing identity with its own tabs)."
   },
-
   "browserActions_toggleReaderModeTitle": "Reader Mode",
   "@browserActions_toggleReaderModeTitle": {
     "description": "Name of the browser action that turns reader mode (simplified, easy-to-read text) on or off, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
@@ -545,7 +540,6 @@
   "@browserActions_showBrowserMenuDescription": {
     "description": "Explanation under that browser action's name in the action lists: it opens the browser menu (the one behind the three-dot button)."
   },
-
   "browserActions_showHomeTitle": "Home",
   "@browserActions_showHomeTitle": {
     "description": "Name of the browser action that opens the home screen, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
@@ -618,7 +612,6 @@
   "@browserActions_showKeyboardShortcutsDescription": {
     "description": "Explanation under that browser action's name in the action lists: it shows the list of keyboard shortcuts."
   },
-
   "browserActions_toggleTabBarTitle": "Hide / Show Tab Bar",
   "@browserActions_toggleTabBarTitle": {
     "description": "Name of the browser action that hides the tab bar, or shows it again, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
@@ -647,19 +640,18 @@
   "@browserActions_moveToBackgroundTitle": {
     "description": "Name of the browser action that sends the app to the background, like pressing the Home button, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
   },
-  "browserActions_moveToBackgroundDescription": "Send WebLibre to the background",
+  "browserActions_moveToBackgroundDescription": "Send Flux to the background",
   "@browserActions_moveToBackgroundDescription": {
-    "description": "Explanation under that browser action's name in the action lists: it sends the app to the background, like pressing the Home button. WebLibre is the app name."
+    "description": "Explanation under that browser action's name in the action lists: it sends the app to the background, like pressing the Home button. Flux is the app name."
   },
   "browserActions_quitBrowserTitle": "Quit",
   "@browserActions_quitBrowserTitle": {
     "description": "Name of the browser action that closes all tabs and exits the app, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and as the name of the toolbar button that does the same. Keep it short."
   },
-  "browserActions_quitBrowserDescription": "Close all tabs and quit WebLibre",
+  "browserActions_quitBrowserDescription": "Close all tabs and quit Flux",
   "@browserActions_quitBrowserDescription": {
-    "description": "Explanation under that browser action's name in the action lists: it closes all tabs and exits the app. WebLibre is the app name."
+    "description": "Explanation under that browser action's name in the action lists: it closes all tabs and exits the app. Flux is the app name."
   },
-
   "browserActions_categoryCreate": "Create",
   "@browserActions_categoryCreate": {
     "description": "Heading of a group of browser actions that create something new (a container, a bookmark folder, a profile, ...) in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions."
@@ -770,11 +762,11 @@
   },
   "browserActions_showAboutTitle": "About",
   "@browserActions_showAboutTitle": {
-    "description": "Name of the browser action that opens the About screen. WebLibre is the app name, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and in the Actions section of the search screen. Keep it short."
+    "description": "Name of the browser action that opens the About screen. Flux is the app name, shown in the lists for assigning keyboard shortcuts, drawn gestures and swipe or long-press actions, and in the Actions section of the search screen. Keep it short."
   },
-  "browserActions_showAboutDescription": "About WebLibre",
+  "browserActions_showAboutDescription": "About Flux",
   "@browserActions_showAboutDescription": {
-    "description": "Explanation under that browser action's name in the action lists: it opens the About screen. WebLibre is the app name."
+    "description": "Explanation under that browser action's name in the action lists: it opens the About screen. Flux is the app name."
   },
   "browserActions_newContainerTitle": "New Container",
   "@browserActions_newContainerTitle": {
@@ -832,7 +824,6 @@
   "@browserActions_backupProfileDescription": {
     "description": "Explanation under that browser action's name in the action lists: it starts backing up the current browser profile."
   },
-
   "browserActions_toggleBookmarkKeywords": "favorite, save page, star",
   "@browserActions_toggleBookmarkKeywords": {
     "description": "Comma-separated search terms for this browser action in the search screen's Actions section. Not displayed; include synonyms users might type."

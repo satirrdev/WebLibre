@@ -29,17 +29,17 @@
   "@startup_haltMaintenanceTitle": {
     "description": "Heading of the startup screen shown when a profile backup, restore or deletion from a previous session did not finish."
   },
-  "startup_haltMaintenanceBody": "A backup, restore or deletion from an earlier run did not finish. WebLibre must finish it before any profile can open.",
+  "startup_haltMaintenanceBody": "A backup, restore or deletion from an earlier run did not finish. Flux must finish it before any profile can open.",
   "@startup_haltMaintenanceBody": {
-    "description": "Body of that startup screen. WebLibre is the app name."
+    "description": "Body of that startup screen. Flux is the app name."
   },
   "startup_haltUnavailableTitle": "Startup is not ready",
   "@startup_haltUnavailableTitle": {
     "description": "Heading of the startup screen shown when the app cannot choose a profile yet and must restart."
   },
-  "startup_haltUnavailableBody": "WebLibre needs to restart before it can choose a profile. {reopenToContinue}",
+  "startup_haltUnavailableBody": "Flux needs to restart before it can choose a profile. {reopenToContinue}",
   "@startup_haltUnavailableBody": {
-    "description": "Body of that startup screen. reopenToContinue is the sentence \"Close WebLibre and open it again.\"",
+    "description": "Body of that startup screen. reopenToContinue is the sentence \"Close Flux and open it again.\"",
     "placeholders": {
       "reopenToContinue": {
         "type": "String"
@@ -50,7 +50,7 @@
   "@startup_haltProfileAccessBusyTitle": {
     "description": "Heading of the startup screen shown when the chosen profile is still being used by a background task."
   },
-  "startup_haltProfileAccessBusyBody": "Another WebLibre task is still using this profile. Try again in a moment.",
+  "startup_haltProfileAccessBusyBody": "Another Flux task is still using this profile. Try again in a moment.",
   "@startup_haltProfileAccessBusyBody": {
     "description": "Body of that startup screen."
   },
@@ -58,7 +58,7 @@
   "@startup_haltNoProfileTitle": {
     "description": "Heading of the startup screen shown when no browser profile can be opened or created."
   },
-  "startup_haltNoProfileBody": "WebLibre could not read an existing profile or create a new one. Storage may be full or unavailable.",
+  "startup_haltNoProfileBody": "Flux could not read an existing profile or create a new one. Storage may be full or unavailable.",
   "@startup_haltNoProfileBody": {
     "description": "Body of that startup screen: probably a storage problem."
   },
@@ -66,9 +66,9 @@
   "@startup_haltArbitrationFailedTitle": {
     "description": "Heading of the startup screen shown when the app cannot safely decide which profile to open."
   },
-  "startup_haltArbitrationFailedBody": "WebLibre will not guess which profile to use. {reopenToContinue}",
+  "startup_haltArbitrationFailedBody": "Flux will not guess which profile to use. {reopenToContinue}",
   "@startup_haltArbitrationFailedBody": {
-    "description": "Body of that startup screen. reopenToContinue is the sentence \"Close WebLibre and open it again.\"",
+    "description": "Body of that startup screen. reopenToContinue is the sentence \"Close Flux and open it again.\"",
     "placeholders": {
       "reopenToContinue": {
         "type": "String"
@@ -83,9 +83,9 @@
   "@startup_tryingAgain": {
     "description": "Label of the retry button on a startup problem screen while the retry is running."
   },
-  "startup_closeWebLibre": "Close WebLibre",
+  "startup_closeWebLibre": "Close Flux",
   "@startup_closeWebLibre": {
-    "description": "Button on a startup problem screen that closes the app. WebLibre is the app name."
+    "description": "Button on a startup problem screen that closes the app. Flux is the app name."
   },
   "startup_technicalDetails": "Technical details",
   "@startup_technicalDetails": {
@@ -99,7 +99,7 @@
   "@startup_maintenanceFinishingInterrupted": {
     "description": "Progress text on the profile maintenance screen while the app completes a backup, restore or deletion that was interrupted by a restart."
   },
-  "startup_maintenanceNotRunnableUnsupported": "This task was created by a newer version of WebLibre and cannot run here.",
+  "startup_maintenanceNotRunnableUnsupported": "This task was created by a newer version of Flux and cannot run here.",
   "@startup_maintenanceNotRunnableUnsupported": {
     "description": "Reason shown when a pending profile task cannot be run: a newer app version created it."
   },
@@ -111,11 +111,11 @@
   "@startup_maintenanceNotRunnableNoBackupFile": {
     "description": "Reason shown when a pending profile restore cannot be run: the backup file to restore is unknown."
   },
-  "startup_maintenanceNotRunnableRestoreHere": "WebLibre cannot restore from this startup screen.",
+  "startup_maintenanceNotRunnableRestoreHere": "Flux cannot restore from this startup screen.",
   "@startup_maintenanceNotRunnableRestoreHere": {
     "description": "Reason shown when a pending restore cannot be run from the startup maintenance screen."
   },
-  "startup_maintenanceNotRunnableDeleteHere": "WebLibre cannot delete a profile from this startup screen.",
+  "startup_maintenanceNotRunnableDeleteHere": "Flux cannot delete a profile from this startup screen.",
   "@startup_maintenanceNotRunnableDeleteHere": {
     "description": "Reason shown when a pending profile deletion cannot be run from the startup maintenance screen."
   },
@@ -139,9 +139,9 @@
   "@startup_maintenanceTaskDidNotFinish": {
     "description": "Generic result message when a profile backup, restore or deletion failed without a more specific reason."
   },
-  "startup_maintenanceLeaseLost": "WebLibre can no longer safely work on this profile. {nothingChanged} {reopenToContinue}",
+  "startup_maintenanceLeaseLost": "Flux can no longer safely work on this profile. {nothingChanged} {reopenToContinue}",
   "@startup_maintenanceLeaseLost": {
-    "description": "Error message when the profile task had to stop because another part of the app took over the profile. nothingChanged is \"Nothing has been changed.\"; reopenToContinue is \"Close WebLibre and open it again.\"",
+    "description": "Error message when the profile task had to stop because another part of the app took over the profile. nothingChanged is \"Nothing has been changed.\"; reopenToContinue is \"Close Flux and open it again.\"",
     "placeholders": {
       "nothingChanged": {
         "type": "String"
@@ -164,7 +164,7 @@
   "@startup_maintenanceEvidenceDiscarded": {
     "description": "Result message after the user discarded the leftover record of an interrupted profile task."
   },
-  "startup_maintenanceEvidenceDiscardedKept": "The interrupted record was discarded. WebLibre could not tell which profile the saved data belonged to, so it kept the saved data on the device rather than removing it.",
+  "startup_maintenanceEvidenceDiscardedKept": "The interrupted record was discarded. Flux could not tell which profile the saved data belonged to, so it kept the saved data on the device rather than removing it.",
   "@startup_maintenanceEvidenceDiscardedKept": {
     "description": "Result message after discarding that record, when saved profile data of unknown ownership was kept on the device."
   },
@@ -195,7 +195,7 @@
       }
     }
   },
-  "startup_maintenanceUnsupportedArchiveVersion": "This backup file was created by a newer version of WebLibre and cannot be read here. {nothingChanged}",
+  "startup_maintenanceUnsupportedArchiveVersion": "This backup file was created by a newer version of Flux and cannot be read here. {nothingChanged}",
   "@startup_maintenanceUnsupportedArchiveVersion": {
     "description": "Error message when the backup file comes from a newer app version. nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -249,7 +249,7 @@
       }
     }
   },
-  "startup_maintenanceBackupFolderFull": "There's no space left where the backup folder is stored. Free up space there and try again, or open WebLibre and start a new backup to another folder. {nothingChanged}",
+  "startup_maintenanceBackupFolderFull": "There's no space left where the backup folder is stored. Free up space there and try again, or open Flux and start a new backup to another folder. {nothingChanged}",
   "@startup_maintenanceBackupFolderFull": {
     "description": "Error message when a backup failed because the storage holding the chosen backup folder (for example an SD card) is full. The folder itself is fine and stays chosen; the app's own storage is not the problem. nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -258,7 +258,7 @@
       }
     }
   },
-  "startup_maintenanceBackupFolderTooSmall": "The backup needs about {required}, but only {free} is free where the backup folder is stored. Free up space there and try again, or open WebLibre and start a new backup to another folder. {nothingChanged}",
+  "startup_maintenanceBackupFolderTooSmall": "The backup needs about {required}, but only {free} is free where the backup folder is stored. Free up space there and try again, or open Flux and start a new backup to another folder. {nothingChanged}",
   "@startup_maintenanceBackupFolderTooSmall": {
     "description": "Error message when a backup failed because the storage holding the chosen backup folder (for example an SD card) has some space left, but not enough for this backup. The folder itself is fine and stays chosen. required and free are formatted sizes such as \"1.2 GB\"; nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -273,7 +273,7 @@
       }
     }
   },
-  "startup_maintenanceBackupFolderUnresponsive": "The backup folder's storage didn't respond. Make sure it's available (connected, or online for a cloud folder) and try again, or open WebLibre and start a new backup to another folder. {nothingChanged}",
+  "startup_maintenanceBackupFolderUnresponsive": "The backup folder's storage didn't respond. Make sure it's available (connected, or online for a cloud folder) and try again, or open Flux and start a new backup to another folder. {nothingChanged}",
   "@startup_maintenanceBackupFolderUnresponsive": {
     "description": "Error message when a backup was stopped because the storage holding the backup folder (a cloud drive, a USB stick) did not answer a test write in time. The folder stays chosen. nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -282,7 +282,7 @@
       }
     }
   },
-  "startup_maintenanceBackupIncomplete": "The backup folder didn't receive the whole backup, so it wasn't kept. Try again. If it keeps happening, open WebLibre and start a new backup to another folder. {nothingChanged}",
+  "startup_maintenanceBackupIncomplete": "The backup folder didn't receive the whole backup, so it wasn't kept. Try again. If it keeps happening, open Flux and start a new backup to another folder. {nothingChanged}",
   "@startup_maintenanceBackupIncomplete": {
     "description": "Error message when the backup was copied into its folder but the folder reported holding fewer bytes than were sent, so the incomplete file was removed. The folder stays chosen. nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -291,7 +291,7 @@
       }
     }
   },
-  "startup_maintenanceBackupWriteFailed": "The backup couldn't be written to the folder. The folder stays chosen. Try again, and if it keeps failing, open WebLibre and start a new backup to another folder. {nothingChanged}",
+  "startup_maintenanceBackupWriteFailed": "The backup couldn't be written to the folder. The folder stays chosen. Try again, and if it keeps failing, open Flux and start a new backup to another folder. {nothingChanged}",
   "@startup_maintenanceBackupWriteFailed": {
     "description": "Error message when writing the backup into its folder failed for a reason that does not blame the folder (the storage app crashed, an unrecognised error). Not \"choose the folder again\": the folder is fine. nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -300,7 +300,7 @@
       }
     }
   },
-  "startup_maintenanceBackupWriteFailedDetail": "The backup couldn't be written to the folder ({detail}). The folder stays chosen. Try again, and if it keeps failing, open WebLibre and start a new backup to another folder. {nothingChanged}",
+  "startup_maintenanceBackupWriteFailedDetail": "The backup couldn't be written to the folder ({detail}). The folder stays chosen. Try again, and if it keeps failing, open Flux and start a new backup to another folder. {nothingChanged}",
   "@startup_maintenanceBackupWriteFailedDetail": {
     "description": "Same as startup_maintenanceBackupWriteFailed, with the storage app's own error message. detail is untranslated technical text, usually English, kept for bug reports; nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -312,7 +312,7 @@
       }
     }
   },
-  "startup_maintenanceBackupArchiveUnreadable": "The finished backup couldn't be read back from WebLibre's own storage to copy it to the folder. Try again. {nothingChanged}",
+  "startup_maintenanceBackupArchiveUnreadable": "The finished backup couldn't be read back from Flux's own storage to copy it to the folder. Try again. {nothingChanged}",
   "@startup_maintenanceBackupArchiveUnreadable": {
     "description": "Error message when the packed backup file in the app's own storage could not be read while copying it into the backup folder. Neither the folder nor its storage is the problem. nothingChanged is \"Nothing has been changed.\"",
     "placeholders": {
@@ -357,15 +357,15 @@
   "@startup_maintenanceHeadline": {
     "description": "Heading of the startup screen for pending profile backups, restores and deletions."
   },
-  "startup_maintenanceMustFinish": "This task must finish before any profile can open. WebLibre keeps the profile closed while it works.",
+  "startup_maintenanceMustFinish": "This task must finish before any profile can open. Flux keeps the profile closed while it works.",
   "@startup_maintenanceMustFinish": {
-    "description": "Line under the maintenance heading while a task is pending. WebLibre is the app name."
+    "description": "Line under the maintenance heading while a task is pending. Flux is the app name."
   },
   "startup_maintenanceNothingLeft": "Nothing is left to finish.",
   "@startup_maintenanceNothingLeft": {
     "description": "Line under the maintenance heading when all pending tasks are done."
   },
-  "startup_maintenanceCannotReadRecord": "WebLibre found interrupted profile work, but cannot read its record.",
+  "startup_maintenanceCannotReadRecord": "Flux found interrupted profile work, but cannot read its record.",
   "@startup_maintenanceCannotReadRecord": {
     "description": "Line under the maintenance heading when interrupted work was found but its record is unreadable."
   },
@@ -405,15 +405,15 @@
   "@startup_maintenanceDiscardAndContinueNoTasks": {
     "description": "Same button as the previous one, shown when no task is listed but an unreadable record remains. Same wording."
   },
-  "startup_maintenanceOpenWebLibreRetry": "Open WebLibre",
+  "startup_maintenanceOpenWebLibreRetry": "Open Flux",
   "@startup_maintenanceOpenWebLibreRetry": {
-    "description": "Secondary button after a failed profile task: leave the maintenance screen and open the browser anyway. WebLibre is the app name."
+    "description": "Secondary button after a failed profile task: leave the maintenance screen and open the browser anyway. Flux is the app name."
   },
-  "startup_maintenanceOpenWebLibre": "Open WebLibre",
+  "startup_maintenanceOpenWebLibre": "Open Flux",
   "@startup_maintenanceOpenWebLibre": {
-    "description": "Button after all profile tasks are done: continue into the browser. WebLibre is the app name."
+    "description": "Button after all profile tasks are done: continue into the browser. Flux is the app name."
   },
-  "startup_maintenanceTakesSeveralMinutes": "This can take several minutes. Keep WebLibre open.",
+  "startup_maintenanceTakesSeveralMinutes": "This can take several minutes. Keep Flux open.",
   "@startup_maintenanceTakesSeveralMinutes": {
     "description": "Note under the progress text while a profile task runs."
   },
@@ -433,7 +433,7 @@
   "@startup_maintenanceInterruptedFinishFailed": {
     "description": "Note on an interrupted task whose completion attempt also failed."
   },
-  "startup_maintenanceInterruptedUnreadable": "This was interrupted after it started, and WebLibre cannot read what it was doing. It cannot be run again until that record is dealt with.",
+  "startup_maintenanceInterruptedUnreadable": "This was interrupted after it started, and Flux cannot read what it was doing. It cannot be run again until that record is dealt with.",
   "@startup_maintenanceInterruptedUnreadable": {
     "description": "Note on an interrupted task whose record cannot be read."
   },
@@ -441,7 +441,7 @@
   "@startup_maintenanceDiscardDialogTitle": {
     "description": "Title of the confirmation dialog before discarding the record of an interrupted profile task."
   },
-  "startup_maintenanceDiscardDialogContent": "WebLibre cannot read what a backup, restore or deletion was doing when it stopped. Discarding the record lets the browser open again, but a profile that was being replaced may need to be checked afterward.\n\nIf the profile is missing, WebLibre restores the data it saved before replacing it. If the profile is present, WebLibre removes that saved data. If WebLibre cannot tell which profile the saved data belongs to, it keeps the data rather than removing it.",
+  "startup_maintenanceDiscardDialogContent": "Flux cannot read what a backup, restore or deletion was doing when it stopped. Discarding the record lets the browser open again, but a profile that was being replaced may need to be checked afterward.\n\nIf the profile is missing, Flux restores the data it saved before replacing it. If the profile is present, Flux removes that saved data. If Flux cannot tell which profile the saved data belongs to, it keeps the data rather than removing it.",
   "@startup_maintenanceDiscardDialogContent": {
     "description": "Body of that dialog explaining what happens to data saved during an interrupted profile replacement. Keep the blank line (\\n\\n)."
   },
@@ -472,7 +472,7 @@
   },
   "startup_maintenanceBackupConsequence": "Writes an encrypted backup file of this profile, including its {secretDataDescription}.",
   "@startup_maintenanceBackupConsequence": {
-    "description": "Explanation under a pending backup task. secretDataDescription is a lowercase list such as \"WebLibre account sign-in, sync setup and proxy details\".",
+    "description": "Explanation under a pending backup task. secretDataDescription is a lowercase list such as \"Flux account sign-in, sync setup and proxy details\".",
     "placeholders": {
       "secretDataDescription": {
         "type": "String"
@@ -638,7 +638,7 @@
       }
     }
   },
-  "startup_maintenanceRestoreCloneConsequence": "This restore was created by a newer version of WebLibre and cannot run here.",
+  "startup_maintenanceRestoreCloneConsequence": "This restore was created by a newer version of Flux and cannot run here.",
   "@startup_maintenanceRestoreCloneConsequence": {
     "description": "Explanation under that task: it cannot run here."
   },
@@ -681,7 +681,7 @@
       }
     }
   },
-  "startup_maintenanceUnknownConsequence": "This task was created by a newer version of WebLibre and cannot run.",
+  "startup_maintenanceUnknownConsequence": "This task was created by a newer version of Flux and cannot run.",
   "@startup_maintenanceUnknownConsequence": {
     "description": "Explanation under a task of an unknown kind: it was created by a newer app version."
   },
