@@ -124,8 +124,32 @@ simple per PRD §22:
 - Per-site controls stay where WebLibre already has them: the tracking
   protection panel on the address bar while browsing.
 
-## Not done yet (next steps, in PRD phase order)
+## Profile import/export (done, fifth pass)
 
-1. Profile import/export zip implementation + UI editor (Phase 4).
+PRD §15, in the Flux Agent screen:
+
+- **Export** bundles the current shareable configs (ui, browser,
+  privacy, gestures, downloads, tabs) plus a generated `manifest.xml`
+  into one zip and hands it to the system share sheet. `ai.xml` is
+  never exported — profiles carry no provider endpoints and no
+  credentials.
+- **Import** is defensive, because profiles come from other people:
+  zip entry-count (16) and total-size (2 MB) caps, absolute/`..` paths
+  rejected, an allowlist of file names, UTF-8 only, and every config
+  must pass the engine validator. The preview dialog shows the manifest
+  and a per-config diff before anything is applied; invalid profiles
+  cannot be applied at all.
+- Applying commits each config through history under the profile's
+  name, so an import can be rolled back config by config, and the
+  toolbar bridge re-syncs when the profile carries a ui.xml. A profile
+  containing privacy.xml is Sensitive: the dialog says so and pressing
+  Apply is the confirmation.
+- The zip/manifest logic is pure Dart in flux_core (`profile.dart`,
+  tested: roundtrip, ai.xml exclusion, traversal rejection, unknown
+  entries, broken configs reported).
+
+## Not done yet
+
+1. A visual UI editor for configs (Phase 4's editor half).
 2. Build & sign APK — needs Flutter + Android SDK on the build machine.
    (App code remains format-verified, not yet Flutter-compiled.)

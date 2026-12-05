@@ -20,10 +20,16 @@
 // Flux Agent screen (PRD §23). Strings are Indonesian literals for now;
 // they move into the ARB files when the feature leaves its first
 // integration pass, like every other feature's strings.
+import 'dart:io';
 import 'dart:ui';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flux_core/flux_core.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:weblibre/features/flux/data/flux_repository.dart';
 import 'package:weblibre/features/flux/domain/flux_controller.dart';
 
 class FluxAgentScreen extends ConsumerStatefulWidget {
@@ -35,10 +41,12 @@ class FluxAgentScreen extends ConsumerStatefulWidget {
 
 class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
   final _inputController = TextEditingController();
+  final _profileNameController = TextEditingController(text: 'Profil Saya');
 
   @override
   void dispose() {
     _inputController.dispose();
+    _profileNameController.dispose();
     super.dispose();
   }
 
@@ -138,6 +146,38 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
                 ),
               ],
             ),
+            const SizedBox(height: 24),
+            Text('Profil Flux', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            const Text(
+              'Ekspor membungkus konfigurasi saat ini jadi satu file zip '
+              'untuk dibagikan (tanpa ai.xml dan tanpa kredensial apa pun). '
+              'Impor selalu menampilkan isi dan perbedaannya dulu sebelum diterapkan.',
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _profileNameController,
+              decoration: const InputDecoration(
+                labelText: 'Nama profil untuk ekspor',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                OutlinedButton.icon(
+                  onPressed: _exportProfile,
+                  icon: const Icon(Icons.upload_file_outlined),
+                  label: const Text('Ekspor zip'),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  onPressed: _importProfile,
+                  icon: const Icon(Icons.file_download_outlined),
+                  label: const Text('Impor zip'),
+                ),
+              ],
+            ),
             if (state.history.isEmpty)
               const Text('Belum ada perubahan dari Agent.'),
             for (final entry in state.history)
@@ -164,6 +204,126 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
     final text = _inputController.text.trim();
     if (text.isEmpty) return;
     ref.read(fluxControllerProvider.notifier).propose(text);
+  }
+
+  Future<void> _exportProfile() async {
+    final controller = ref.read(fluxControllerProvider.notifier);
+    final name = _profileNameController.text.trim();
+    final bytes = await controller.exportProfile(name);
+    final dir = await getTemporaryDirectory();
+    final safeName = name.replaceAll(RegExp(r'[^A-Za-z0-9_-]+'), '_');
+    final file = File('${dir.path}/flux-profile-$safeName.zip');
+    await file.writeAsBytes(bytes, flush: true);
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path)],
+        text: 'Profil Flux: ${name.isEmpty ? 'Profil Flux' : name}',
+      ),
+    );
+  }
+
+  Future<void> _importProfile() async {
+    final result = await FilePicker.pickFiles(
+      type: FileType.custom,
+      allowedExtensions: ['zip'],
+    );
+    if (result.isEmpty || result.first.path == null) return;
+    final bytes = await File(result.first.path!).readAsBytes();
+    if (!mounted) return;
+
+    final controller = ref.read(fluxControllerProvider.notifier);
+    final ImportedProfilePreview preview;
+    try {
+      preview = await controller.previewImport(bytes);
+    } on FluxProfileException catch (e) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Profil ditolak'),
+          content: Text(e.message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Tutup'),
+            ),
+          ],
+        ),
+      );
+      return;
+    }
+    if (!mounted) return;
+    await _showImportPreview(preview);
+  }
+
+  Future<void> _showImportPreview(ImportedProfilePreview preview) async {
+    final manifest = preview.profile.manifest;
+    final apply = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Impor "${manifest.name}"?'),
+        content: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (manifest.description.isNotEmpty) Text(manifest.description),
+              if (manifest.author.isNotEmpty)
+                Text('oleh ${manifest.author} · v${manifest.version}'),
+              if (manifest.tags.isNotEmpty)
+                Text('tag: ${manifest.tags.join(', ')}'),
+              const SizedBox(height: 12),
+              for (final entry in preview.diffs.entries) ...[
+                Text(
+                  '${entry.key}.xml',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                if (entry.value.isEmpty)
+                  const Text('(tidak berubah)')
+                else
+                  for (final line in entry.value.take(12))
+                    Text(
+                      line,
+                      style: const TextStyle(
+                        fontFamily: 'monospace',
+                        fontSize: 12,
+                      ),
+                    ),
+                const SizedBox(height: 8),
+              ],
+              if (!preview.isValid) ...[
+                Text(
+                  'Profil ini TIDAK valid dan tidak bisa diterapkan:',
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+                for (final entry in preview.problems.entries)
+                  for (final issue in entry.value) Text('${entry.key}: $issue'),
+              ] else if (preview.touchesPrivacy)
+                const Text(
+                  'Profil ini mengubah privacy.xml (Sensitive). Menekan '
+                  '"Terapkan" berarti kamu mengonfirmasi perubahan privasi itu.',
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Batal'),
+          ),
+          if (preview.isValid)
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Terapkan'),
+            ),
+        ],
+      ),
+    );
+    if (apply == true) {
+      await ref
+          .read(fluxControllerProvider.notifier)
+          .applyImportedProfile(preview);
+    }
   }
 }
 

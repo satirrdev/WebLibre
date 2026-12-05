@@ -13,3 +13,5 @@ environment:
 
 dev_dependencies:
   test: ^1.25.0
+dependencies:
+  archive: ^4.7.1

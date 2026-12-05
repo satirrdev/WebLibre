@@ -18,11 +18,30 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flux_core/flux_core.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+
+/// A decoded, validated import waiting for the user's decision: the
+/// profile itself, any validation problems (non-empty means it must not
+/// be applied), and a per-config diff against the current setup.
+class ImportedProfilePreview {
+  const ImportedProfilePreview({
+    required this.profile,
+    required this.problems,
+    required this.diffs,
+  });
+
+  final FluxProfile profile;
+  final Map<String, List<ValidationIssue>> problems;
+  final Map<String, List<String>> diffs;
+
+  bool get isValid => problems.isEmpty;
+  bool get touchesPrivacy => profile.configs.containsKey('privacy');
+}
 
 /// File-backed [ConfigStore] for Flux configs. Writes are atomic
 /// (write to a temp file, then rename) as required by PRD §15, so a
@@ -119,5 +138,63 @@ class FluxRepository {
   Future<void> resetUiToDefaults() async {
     final bundled = await rootBundle.loadString('assets/flux/config/ui.xml');
     history.commit('ui', bundled, label: 'Reset to defaults');
+  }
+
+  /// Bundles the current profile-shareable configs into a profile zip
+  /// (PRD §15). `ai.xml` is never included: profiles carry no provider
+  /// endpoints and no credentials, ever.
+  Uint8List exportProfileBytes({
+    required String name,
+    String description = '',
+  }) {
+    final configs = <String, String>{
+      for (final configName in profileConfigNames)
+        if (store.read(configName) case final text?) configName: text,
+    };
+    return Uint8List.fromList(
+      encodeProfile(
+        FluxProfile(
+          manifest: FluxProfileManifest(name: name, description: description),
+          configs: configs,
+        ),
+      ),
+    );
+  }
+
+  /// Decodes and validates an incoming profile zip without applying
+  /// anything. Throws [FluxProfileException] for structural problems
+  /// (bad zip, traversal paths, unknown entries); config-level problems
+  /// are returned in the preview instead.
+  ImportedProfilePreview previewImport(List<int> bytes) {
+    final profile = decodeProfile(bytes);
+    final problems = validateProfile(profile);
+    final diffs = <String, List<String>>{};
+    for (final entry in profile.configs.entries) {
+      final current = store.read(entry.key);
+      diffs[entry.key] = current == null
+          ? ['(konfigurasi baru)']
+          : diffConfigs(parseFluxXml(current), parseFluxXml(entry.value));
+    }
+    return ImportedProfilePreview(
+      profile: profile,
+      problems: problems,
+      diffs: diffs,
+    );
+  }
+
+  /// Applies a validated preview: every config is committed through
+  /// history under the profile's name, so the whole import can be
+  /// rolled back config by config from the Agent's history list.
+  void applyImportedProfile(ImportedProfilePreview preview) {
+    if (!preview.isValid) {
+      throw FluxProfileException('profile has validation problems');
+    }
+    for (final entry in preview.profile.configs.entries) {
+      history.commit(
+        entry.key,
+        entry.value,
+        label: 'Import profil: ${preview.profile.manifest.name}',
+      );
+    }
   }
 }

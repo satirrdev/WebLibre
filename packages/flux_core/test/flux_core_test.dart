@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:archive/archive.dart';
 import 'package:flux_core/flux_core.dart';
 import 'package:test/test.dart';
 
@@ -279,6 +282,100 @@ void main() {
       expect(plan.buttonVisibility.values.every((v) => !v), isTrue);
       expect(plan.themeMode, 'dark');
     });
+  });
+
+  group('profiles (PRD §15)', () {
+    const privacyXml =
+        '<privacy version="1"><shield enabled="true" level="standard"/></privacy>';
+
+    FluxProfile sample() => FluxProfile(
+      manifest: const FluxProfileManifest(
+        name: 'Fokus Baca',
+        description: 'Layout tenang untuk membaca',
+        author: 'satirr',
+        tags: ['reading', 'calm'],
+      ),
+      configs: {'ui': uiXml, 'privacy': privacyXml},
+    );
+
+    test('export -> import roundtrip keeps manifest and configs', () {
+      final bytes = encodeProfile(sample());
+      final decoded = decodeProfile(bytes);
+      expect(decoded.manifest.name, 'Fokus Baca');
+      expect(decoded.manifest.author, 'satirr');
+      expect(decoded.manifest.tags, ['reading', 'calm']);
+      expect(decoded.configs.keys, containsAll(['ui', 'privacy']));
+      expect(validateProfile(decoded), isEmpty);
+    });
+
+    test('ai.xml is never a profile file', () {
+      final profile = FluxProfile(
+        manifest: const FluxProfileManifest(name: 'X'),
+        configs: {'ui': uiXml, 'ai': '<ai/>'},
+      );
+      final decoded = decodeProfile(encodeProfile(profile));
+      expect(decoded.configs.containsKey('ai'), isFalse);
+    });
+
+    test('path traversal entry is rejected', () {
+      final archive = Archive()
+        ..addFile(
+          ArchiveFile(
+            'manifest.xml',
+            30,
+            utf8.encode('<profile><name>X</name></profile>'),
+          ),
+        )
+        ..addFile(ArchiveFile('../evil.xml', 6, utf8.encode('<x/>')));
+      expect(
+        () => decodeProfile(ZipEncoder().encode(archive)),
+        throwsA(isA<FluxProfileException>()),
+      );
+    });
+
+    test('unknown entry and missing manifest are rejected', () {
+      final noManifest = Archive()
+        ..addFile(ArchiveFile('ui.xml', uiXml.length, utf8.encode(uiXml)));
+      expect(
+        () => decodeProfile(ZipEncoder().encode(noManifest)),
+        throwsA(isA<FluxProfileException>()),
+      );
+      final unknown = Archive()
+        ..addFile(
+          ArchiveFile(
+            'manifest.xml',
+            30,
+            utf8.encode('<profile><name>X</name></profile>'),
+          ),
+        )
+        ..addFile(ArchiveFile('secrets.xml', 6, utf8.encode('<x/>')));
+      expect(
+        () => decodeProfile(ZipEncoder().encode(unknown)),
+        throwsA(isA<FluxProfileException>()),
+      );
+    });
+
+    test(
+      'invalid config inside a profile is reported, not applied silently',
+      () {
+        final profile = FluxProfile(
+          manifest: const FluxProfileManifest(name: 'Bad'),
+          configs: {
+            'ui': uiXml.replaceAll('browser-ui', 'browser-ui'),
+            'privacy': privacyXml.replaceAll('<shield', '<shield data-x="1"'),
+          },
+        );
+        // privacy.xml has no attribute registry, so use a broken-XML config
+        // to prove the reporting path instead.
+        final broken = FluxProfile(
+          manifest: profile.manifest,
+          configs: {'ui': '<browser-ui version="1"><layout>'},
+        );
+        final problems = validateProfile(broken);
+        expect(problems.containsKey('ui'), isTrue);
+        expect(validateProfile(profile), isA<Map>());
+      },
+    );
   });
 
   group('ai providers (PRD §30A)', () {

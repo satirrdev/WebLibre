@@ -9,6 +9,7 @@ export 'src/component_registry.dart';
 export 'src/config_engine.dart';
 export 'src/history.dart';
 export 'src/intent.dart';
+export 'src/profile.dart';
 export 'src/security.dart';
 export 'src/toolbar_mapping.dart';
 export 'src/xml_node.dart';

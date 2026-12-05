@@ -17,6 +17,8 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
+import 'dart:typed_data';
+
 import 'package:flux_core/flux_core.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:weblibre/features/flux/data/flux_repository.dart';
@@ -254,6 +256,53 @@ class FluxController extends AsyncNotifier<FluxUiState> {
         message: 'UI dikembalikan ke bawaan Flux, toolbar mengikuti.',
       ),
     );
+  }
+
+  // --- Profiles (PRD §15) ---
+
+  /// The current setup as a shareable profile zip.
+  Future<Uint8List> exportProfile(String name) async {
+    final repo = await _repo;
+    return repo.exportProfileBytes(
+      name: name.trim().isEmpty ? 'Profil Flux' : name.trim(),
+    );
+  }
+
+  /// Decode + validate an incoming profile zip. Throws
+  /// [FluxProfileException] for structural problems.
+  Future<ImportedProfilePreview> previewImport(List<int> bytes) async {
+    final repo = await _repo;
+    return repo.previewImport(bytes);
+  }
+
+  /// Applies a preview the user confirmed in the import dialog (that
+  /// dialog is also the Sensitive confirmation when the profile carries
+  /// privacy.xml). Afterwards the toolbar follows the imported ui.xml,
+  /// like any other apply.
+  Future<void> applyImportedProfile(ImportedProfilePreview preview) async {
+    final repo = await _repo;
+    final current = state.value;
+    try {
+      repo.applyImportedProfile(preview);
+      final plan = preview.profile.configs.containsKey('ui')
+          ? await _syncToolbar(repo)
+          : null;
+      state = AsyncData(
+        _readState(
+          repo,
+          plan: plan,
+          message:
+              'Profil "${preview.profile.manifest.name}" diterapkan. '
+              'Setiap konfigurasi masuk riwayat dan bisa di-rollback.',
+        ),
+      );
+    } catch (e) {
+      if (current != null) {
+        state = AsyncData(
+          current.copyWith(lastMessage: 'Impor profil gagal: $e'),
+        );
+      }
+    }
   }
 }
 
