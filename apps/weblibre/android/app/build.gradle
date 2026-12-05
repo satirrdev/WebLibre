@@ -43,12 +43,6 @@ android {
         targetSdk = 37
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
-        // Flux ships arm64-v8a only (owner decision): without this, the
-        // GeckoView AARs drag armeabi-v7a and x86_64 into a universal
-        // APK and roughly triple its size.
-        ndk {
-            abiFilters "arm64-v8a"
-        }
         // The pubspec build number. It rises on every published tag, alphas
         // included (D4), and is what the updater orders releases by. APK
         // version codes append an ABI digit to it (see abiCodes below).
