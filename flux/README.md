@@ -73,10 +73,35 @@ browser's own toolbar does not consume the Flux UI config yet —
 WebLibre's toolbar has its own layout-editor system, so mapping Flux
 positions onto it is a separate design pass, not a fake bridge.
 
+## Toolbar mapping (done, third pass)
+
+`ui.xml` now drives WebLibre's real browser chrome. The translation is a
+pure, tested function in flux_core (`planFluxToolbar`, 16/16 tests) and
+the app-side `FluxToolbarBridge` performs the writes through the same
+paths the settings UI uses, so the browser re-renders live:
+
+| Flux ui.xml | WebLibre |
+|---|---|
+| address-bar / tabs position (top/bottom/left/right) | `GeneralSettings.tabBarPosition` (the WebLibre tab bar includes the address bar) |
+| theme dark / light | `GeneralSettings.themeMode` |
+| tabs.style list / grid | `TabsViewModeController` (tab view list/grid) |
+| navigation visible + back/forward/reload | contextual toolbar button visibility (`ToolbarButtonLayout.setVisibility`) |
+
+Applied on Apply, Rollback and Reset in the Flux panel — never on load,
+so opening the panel cannot overwrite the user's existing WebLibre
+settings. The panel reports what landed and what did not.
+
+Honestly unsupported (reported in the panel, never faked):
+`tabs.style=carousel` (tab view offers list/grid/tree),
+`address-bar.floating=true` (WebLibre bars are docked),
+`theme=glass` as a browser theme (ThemeMode is system/light/dark; glass
+styling stays on Flux surfaces), a tabs position separate from the
+address bar (one bar in WebLibre), and the ai-agent/status-bar
+components (Flux surfaces only for now).
+
 ## Not done yet (next steps, in PRD phase order)
 
-1. Map the Flux UI config onto WebLibre's toolbar layout system so the
-   real browser chrome follows `ui.xml`.
-2. Shield stats UI and per-site privacy controls on top of Gecko.
-3. Profile import/export zip implementation + UI editor (Phase 4).
-4. Build & sign APK — needs Flutter + Android SDK on the build machine.
+1. Shield stats UI and per-site privacy controls on top of Gecko.
+2. Profile import/export zip implementation + UI editor (Phase 4).
+3. Build & sign APK — needs Flutter + Android SDK on the build machine.
+   (App code remains format-verified, not yet Flutter-compiled.)

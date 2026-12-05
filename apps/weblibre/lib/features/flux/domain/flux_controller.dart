@@ -20,6 +20,7 @@
 import 'package:flux_core/flux_core.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:weblibre/features/flux/data/flux_repository.dart';
+import 'package:weblibre/features/flux/domain/flux_toolbar_bridge.dart';
 
 final fluxRepositoryProvider = FutureProvider<FluxRepository>(
   (ref) => FluxRepository.load(),
@@ -57,6 +58,8 @@ class FluxUiState {
     required this.history,
     this.pending,
     this.lastMessage,
+    this.mappingApplied = const [],
+    this.mappingUnsupported = const [],
   });
 
   final String addressBarPosition;
@@ -68,6 +71,11 @@ class FluxUiState {
   final List<HistoryEntry> history;
   final FluxProposal? pending;
   final String? lastMessage;
+
+  /// What the last toolbar mapping actually changed in the real browser
+  /// chrome, and what it could not express there (from the bridge plan).
+  final List<String> mappingApplied;
+  final List<String> mappingUnsupported;
 
   FluxUiState copyWith({
     FluxProposal? pending,
@@ -96,7 +104,11 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     return _readState(repo);
   }
 
-  FluxUiState _readState(FluxRepository repo, {String? message}) {
+  FluxUiState _readState(
+    FluxRepository repo, {
+    String? message,
+    FluxToolbarPlan? plan,
+  }) {
     final ui = repo.agent.readConfig('ui');
     final layout = ui.find('layout');
     String attr(String component, String name, String fallback) =>
@@ -116,7 +128,15 @@ class FluxController extends AsyncNotifier<FluxUiState> {
       themeRef: ui.find('theme')?.attributes['ref'] ?? 'glass',
       history: List.of(repo.history.entries.reversed),
       lastMessage: message,
+      mappingApplied: plan?.applied ?? const [],
+      mappingUnsupported: plan?.unsupported ?? const [],
     );
+  }
+
+  /// Pushes the current ui.xml into the real browser chrome and returns
+  /// the plan, so callers can show what landed and what did not.
+  Future<FluxToolbarPlan> _syncToolbar(FluxRepository repo) {
+    return FluxToolbarBridge(ref).applyUiConfig(repo.agent.readConfig('ui'));
   }
 
   Future<FluxRepository> get _repo => ref.read(fluxRepositoryProvider.future);
@@ -180,9 +200,14 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     if (current == null || pending == null) return;
     try {
       final result = repo.agent.runPatch(pending.patch);
+      // Only ui.xml drives the browser chrome; other configs end here.
+      final plan = pending.patch.configName == 'ui'
+          ? await _syncToolbar(repo)
+          : null;
       state = AsyncData(
         _readState(
           repo,
+          plan: plan,
           message: result.hotReload
               ? 'Diterapkan dan UI dimuat ulang tanpa restart.'
               : 'Diterapkan. ${result.reloadReason ?? ''}',
@@ -202,8 +227,13 @@ class FluxController extends AsyncNotifier<FluxUiState> {
     final repo = await _repo;
     try {
       repo.agent.rollback(historyId);
+      final plan = await _syncToolbar(repo);
       state = AsyncData(
-        _readState(repo, message: 'Rollback ke #$historyId selesai.'),
+        _readState(
+          repo,
+          plan: plan,
+          message: 'Rollback ke #$historyId selesai, toolbar mengikuti.',
+        ),
       );
     } catch (e) {
       final current = state.value;
@@ -216,8 +246,13 @@ class FluxController extends AsyncNotifier<FluxUiState> {
   Future<void> resetToDefaults() async {
     final repo = await _repo;
     await repo.resetUiToDefaults();
+    final plan = await _syncToolbar(repo);
     state = AsyncData(
-      _readState(repo, message: 'UI dikembalikan ke bawaan Flux.'),
+      _readState(
+        repo,
+        plan: plan,
+        message: 'UI dikembalikan ke bawaan Flux, toolbar mengikuti.',
+      ),
     );
   }
 }

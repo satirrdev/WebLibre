@@ -103,6 +103,21 @@ class _FluxAgentScreenState extends ConsumerState<FluxAgentScreen> {
               const SizedBox(height: 12),
               Text(state.lastMessage!),
             ],
+            if (state.mappingApplied.isNotEmpty ||
+                state.mappingUnsupported.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                'Toolbar browser asli',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              for (final line in state.mappingApplied)
+                Text('✓ $line', style: Theme.of(context).textTheme.bodySmall),
+              for (final line in state.mappingUnsupported)
+                Text(
+                  'Belum didukung: $line',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+            ],
             if (state.pending != null) ...[
               const SizedBox(height: 16),
               _ProposalCard(proposal: state.pending!),

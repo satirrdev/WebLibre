@@ -228,6 +228,59 @@ void main() {
     });
   });
 
+  group('toolbar mapping (WebLibre)', () {
+    test(
+      'default ui config maps to top bar, list tabs, visible nav buttons',
+      () {
+        final plan = planFluxToolbar(parseFluxXml(uiXml));
+        expect(plan.tabBarPosition, 'top');
+        expect(plan.tabsViewMode, 'list');
+        expect(plan.buttonVisibility, {
+          'back': true,
+          'forward': true,
+          'reload': true,
+        });
+        // glass theme has no WebLibre ThemeMode equivalent: reported, not faked.
+        expect(plan.themeMode, isNull);
+        expect(plan.unsupported.join(), contains('theme=glass'));
+        expect(plan.fluxOnly.join(), contains('ai-agent'));
+      },
+    );
+
+    test('minimalist config: bottom bar, carousel unsupported, nav hidden', () {
+      final patched = applyPatch(
+        parseFluxXml(uiXml),
+        ConfigPatch(
+          configName: 'ui',
+          changes: [
+            ConfigChange(
+              path: 'layout/address-bar',
+              attribute: 'position',
+              value: 'bottom',
+            ),
+            ConfigChange(
+              path: 'layout/tabs',
+              attribute: 'style',
+              value: 'carousel',
+            ),
+            ConfigChange(
+              path: 'layout/navigation',
+              attribute: 'visible',
+              value: 'false',
+            ),
+            ConfigChange(path: 'theme', attribute: 'ref', value: 'dark'),
+          ],
+        ),
+      );
+      final plan = planFluxToolbar(patched);
+      expect(plan.tabBarPosition, 'bottom');
+      expect(plan.tabsViewMode, isNull);
+      expect(plan.unsupported.join(), contains('tabs.style=carousel'));
+      expect(plan.buttonVisibility.values.every((v) => !v), isTrue);
+      expect(plan.themeMode, 'dark');
+    });
+  });
+
   group('ai providers (PRD §30A)', () {
     test(
       'openai-compatible adapter builds chat/completions request with flux tools',
