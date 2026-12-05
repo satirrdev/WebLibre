@@ -146,7 +146,7 @@ jobs:
 
       - name: Build APK (githubAlpha, arm64)
         working-directory: apps/weblibre
-        run: flutter build apk --release --flavor githubAlpha --target-platform android-arm64 --no-tree-shake-icons
+        run: flutter build apk --release --flavor githubAlpha --split-per-abi --no-tree-shake-icons
 
       - name: Remove throwaway key
         if: always()

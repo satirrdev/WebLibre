@@ -62,22 +62,12 @@ android {
     }
 
     // Flux ships one APK per ABI, never a universal APK (owner
-    // decision). abiFilters alone did not stop AGP from merging the
-    // other ABIs' GeckoView libraries into the universal APK
-    // (verified: the first filtered build still contained armeabi-v7a
-    // and x86_64 libxul.so, 386 MB in total, which the package
-    // installer on the owner's phone could not even stage). Splitting
-    // by ABI keeps each APK small; the abiCodes override at the
-    // bottom of this file appends the ABI digit to each split's
-    // version code, as upstream intended.
-    splits {
-        abi {
-            enable true
-            reset()
-            include "arm64-v8a", "armeabi-v7a", "x86_64"
-            universalApk false
-        }
-    }
+    // decision) — a 386 MB universal APK could not even be staged by
+    // the package installer on the owner's phone. Per-ABI splitting
+    // is done by the Flutter tool itself (`flutter build apk
+    // --split-per-abi` in CI): a manual splits{} block here conflicts
+    // with the ndk abiFilters the Flutter plugin sets, and manual
+    // abiFilters are ignored for AAR-packaged GeckoView libraries.
 
     // Two dimensions (plans/APP_UPDATER_IMPLEMENTATION_PLAN.md, D1/D3):
     //
